@@ -1,0 +1,189 @@
+{
+  "benchmark": "routes",
+  "date": "2026-11-24T21:54:06.823Z",
+  "machine": {
+    "cpu": "Apple M1 Pro",
+    "logicalCores": 8,
+    "threadsUsed": 1,
+    "node": "v24.22.2",
+    "os": "Darwin 25.6.0 (arm64)",
+    "memoryGb": 16
+  },
+  "seed": 2026,
+  "repetitions": 7,
+  "warmups": 1,
+  "timer": "performance.now()",
+  "parameters": {
+    "trips": 200,
+    "minStraightLineDistanceM": 1500,
+    "startsAndGoals": "junctions (intersections with 3+ open links, or dead ends); the same trips at every spacing",
+    "heuristic": "straight-line distance / 50 km/h",
+    "headlineNodeSpacingM": 10,
+    "nodeSpacingsM": [
+      5,
+      10,
+      25
+    ]
+  },
+  "nodeSpacingM": 10,
+  "graphs": {
+    "lowLevel": {
+      "nodes": 18576,
+      "twoWayEdges": 19430
+    },
+    "coarse": {
+      "nodes": 1026,
+      "twoWayLinks": 1880
+    },
+    "coarseBuildMs": {
+      "runs": [
+        1.0119999999997162,
+        1.0128330000006827,
+        1.0224159999997937,
+        1.0687920000000304,
+        1.0147500000002765,
+        0.9973339999996824,
+        1.069083999999748
+      ],
+      "median": 1.0147500000002765,
+      "min": 0.9973339999996824,
+      "max": 1.069083999999748,
+      "mean": 1.0281727142857042
+    }
+  },
+  "trips": {
+    "medianCostSeconds": 225.59999999999962,
+    "medianLowLevelNodesInPath": 291
+  },
+  "direct": {
+    "nodesExpanded": {
+      "median": 3858.5,
+      "p90": 7928,
+      "p99": 13655,
+      "min": 209,
+      "max": 14278
+    },
+    "msPerQuery": {
+      "median": 0.9154159999998228,
+      "p90": 1.9424159999998665,
+      "p99": 3.5143749999997453,
+      "min": 0.062458000000333413,
+      "max": 4.294499999999971
+    },
+    "medianMsPerQueryByRepetition": {
+      "runs": [
+        0.9242914999999812,
+        0.9083125000001928,
+        0.909562499999538,
+        0.9411669999999503,
+        0.9146869999999581,
+        0.9174370000000636,
+        0.9057080000002316
+      ],
+      "median": 0.9146869999999581,
+      "min": 0.9057080000002316,
+      "max": 0.9411669999999503,
+      "mean": 0.9173093571428451
+    }
+  },
+  "coarse": {
+    "nodesExpanded": {
+      "median": 215.5,
+      "p90": 439,
+      "p99": 763,
+      "min": 19,
+      "max": 783
+    },
+    "msPerQuery": {
+      "median": 0.050521000000117056,
+      "p90": 0.10341599999992468,
+      "p99": 0.17437499999959982,
+      "min": 0.006833000000369793,
+      "max": 0.4109169999992446
+    },
+    "medianMsPerQueryByRepetition": {
+      "runs": [
+        0.05033300000013696,
+        0.04999950000001263,
+        0.05141649999995934,
+        0.050833000000238826,
+        0.05012499999975262,
+        0.04993749999994179,
+        0.052000000000134605
+      ],
+      "median": 0.05033300000013696,
+      "min": 0.04993749999994179,
+      "max": 0.052000000000134605,
+      "mean": 0.05066350000002525
+    }
+  },
+  "speedup": {
+    "nodesExpandedMedian": 17.904872389791183,
+    "msPerQueryMedian": 18.119514657225743
+  },
+  "costDifference": {
+    "maxPercent": 1.2641557875486297e-12,
+    "equalCostTolerance": 1e-9,
+    "tripsWithEqualCost": 200,
+    "tripsWithSameNodes": 148
+  },
+  "spacingSweep": [
+    {
+      "nodeSpacingM": 5,
+      "lowLevelNodes": 38006,
+      "coarseNodes": 1026,
+      "directNodesExpandedMedian": 7919,
+      "coarseNodesExpandedMedian": 215.5,
+      "directMsMedian": 1.8425000000002,
+      "coarseMsMedian": 0.05306250000012369,
+      "speedup": {
+        "nodesExpandedMedian": 36.74709976798144,
+        "msPerQueryMedian": 34.72320376906299
+      },
+      "costDifference": {
+        "maxPercent": 2.637943090845814e-12,
+        "equalCostTolerance": 1e-9,
+        "tripsWithEqualCost": 200,
+        "tripsWithSameNodes": 145
+      }
+    },
+    {
+      "nodeSpacingM": 10,
+      "lowLevelNodes": 18576,
+      "coarseNodes": 1026,
+      "directNodesExpandedMedian": 3858.5,
+      "coarseNodesExpandedMedian": 215.5,
+      "directMsMedian": 0.9154159999998228,
+      "coarseMsMedian": 0.050521000000117056,
+      "speedup": {
+        "nodesExpandedMedian": 17.904872389791183,
+        "msPerQueryMedian": 18.119514657225743
+      },
+      "costDifference": {
+        "maxPercent": 1.2641557875486297e-12,
+        "equalCostTolerance": 1e-9,
+        "tripsWithEqualCost": 200,
+        "tripsWithSameNodes": 148
+      }
+    },
+    {
+      "nodeSpacingM": 25,
+      "lowLevelNodes": 6918,
+      "coarseNodes": 1026,
+      "directNodesExpandedMedian": 1440,
+      "coarseNodesExpandedMedian": 215.5,
+      "directMsMedian": 0.29495849999966595,
+      "coarseMsMedian": 0.049416500000006636,
+      "speedup": {
+        "nodesExpandedMedian": 6.682134570765661,
+        "msPerQueryMedian": 5.96882620176715
+      },
+      "costDifference": {
+        "maxPercent": 4.58414668232321e-13,
+        "equalCostTolerance": 1e-9,
+        "tripsWithEqualCost": 200,
+        "tripsWithSameNodes": 152
+      }
+    }
+  ]
+}

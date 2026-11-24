@@ -1,0 +1,20 @@
+{
+  "name": "open-world-city",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Measured demos of general open-world city techniques: crowd neighbour search, coarse-graph routing and a frame budget.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.js\"",
+    "typecheck": "npx -y -p typescript tsc -p jsconfig.json",
+    "bench": "node bench/crowd.js && node bench/routes.js && node bench/budget.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0"
+  }
+}
