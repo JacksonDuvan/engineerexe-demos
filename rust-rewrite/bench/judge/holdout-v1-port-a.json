@@ -1,0 +1,202 @@
+{
+  "summary": {
+    "label": "holdout-port-a",
+    "note": "port A final on held-out corpus",
+    "time": "2026-11-26T18:12:10",
+    "corpus": "corpus-holdout.jsonl",
+    "requests": 505,
+    "matched": 505,
+    "match_rate": 1.0,
+    "fingerprints": 0,
+    "families_fully_matched": 46,
+    "families": 46,
+    "judge_seconds": 20.25
+  },
+  "fingerprints": {},
+  "families": {
+    "absolute-redirect": {
+      "ok": 3,
+      "total": 3
+    },
+    "anything": {
+      "ok": 45,
+      "total": 45
+    },
+    "base64": {
+      "ok": 6,
+      "total": 6
+    },
+    "basic-auth": {
+      "ok": 6,
+      "total": 6
+    },
+    "bearer": {
+      "ok": 5,
+      "total": 5
+    },
+    "brotli": {
+      "ok": 4,
+      "total": 4
+    },
+    "bytes": {
+      "ok": 6,
+      "total": 6
+    },
+    "cache": {
+      "ok": 3,
+      "total": 3
+    },
+    "cache-n": {
+      "ok": 3,
+      "total": 3
+    },
+    "cookies": {
+      "ok": 4,
+      "total": 4
+    },
+    "cookies-delete": {
+      "ok": 8,
+      "total": 8
+    },
+    "cookies-set": {
+      "ok": 11,
+      "total": 11
+    },
+    "deflate": {
+      "ok": 4,
+      "total": 4
+    },
+    "delay": {
+      "ok": 7,
+      "total": 7
+    },
+    "delete": {
+      "ok": 19,
+      "total": 19
+    },
+    "digest-auth": {
+      "ok": 20,
+      "total": 20
+    },
+    "docs": {
+      "ok": 3,
+      "total": 3
+    },
+    "drip": {
+      "ok": 6,
+      "total": 6
+    },
+    "dump": {
+      "ok": 5,
+      "total": 5
+    },
+    "etag": {
+      "ok": 7,
+      "total": 7
+    },
+    "formats": {
+      "ok": 24,
+      "total": 24
+    },
+    "get": {
+      "ok": 45,
+      "total": 45
+    },
+    "gzip": {
+      "ok": 4,
+      "total": 4
+    },
+    "head": {
+      "ok": 3,
+      "total": 3
+    },
+    "headers": {
+      "ok": 8,
+      "total": 8
+    },
+    "hidden-basic-auth": {
+      "ok": 2,
+      "total": 2
+    },
+    "image": {
+      "ok": 9,
+      "total": 9
+    },
+    "ip": {
+      "ok": 8,
+      "total": 8
+    },
+    "links": {
+      "ok": 5,
+      "total": 5
+    },
+    "method": {
+      "ok": 2,
+      "total": 2
+    },
+    "not-found": {
+      "ok": 5,
+      "total": 5
+    },
+    "options": {
+      "ok": 3,
+      "total": 3
+    },
+    "patch": {
+      "ok": 19,
+      "total": 19
+    },
+    "post": {
+      "ok": 19,
+      "total": 19
+    },
+    "put": {
+      "ok": 19,
+      "total": 19
+    },
+    "range": {
+      "ok": 9,
+      "total": 9
+    },
+    "redirect": {
+      "ok": 7,
+      "total": 7
+    },
+    "redirect-to": {
+      "ok": 28,
+      "total": 28
+    },
+    "relative-redirect": {
+      "ok": 3,
+      "total": 3
+    },
+    "response-headers": {
+      "ok": 17,
+      "total": 17
+    },
+    "status": {
+      "ok": 63,
+      "total": 63
+    },
+    "stream": {
+      "ok": 4,
+      "total": 4
+    },
+    "stream-bytes": {
+      "ok": 6,
+      "total": 6
+    },
+    "user-agent": {
+      "ok": 9,
+      "total": 9
+    },
+    "uuid": {
+      "ok": 5,
+      "total": 5
+    },
+    "zstd": {
+      "ok": 4,
+      "total": 4
+    }
+  }
+}

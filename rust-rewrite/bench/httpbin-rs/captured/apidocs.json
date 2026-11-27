@@ -1,0 +1,13 @@
+{
+  "specs": [
+    {
+      "endpoint": "spec",
+      "name": null,
+      "title": "API Spec 1",
+      "url": "/spec.json",
+      "version": "0.0.1"
+    }
+  ],
+  "title": "httpbin.org",
+  "urls": []
+}

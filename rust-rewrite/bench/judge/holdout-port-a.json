@@ -1,0 +1,104 @@
+{
+  "summary": {
+    "label": "holdout-port-a",
+    "note": "held-out v2: port A round 1",
+    "time": "2026-11-26T20:12:31",
+    "corpus": "corpus-holdout.jsonl",
+    "corpus_sha256": "d3132cc7b899da5d",
+    "judge_sha256": "ee00c6aa20111561",
+    "requests": 505,
+    "matched": 505,
+    "match_rate": 1.0,
+    "fingerprints": 0,
+    "families_fully_matched": 21,
+    "families": 21,
+    "judge_seconds": 0.63
+  },
+  "fingerprints": {},
+  "families": {
+    "anything": {
+      "ok": 90,
+      "total": 90
+    },
+    "brotli": {
+      "ok": 4,
+      "total": 4
+    },
+    "bytes": {
+      "ok": 10,
+      "total": 10
+    },
+    "cookies": {
+      "ok": 3,
+      "total": 3
+    },
+    "deflate": {
+      "ok": 4,
+      "total": 4
+    },
+    "delay": {
+      "ok": 3,
+      "total": 3
+    },
+    "delete": {
+      "ok": 42,
+      "total": 42
+    },
+    "dump": {
+      "ok": 9,
+      "total": 9
+    },
+    "formats": {
+      "ok": 16,
+      "total": 16
+    },
+    "get": {
+      "ok": 102,
+      "total": 102
+    },
+    "gzip": {
+      "ok": 4,
+      "total": 4
+    },
+    "headers": {
+      "ok": 9,
+      "total": 9
+    },
+    "ip": {
+      "ok": 8,
+      "total": 8
+    },
+    "patch": {
+      "ok": 54,
+      "total": 54
+    },
+    "post": {
+      "ok": 52,
+      "total": 52
+    },
+    "put": {
+      "ok": 53,
+      "total": 53
+    },
+    "redirect-to": {
+      "ok": 16,
+      "total": 16
+    },
+    "stream": {
+      "ok": 7,
+      "total": 7
+    },
+    "stream-bytes": {
+      "ok": 10,
+      "total": 10
+    },
+    "user-agent": {
+      "ok": 7,
+      "total": 7
+    },
+    "zstd": {
+      "ok": 2,
+      "total": 2
+    }
+  }
+}

@@ -1,0 +1,3331 @@
+{
+  "meta": {
+    "date": "2026-11-26T18:13:49",
+    "machine": "MacBook Pro M1 Pro 16 GB (6P+2E cores)",
+    "macos": "26.6.1",
+    "cores": 8,
+    "load_before": [
+      5.89,
+      4.13,
+      4.08
+    ],
+    "rounds": 5,
+    "duration_s": 15,
+    "open_rate_rps": 400,
+    "closed_concurrency": 32,
+    "variants": {
+      "py-original": "bench/httpbin-py/.venv/bin/gunicorn -b 127.0.0.1:18100 --no-control-socket httpbin:app -k gevent",
+      "py-tuned": "bench/httpbin-py/.venv/bin/gunicorn -b 127.0.0.1:18100 --no-control-socket httpbin:app -k gevent -w 8",
+      "rust": "bench/httpbin-rs/target/release/httpbin-rs",
+      "rust-axum": "bench/httpbin-rs-axum/target/release/httpbin-rs-axum"
+    },
+    "workloads": [
+      "get GET /get?a=1&b=dos",
+      "post-json POST /post",
+      "headers GET /headers",
+      "gzip GET /gzip",
+      "bytes GET /bytes/4096?seed=42"
+    ],
+    "load_generator": "oha 1.17.0"
+  },
+  "runs": [
+    {
+      "variant": "py-original",
+      "idle": {
+        "rss_mb": 72.23,
+        "footprint_mb": 54.0,
+        "processes": 2
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 37715,
+            "status_codes": {
+              "200": 37715
+            },
+            "rps": 2516.2,
+            "p50_ms": 0.391,
+            "p99_ms": 0.557,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.3976
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.049,
+            "p99_ms": 5.102,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.3161
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 35725,
+            "status_codes": {
+              "200": 35725
+            },
+            "rps": 2383.3,
+            "p50_ms": 0.409,
+            "p99_ms": 0.741,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.4187
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.146,
+            "p99_ms": 6.171,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.3704
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 37817,
+            "status_codes": {
+              "200": 37817
+            },
+            "rps": 2522.7,
+            "p50_ms": 0.389,
+            "p99_ms": 0.628,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.3961
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.208,
+            "p99_ms": 5.783,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.4456
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 35700,
+            "status_codes": {
+              "200": 35700
+            },
+            "rps": 2381.8,
+            "p50_ms": 0.412,
+            "p99_ms": 0.711,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.4195
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.246,
+            "p99_ms": 5.058,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.453
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 10047,
+            "status_codes": {
+              "200": 10047
+            },
+            "rps": 671.8,
+            "p50_ms": 1.481,
+            "p99_ms": 2188.036,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.4929
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.905,
+            "p99_ms": 2.639,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.8839
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 76.11,
+        "footprint_mb": 57.0
+      },
+      "round": 0
+    },
+    {
+      "variant": "py-tuned",
+      "idle": {
+        "rss_mb": 371.39,
+        "footprint_mb": 292.0,
+        "processes": 9
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 104316,
+            "status_codes": {
+              "200": 104316
+            },
+            "rps": 6954.7,
+            "p50_ms": 3.424,
+            "p99_ms": 17.963,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 1.0454
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.269,
+            "p99_ms": 5.26,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.7208
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 102062,
+            "status_codes": {
+              "200": 102062
+            },
+            "rps": 6804.7,
+            "p50_ms": 2.856,
+            "p99_ms": 21.473,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 1.0491
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.194,
+            "p99_ms": 5.808,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.5093
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 99507,
+            "status_codes": {
+              "200": 99507
+            },
+            "rps": 6634.4,
+            "p50_ms": 3.841,
+            "p99_ms": 17.347,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 0.9959
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.209,
+            "p99_ms": 5.533,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.6025
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 101808,
+            "status_codes": {
+              "200": 101808
+            },
+            "rps": 6787.5,
+            "p50_ms": 3.759,
+            "p99_ms": 16.037,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 1.0392
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.287,
+            "p99_ms": 5.019,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.7521
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 53834,
+            "status_codes": {
+              "200": 53834
+            },
+            "rps": 3590.0,
+            "p50_ms": 4.988,
+            "p99_ms": 55.361,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 2.0386
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.2,
+            "p50_ms": 1.957,
+            "p99_ms": 2.888,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 4
+            },
+            "cpu_s_per_1k": 2.032
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 357.81,
+        "footprint_mb": 304.0
+      },
+      "round": 0
+    },
+    {
+      "variant": "rust",
+      "idle": {
+        "rss_mb": 12.31,
+        "footprint_mb": 7.05,
+        "processes": 1
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 566308,
+            "status_codes": {
+              "200": 566308
+            },
+            "rps": 37748.7,
+            "p50_ms": 0.804,
+            "p99_ms": 2.352,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 0.1605
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 0.79,
+            "p99_ms": 3.202,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.6262
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 565015,
+            "status_codes": {
+              "200": 565015
+            },
+            "rps": 37662.9,
+            "p50_ms": 0.828,
+            "p99_ms": 1.751,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.1657
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.2,
+            "p50_ms": 0.837,
+            "p99_ms": 4.383,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 4
+            },
+            "cpu_s_per_1k": 0.6553
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 1433733,
+            "status_codes": {
+              "200": 1433733
+            },
+            "rps": 95521.3,
+            "p50_ms": 0.317,
+            "p99_ms": 0.812,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.0407
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.289,
+            "p99_ms": 1.392,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1999
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 795172,
+            "status_codes": {
+              "200": 795172
+            },
+            "rps": 53001.4,
+            "p50_ms": 0.587,
+            "p99_ms": 1.332,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.1078
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.438,
+            "p99_ms": 2.919,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3176
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 1049623,
+            "status_codes": {
+              "200": 1049623
+            },
+            "rps": 69954.0,
+            "p50_ms": 0.436,
+            "p99_ms": 1.115,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 0.0735
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 399.9,
+            "p50_ms": 0.508,
+            "p99_ms": 1.936,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 0.3817
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 15.42,
+        "footprint_mb": 7.08
+      },
+      "round": 0
+    },
+    {
+      "variant": "rust-axum",
+      "idle": {
+        "rss_mb": 12.11,
+        "footprint_mb": 4.66,
+        "processes": 1
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 1715888,
+            "status_codes": {
+              "200": 1715888
+            },
+            "rps": 114364.1,
+            "p50_ms": 0.264,
+            "p99_ms": 0.676,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.0315
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.277,
+            "p99_ms": 1.516,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1741
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 1581665,
+            "status_codes": {
+              "200": 1581665
+            },
+            "rps": 105421.3,
+            "p50_ms": 0.286,
+            "p99_ms": 0.752,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0372
+          },
+          "open": {
+            "requests": 6001,
+            "status_codes": {
+              "200": 6001
+            },
+            "rps": 400.0,
+            "p50_ms": 0.34,
+            "p99_ms": 1.706,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 1
+            },
+            "cpu_s_per_1k": 0.2334
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 1721906,
+            "status_codes": {
+              "200": 1721906
+            },
+            "rps": 114770.2,
+            "p50_ms": 0.251,
+            "p99_ms": 0.849,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 27
+            },
+            "cpu_s_per_1k": 0.0284
+          },
+          "open": {
+            "requests": 6001,
+            "status_codes": {
+              "200": 6001
+            },
+            "rps": 400.0,
+            "p50_ms": 0.303,
+            "p99_ms": 2.836,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 1
+            },
+            "cpu_s_per_1k": 0.1899
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 517004,
+            "status_codes": {
+              "200": 517004
+            },
+            "rps": 34459.1,
+            "p50_ms": 0.844,
+            "p99_ms": 3.123,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 0.1326
+          },
+          "open": {
+            "requests": 6001,
+            "status_codes": {
+              "200": 6001
+            },
+            "rps": 399.9,
+            "p50_ms": 0.436,
+            "p99_ms": 2.035,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 1
+            },
+            "cpu_s_per_1k": 0.3229
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 1221141,
+            "status_codes": {
+              "200": 1221141
+            },
+            "rps": 81391.0,
+            "p50_ms": 0.38,
+            "p99_ms": 0.875,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 0.0641
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.455,
+            "p99_ms": 1.659,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3223
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 14.14,
+        "footprint_mb": 6.08
+      },
+      "round": 0
+    },
+    {
+      "variant": "py-original",
+      "idle": {
+        "rss_mb": 71.7,
+        "footprint_mb": 55.0,
+        "processes": 2
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 37343,
+            "status_codes": {
+              "200": 37343
+            },
+            "rps": 2491.2,
+            "p50_ms": 0.393,
+            "p99_ms": 0.643,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.4014
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.097,
+            "p99_ms": 5.64,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.3837
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 35227,
+            "status_codes": {
+              "200": 35227
+            },
+            "rps": 2350.5,
+            "p50_ms": 0.41,
+            "p99_ms": 210.34,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.424
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.217,
+            "p99_ms": 8.158,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.4152
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 37613,
+            "status_codes": {
+              "200": 37613
+            },
+            "rps": 2509.3,
+            "p50_ms": 0.389,
+            "p99_ms": 1.198,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.3973
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.078,
+            "p99_ms": 4.997,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.3647
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 35465,
+            "status_codes": {
+              "200": 35465
+            },
+            "rps": 2366.3,
+            "p50_ms": 0.412,
+            "p99_ms": 0.802,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.4211
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.207,
+            "p99_ms": 4.874,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.4442
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 10024,
+            "status_codes": {
+              "200": 10024
+            },
+            "rps": 670.3,
+            "p50_ms": 1.48,
+            "p99_ms": 1271.25,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.496
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.906,
+            "p99_ms": 2.643,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.8842
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 73.34,
+        "footprint_mb": 58.0
+      },
+      "round": 1
+    },
+    {
+      "variant": "py-tuned",
+      "idle": {
+        "rss_mb": 369.23,
+        "footprint_mb": 290.0,
+        "processes": 9
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 104716,
+            "status_codes": {
+              "200": 104716
+            },
+            "rps": 6981.1,
+            "p50_ms": 3.37,
+            "p99_ms": 17.65,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 28
+            },
+            "cpu_s_per_1k": 1.0533
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.3,
+            "p50_ms": 1.235,
+            "p99_ms": 4.468,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 5
+            },
+            "cpu_s_per_1k": 1.6717
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 102812,
+            "status_codes": {
+              "200": 102812
+            },
+            "rps": 6855.3,
+            "p50_ms": 3.675,
+            "p99_ms": 16.687,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 1.0464
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.173,
+            "p99_ms": 5.088,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.4662
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 103125,
+            "status_codes": {
+              "200": 103125
+            },
+            "rps": 6875.1,
+            "p50_ms": 3.585,
+            "p99_ms": 16.694,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 28
+            },
+            "cpu_s_per_1k": 1.016
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.26,
+            "p99_ms": 4.763,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.6742
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 97726,
+            "status_codes": {
+              "200": 97726
+            },
+            "rps": 6514.8,
+            "p50_ms": 3.987,
+            "p99_ms": 16.807,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.0341
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 1.259,
+            "p99_ms": 5.45,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.6712
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 53740,
+            "status_codes": {
+              "200": 53740
+            },
+            "rps": 3584.1,
+            "p50_ms": 5.075,
+            "p99_ms": 53.254,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 2.0286
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.2,
+            "p50_ms": 1.947,
+            "p99_ms": 2.908,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 4
+            },
+            "cpu_s_per_1k": 2.0124
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 371.47,
+        "footprint_mb": 302.0
+      },
+      "round": 1
+    },
+    {
+      "variant": "rust",
+      "idle": {
+        "rss_mb": 9.53,
+        "footprint_mb": 6.63,
+        "processes": 1
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 566200,
+            "status_codes": {
+              "200": 566200
+            },
+            "rps": 37740.6,
+            "p50_ms": 0.811,
+            "p99_ms": 2.032,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 0.1565
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 399.9,
+            "p50_ms": 0.778,
+            "p99_ms": 3.019,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.6145
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 564914,
+            "status_codes": {
+              "200": 564914
+            },
+            "rps": 37653.7,
+            "p50_ms": 0.833,
+            "p99_ms": 1.751,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 0.166
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.836,
+            "p99_ms": 3.184,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.6811
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 1435112,
+            "status_codes": {
+              "200": 1435112
+            },
+            "rps": 95642.3,
+            "p50_ms": 0.316,
+            "p99_ms": 0.822,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0405
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.293,
+            "p99_ms": 1.702,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1957
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 792033,
+            "status_codes": {
+              "200": 792033
+            },
+            "rps": 52795.3,
+            "p50_ms": 0.587,
+            "p99_ms": 1.335,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 0.1093
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.423,
+            "p99_ms": 2.01,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3194
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 1041681,
+            "status_codes": {
+              "200": 1041681
+            },
+            "rps": 69432.3,
+            "p50_ms": 0.442,
+            "p99_ms": 1.109,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 0.0766
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.504,
+            "p99_ms": 1.897,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3669
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 15.28,
+        "footprint_mb": 6.97
+      },
+      "round": 1
+    },
+    {
+      "variant": "rust-axum",
+      "idle": {
+        "rss_mb": 11.94,
+        "footprint_mb": 4.44,
+        "processes": 1
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 1710417,
+            "status_codes": {
+              "200": 1710417
+            },
+            "rps": 113994.3,
+            "p50_ms": 0.264,
+            "p99_ms": 0.69,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 28
+            },
+            "cpu_s_per_1k": 0.032
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 399.9,
+            "p50_ms": 0.297,
+            "p99_ms": 1.395,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1951
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 1580686,
+            "status_codes": {
+              "200": 1580686
+            },
+            "rps": 105335.4,
+            "p50_ms": 0.287,
+            "p99_ms": 0.749,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0369
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 0.343,
+            "p99_ms": 1.588,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.2412
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 1638071,
+            "status_codes": {
+              "200": 1638071
+            },
+            "rps": 109180.9,
+            "p50_ms": 0.26,
+            "p99_ms": 0.969,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0288
+          },
+          "open": {
+            "requests": 6001,
+            "status_codes": {
+              "200": 6001
+            },
+            "rps": 400.0,
+            "p50_ms": 0.28,
+            "p99_ms": 1.479,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 1
+            },
+            "cpu_s_per_1k": 0.175
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 513781,
+            "status_codes": {
+              "200": 513781
+            },
+            "rps": 34243.6,
+            "p50_ms": 0.852,
+            "p99_ms": 2.932,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 0.1459
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.524,
+            "p99_ms": 4.342,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3619
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 1194200,
+            "status_codes": {
+              "200": 1194200
+            },
+            "rps": 79578.6,
+            "p50_ms": 0.385,
+            "p99_ms": 0.947,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 0.0654
+          },
+          "open": {
+            "requests": 6001,
+            "status_codes": {
+              "200": 6001
+            },
+            "rps": 399.9,
+            "p50_ms": 0.474,
+            "p99_ms": 1.81,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 1
+            },
+            "cpu_s_per_1k": 0.3365
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 14.81,
+        "footprint_mb": 5.33
+      },
+      "round": 1
+    },
+    {
+      "variant": "py-original",
+      "idle": {
+        "rss_mb": 72.48,
+        "footprint_mb": 54.0,
+        "processes": 2
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 37694,
+            "status_codes": {
+              "200": 37694
+            },
+            "rps": 2514.9,
+            "p50_ms": 0.393,
+            "p99_ms": 0.49,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.398
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.2,
+            "p50_ms": 1.242,
+            "p99_ms": 6.893,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.4769
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 36069,
+            "status_codes": {
+              "200": 36069
+            },
+            "rps": 2406.5,
+            "p50_ms": 0.409,
+            "p99_ms": 0.689,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.4157
+          },
+          "open": {
+            "requests": 5999,
+            "status_codes": {
+              "200": 5999
+            },
+            "rps": 400.2,
+            "p50_ms": 1.248,
+            "p99_ms": 6.259,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 5
+            },
+            "cpu_s_per_1k": 1.4717
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 37900,
+            "status_codes": {
+              "200": 37900
+            },
+            "rps": 2528.5,
+            "p50_ms": 0.391,
+            "p99_ms": 0.493,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.3958
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 1.214,
+            "p99_ms": 6.01,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 1
+            },
+            "cpu_s_per_1k": 1.4705
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 35697,
+            "status_codes": {
+              "200": 35697
+            },
+            "rps": 2381.7,
+            "p50_ms": 0.413,
+            "p99_ms": 0.648,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.4201
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 1.174,
+            "p99_ms": 7.132,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 1
+            },
+            "cpu_s_per_1k": 1.4612
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 9995,
+            "status_codes": {
+              "200": 9995
+            },
+            "rps": 668.3,
+            "p50_ms": 1.487,
+            "p99_ms": 1299.894,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.501
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.2,
+            "p50_ms": 1.911,
+            "p99_ms": 2.67,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.8836
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 76.42,
+        "footprint_mb": 56.0
+      },
+      "round": 2
+    },
+    {
+      "variant": "py-tuned",
+      "idle": {
+        "rss_mb": 368.62,
+        "footprint_mb": 286.0,
+        "processes": 9
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 105447,
+            "status_codes": {
+              "200": 105447
+            },
+            "rps": 7030.6,
+            "p50_ms": 3.415,
+            "p99_ms": 17.525,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 1.0569
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.251,
+            "p99_ms": 4.802,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.6935
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 103545,
+            "status_codes": {
+              "200": 103545
+            },
+            "rps": 6902.6,
+            "p50_ms": 3.644,
+            "p99_ms": 16.516,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 28
+            },
+            "cpu_s_per_1k": 1.0536
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.2,
+            "p50_ms": 1.202,
+            "p99_ms": 6.474,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 4
+            },
+            "cpu_s_per_1k": 1.5274
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 104881,
+            "status_codes": {
+              "200": 104881
+            },
+            "rps": 6992.0,
+            "p50_ms": 3.405,
+            "p99_ms": 17.243,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.0368
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.23,
+            "p99_ms": 4.396,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.653
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 102721,
+            "status_codes": {
+              "200": 102721
+            },
+            "rps": 6848.2,
+            "p50_ms": 3.706,
+            "p99_ms": 16.15,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.0642
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 1.282,
+            "p99_ms": 4.658,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.7186
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 52998,
+            "status_codes": {
+              "200": 52998
+            },
+            "rps": 3534.3,
+            "p50_ms": 1.826,
+            "p99_ms": 149.28,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.938
+          },
+          "open": {
+            "requests": 5999,
+            "status_codes": {
+              "200": 5999
+            },
+            "rps": 400.2,
+            "p50_ms": 1.951,
+            "p99_ms": 2.577,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 5
+            },
+            "cpu_s_per_1k": 2.0329
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 371.94,
+        "footprint_mb": 300.0
+      },
+      "round": 2
+    },
+    {
+      "variant": "rust",
+      "idle": {
+        "rss_mb": 12.25,
+        "footprint_mb": 5.75,
+        "processes": 1
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 601583,
+            "status_codes": {
+              "200": 601583
+            },
+            "rps": 40092.4,
+            "p50_ms": 0.784,
+            "p99_ms": 1.595,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.1586
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.77,
+            "p99_ms": 3.291,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.6221
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 569575,
+            "status_codes": {
+              "200": 569575
+            },
+            "rps": 37965.7,
+            "p50_ms": 0.821,
+            "p99_ms": 1.756,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.1632
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.816,
+            "p99_ms": 2.755,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.6578
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 1445057,
+            "status_codes": {
+              "200": 1445057
+            },
+            "rps": 96311.7,
+            "p50_ms": 0.316,
+            "p99_ms": 0.794,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 0.0405
+          },
+          "open": {
+            "requests": 5999,
+            "status_codes": {
+              "200": 5999
+            },
+            "rps": 399.9,
+            "p50_ms": 0.293,
+            "p99_ms": 1.658,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.2019
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 808046,
+            "status_codes": {
+              "200": 808046
+            },
+            "rps": 53864.2,
+            "p50_ms": 0.574,
+            "p99_ms": 1.349,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.1064
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 399.9,
+            "p50_ms": 0.391,
+            "p99_ms": 1.702,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.2923
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 1063360,
+            "status_codes": {
+              "200": 1063360
+            },
+            "rps": 70877.7,
+            "p50_ms": 0.435,
+            "p99_ms": 1.054,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 0.0763
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.501,
+            "p99_ms": 1.745,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3843
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 16.16,
+        "footprint_mb": 6.36
+      },
+      "round": 2
+    },
+    {
+      "variant": "rust-axum",
+      "idle": {
+        "rss_mb": 12.0,
+        "footprint_mb": 4.56,
+        "processes": 1
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 1705004,
+            "status_codes": {
+              "200": 1705004
+            },
+            "rps": 113623.1,
+            "p50_ms": 0.265,
+            "p99_ms": 0.684,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 15
+            },
+            "cpu_s_per_1k": 0.0317
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.291,
+            "p99_ms": 1.201,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1874
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 1572284,
+            "status_codes": {
+              "200": 1572284
+            },
+            "rps": 104804.0,
+            "p50_ms": 0.287,
+            "p99_ms": 0.766,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0374
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 399.9,
+            "p50_ms": 0.354,
+            "p99_ms": 1.453,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.2592
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 1739160,
+            "status_codes": {
+              "200": 1739160
+            },
+            "rps": 115911.7,
+            "p50_ms": 0.254,
+            "p99_ms": 0.778,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 27
+            },
+            "cpu_s_per_1k": 0.0294
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.278,
+            "p99_ms": 1.222,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1745
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 512353,
+            "status_codes": {
+              "200": 512353
+            },
+            "rps": 34152.4,
+            "p50_ms": 0.864,
+            "p99_ms": 2.682,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 27
+            },
+            "cpu_s_per_1k": 0.1708
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.446,
+            "p99_ms": 1.839,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3335
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 1201613,
+            "status_codes": {
+              "200": 1201613
+            },
+            "rps": 80091.3,
+            "p50_ms": 0.385,
+            "p99_ms": 0.909,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 0.0648
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.455,
+            "p99_ms": 1.612,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3246
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 14.92,
+        "footprint_mb": 5.38
+      },
+      "round": 2
+    },
+    {
+      "variant": "py-original",
+      "idle": {
+        "rss_mb": 72.67,
+        "footprint_mb": 56.0,
+        "processes": 2
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 37681,
+            "status_codes": {
+              "200": 37681
+            },
+            "rps": 2513.3,
+            "p50_ms": 0.394,
+            "p99_ms": 0.532,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.3981
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.22,
+            "p99_ms": 6.408,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.4573
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 36226,
+            "status_codes": {
+              "200": 36226
+            },
+            "rps": 2416.8,
+            "p50_ms": 0.409,
+            "p99_ms": 0.542,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.4141
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.275,
+            "p99_ms": 5.031,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.4865
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 37899,
+            "status_codes": {
+              "200": 37899
+            },
+            "rps": 2528.5,
+            "p50_ms": 0.39,
+            "p99_ms": 0.859,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.3956
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.215,
+            "p99_ms": 6.099,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.4708
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 35775,
+            "status_codes": {
+              "200": 35775
+            },
+            "rps": 2387.0,
+            "p50_ms": 0.412,
+            "p99_ms": 0.568,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.4193
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 1.23,
+            "p99_ms": 5.274,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.4701
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 10030,
+            "status_codes": {
+              "200": 10030
+            },
+            "rps": 670.7,
+            "p50_ms": 1.48,
+            "p99_ms": 1679.224,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.495
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.907,
+            "p99_ms": 2.643,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.8878
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 76.44,
+        "footprint_mb": 59.0
+      },
+      "round": 3
+    },
+    {
+      "variant": "py-tuned",
+      "idle": {
+        "rss_mb": 367.59,
+        "footprint_mb": 298.0,
+        "processes": 9
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 105985,
+            "status_codes": {
+              "200": 105985
+            },
+            "rps": 7066.2,
+            "p50_ms": 3.349,
+            "p99_ms": 17.137,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 1.0552
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.281,
+            "p99_ms": 4.425,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.7067
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 103125,
+            "status_codes": {
+              "200": 103125
+            },
+            "rps": 6875.3,
+            "p50_ms": 3.558,
+            "p99_ms": 17.38,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 1.0554
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.199,
+            "p99_ms": 4.737,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.5037
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 105194,
+            "status_codes": {
+              "200": 105194
+            },
+            "rps": 7013.3,
+            "p50_ms": 3.48,
+            "p99_ms": 16.999,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 1.0342
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 1.332,
+            "p99_ms": 4.809,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.7264
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 102561,
+            "status_codes": {
+              "200": 102561
+            },
+            "rps": 6837.7,
+            "p50_ms": 3.515,
+            "p99_ms": 17.541,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 1.0622
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.2,
+            "p50_ms": 1.268,
+            "p99_ms": 4.465,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 4
+            },
+            "cpu_s_per_1k": 1.6972
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 53912,
+            "status_codes": {
+              "200": 53912
+            },
+            "rps": 3595.2,
+            "p50_ms": 4.868,
+            "p99_ms": 54.033,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 2.0352
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.943,
+            "p99_ms": 3.21,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 2.0155
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 370.66,
+        "footprint_mb": 310.0
+      },
+      "round": 3
+    },
+    {
+      "variant": "rust",
+      "idle": {
+        "rss_mb": 12.14,
+        "footprint_mb": 5.64,
+        "processes": 1
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 608491,
+            "status_codes": {
+              "200": 608491
+            },
+            "rps": 40559.4,
+            "p50_ms": 0.773,
+            "p99_ms": 1.572,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 0.157
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.724,
+            "p99_ms": 2.742,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.5848
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 575491,
+            "status_codes": {
+              "200": 575491
+            },
+            "rps": 38358.8,
+            "p50_ms": 0.817,
+            "p99_ms": 1.709,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.163
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 399.7,
+            "p50_ms": 0.772,
+            "p99_ms": 3.033,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.625
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 1444457,
+            "status_codes": {
+              "200": 1444457
+            },
+            "rps": 96267.1,
+            "p50_ms": 0.316,
+            "p99_ms": 0.791,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 0.0408
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.274,
+            "p99_ms": 1.568,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1917
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 807001,
+            "status_codes": {
+              "200": 807001
+            },
+            "rps": 53790.9,
+            "p50_ms": 0.58,
+            "p99_ms": 1.257,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.1091
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.437,
+            "p99_ms": 2.67,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3122
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 1058784,
+            "status_codes": {
+              "200": 1058784
+            },
+            "rps": 70559.9,
+            "p50_ms": 0.435,
+            "p99_ms": 1.083,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.0754
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 0.488,
+            "p99_ms": 1.559,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3661
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 15.8,
+        "footprint_mb": 6.08
+      },
+      "round": 3
+    },
+    {
+      "variant": "rust-axum",
+      "idle": {
+        "rss_mb": 11.78,
+        "footprint_mb": 4.41,
+        "processes": 1
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 1726002,
+            "status_codes": {
+              "200": 1726002
+            },
+            "rps": 115049.1,
+            "p50_ms": 0.264,
+            "p99_ms": 0.632,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.0313
+          },
+          "open": {
+            "requests": 5998,
+            "status_codes": {
+              "200": 5998
+            },
+            "rps": 399.9,
+            "p50_ms": 0.271,
+            "p99_ms": 1.857,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1736
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 1603895,
+            "status_codes": {
+              "200": 1603895
+            },
+            "rps": 106903.0,
+            "p50_ms": 0.284,
+            "p99_ms": 0.708,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 0.0367
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 0.326,
+            "p99_ms": 1.55,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.2333
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 1737719,
+            "status_codes": {
+              "200": 1737719
+            },
+            "rps": 115813.3,
+            "p50_ms": 0.255,
+            "p99_ms": 0.751,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0293
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.264,
+            "p99_ms": 1.733,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1644
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 518047,
+            "status_codes": {
+              "200": 518047
+            },
+            "rps": 34533.0,
+            "p50_ms": 0.848,
+            "p99_ms": 2.769,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 0.1719
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 399.9,
+            "p50_ms": 0.43,
+            "p99_ms": 1.747,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3246
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 1220972,
+            "status_codes": {
+              "200": 1220972
+            },
+            "rps": 81383.1,
+            "p50_ms": 0.379,
+            "p99_ms": 0.89,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0649
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.447,
+            "p99_ms": 2.04,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3206
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 14.81,
+        "footprint_mb": 5.39
+      },
+      "round": 3
+    },
+    {
+      "variant": "py-original",
+      "idle": {
+        "rss_mb": 71.17,
+        "footprint_mb": 54.0,
+        "processes": 2
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 37572,
+            "status_codes": {
+              "200": 37572
+            },
+            "rps": 2506.3,
+            "p50_ms": 0.395,
+            "p99_ms": 0.524,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.3992
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 1.274,
+            "p99_ms": 6.025,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.5057
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 36230,
+            "status_codes": {
+              "200": 36230
+            },
+            "rps": 2416.7,
+            "p50_ms": 0.409,
+            "p99_ms": 0.571,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.414
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.277,
+            "p99_ms": 6.403,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.4943
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 37945,
+            "status_codes": {
+              "200": 37945
+            },
+            "rps": 2531.3,
+            "p50_ms": 0.389,
+            "p99_ms": 0.557,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.3953
+          },
+          "open": {
+            "requests": 5999,
+            "status_codes": {
+              "200": 5999
+            },
+            "rps": 400.1,
+            "p50_ms": 1.243,
+            "p99_ms": 5.806,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 1.489
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 35677,
+            "status_codes": {
+              "200": 35677
+            },
+            "rps": 2380.3,
+            "p50_ms": 0.413,
+            "p99_ms": 0.564,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.4203
+          },
+          "open": {
+            "requests": 6001,
+            "status_codes": {
+              "200": 6001
+            },
+            "rps": 400.0,
+            "p50_ms": 1.241,
+            "p99_ms": 5.404,
+            "success_rate": 1.0,
+            "errors": {},
+            "cpu_s_per_1k": 1.4691
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 10063,
+            "status_codes": {
+              "200": 10063
+            },
+            "rps": 672.9,
+            "p50_ms": 1.478,
+            "p99_ms": 1518.393,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.4902
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.906,
+            "p99_ms": 2.62,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.889
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 76.47,
+        "footprint_mb": 57.0
+      },
+      "round": 4
+    },
+    {
+      "variant": "py-tuned",
+      "idle": {
+        "rss_mb": 368.42,
+        "footprint_mb": 287.0,
+        "processes": 9
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 104675,
+            "status_codes": {
+              "200": 104675
+            },
+            "rps": 6978.4,
+            "p50_ms": 3.438,
+            "p99_ms": 17.541,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.062
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 399.9,
+            "p50_ms": 1.296,
+            "p99_ms": 4.557,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.6829
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 97028,
+            "status_codes": {
+              "200": 97028
+            },
+            "rps": 6468.6,
+            "p50_ms": 3.687,
+            "p99_ms": 20.004,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 27
+            },
+            "cpu_s_per_1k": 1.069
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 399.9,
+            "p50_ms": 1.305,
+            "p99_ms": 5.137,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 1
+            },
+            "cpu_s_per_1k": 1.7074
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 103242,
+            "status_codes": {
+              "200": 103242
+            },
+            "rps": 6883.2,
+            "p50_ms": 3.662,
+            "p99_ms": 16.533,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 1.0237
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 1.239,
+            "p99_ms": 4.644,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.6882
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 101793,
+            "status_codes": {
+              "200": 101793
+            },
+            "rps": 6787.2,
+            "p50_ms": 3.677,
+            "p99_ms": 17.3,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 1.0729
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.1,
+            "p50_ms": 1.298,
+            "p99_ms": 4.542,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 1.7724
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 53856,
+            "status_codes": {
+              "200": 53856
+            },
+            "rps": 3592.0,
+            "p50_ms": 4.783,
+            "p99_ms": 57.913,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 2.0374
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 1.948,
+            "p99_ms": 4.652,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 2.0289
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 371.2,
+        "footprint_mb": 300.0
+      },
+      "round": 4
+    },
+    {
+      "variant": "rust",
+      "idle": {
+        "rss_mb": 11.98,
+        "footprint_mb": 5.52,
+        "processes": 1
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 590554,
+            "status_codes": {
+              "200": 590554
+            },
+            "rps": 39365.0,
+            "p50_ms": 0.794,
+            "p99_ms": 1.669,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 31
+            },
+            "cpu_s_per_1k": 0.1598
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.2,
+            "p50_ms": 0.759,
+            "p99_ms": 3.205,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 0.6294
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 564292,
+            "status_codes": {
+              "200": 564292
+            },
+            "rps": 37609.5,
+            "p50_ms": 0.83,
+            "p99_ms": 1.747,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.1659
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.2,
+            "p50_ms": 0.817,
+            "p99_ms": 2.818,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 3
+            },
+            "cpu_s_per_1k": 0.6752
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 1409974,
+            "status_codes": {
+              "200": 1409974
+            },
+            "rps": 93965.2,
+            "p50_ms": 0.321,
+            "p99_ms": 0.858,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 30
+            },
+            "cpu_s_per_1k": 0.0414
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.288,
+            "p99_ms": 1.662,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.2014
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 781648,
+            "status_codes": {
+              "200": 781648
+            },
+            "rps": 52097.5,
+            "p50_ms": 0.593,
+            "p99_ms": 1.402,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 28
+            },
+            "cpu_s_per_1k": 0.1074
+          },
+          "open": {
+            "requests": 6001,
+            "status_codes": {
+              "200": 6001
+            },
+            "rps": 400.1,
+            "p50_ms": 0.422,
+            "p99_ms": 1.791,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3183
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 1044992,
+            "status_codes": {
+              "200": 1044992
+            },
+            "rps": 69654.1,
+            "p50_ms": 0.44,
+            "p99_ms": 1.083,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 32
+            },
+            "cpu_s_per_1k": 0.0772
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.495,
+            "p99_ms": 2.127,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3828
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 15.8,
+        "footprint_mb": 5.94
+      },
+      "round": 4
+    },
+    {
+      "variant": "rust-axum",
+      "idle": {
+        "rss_mb": 12.14,
+        "footprint_mb": 4.58,
+        "processes": 1
+      },
+      "workloads": {
+        "get": {
+          "closed": {
+            "requests": 1722527,
+            "status_codes": {
+              "200": 1722527
+            },
+            "rps": 114822.4,
+            "p50_ms": 0.265,
+            "p99_ms": 0.635,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0318
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.27,
+            "p99_ms": 1.499,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1739
+          }
+        },
+        "post-json": {
+          "closed": {
+            "requests": 1570996,
+            "status_codes": {
+              "200": 1570996
+            },
+            "rps": 104714.3,
+            "p50_ms": 0.287,
+            "p99_ms": 0.774,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0371
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.335,
+            "p99_ms": 2.07,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.246
+          }
+        },
+        "headers": {
+          "closed": {
+            "requests": 1764320,
+            "status_codes": {
+              "200": 1764320
+            },
+            "rps": 117599.1,
+            "p50_ms": 0.255,
+            "p99_ms": 0.666,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0294
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 399.7,
+            "p50_ms": 0.273,
+            "p99_ms": 1.556,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.1736
+          }
+        },
+        "gzip": {
+          "closed": {
+            "requests": 516908,
+            "status_codes": {
+              "200": 516908
+            },
+            "rps": 34456.2,
+            "p50_ms": 0.851,
+            "p99_ms": 2.769,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.1723
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.441,
+            "p99_ms": 2.605,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3315
+          }
+        },
+        "bytes": {
+          "closed": {
+            "requests": 1229790,
+            "status_codes": {
+              "200": 1229790
+            },
+            "rps": 81970.1,
+            "p50_ms": 0.377,
+            "p99_ms": 0.88,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 29
+            },
+            "cpu_s_per_1k": 0.0647
+          },
+          "open": {
+            "requests": 6000,
+            "status_codes": {
+              "200": 6000
+            },
+            "rps": 400.0,
+            "p50_ms": 0.443,
+            "p99_ms": 1.984,
+            "success_rate": 1.0,
+            "errors": {
+              "aborted due to deadline": 2
+            },
+            "cpu_s_per_1k": 0.3216
+          }
+        }
+      },
+      "peak": {
+        "rss_mb": 15.05,
+        "footprint_mb": 5.45
+      },
+      "round": 4
+    }
+  ]
+}

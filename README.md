@@ -7,5 +7,6 @@ run the benchmarks and compare the numbers with your own machine.
 | Folder | What it shows |
 | --- | --- |
 | [`open-world-city/`](open-world-city/) | How an open-world city can afford crowds, traffic and streaming in one frame: neighbour search with a uniform grid, time slicing, A* on a coarse road graph, and a single-thread frame budget. |
+| [`rust-rewrite/`](rust-rewrite/) | Is it worth rewriting in Rust? httpbin ported twice by an AI agent, a differential judge ("shadow mode") against the original, and a CPU, latency and memory benchmark of all versions. |
 
-Licensed under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE), except code derived from third-party projects, which keeps its own license (see each folder).

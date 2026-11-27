@@ -1,0 +1,204 @@
+{
+  "summary": {
+    "label": "holdout3-calibration",
+    "note": "holdout v3: 46 families, 0 requests in common with corpus.jsonl, never seen by any agent; original-vs-original",
+    "time": "2026-11-27T07:31:59",
+    "corpus": "corpus-holdout.jsonl",
+    "corpus_sha256": "2b656a04bfab7a2a",
+    "judge_sha256": "ee00c6aa20111561",
+    "requests": 505,
+    "matched": 505,
+    "match_rate": 1.0,
+    "fingerprints": 0,
+    "families_fully_matched": 46,
+    "families": 46,
+    "judge_seconds": 20.1
+  },
+  "fingerprints": {},
+  "families": {
+    "absolute-redirect": {
+      "ok": 3,
+      "total": 3
+    },
+    "anything": {
+      "ok": 52,
+      "total": 52
+    },
+    "base64": {
+      "ok": 6,
+      "total": 6
+    },
+    "basic-auth": {
+      "ok": 4,
+      "total": 4
+    },
+    "bearer": {
+      "ok": 4,
+      "total": 4
+    },
+    "brotli": {
+      "ok": 3,
+      "total": 3
+    },
+    "bytes": {
+      "ok": 5,
+      "total": 5
+    },
+    "cache": {
+      "ok": 4,
+      "total": 4
+    },
+    "cache-n": {
+      "ok": 5,
+      "total": 5
+    },
+    "cookies": {
+      "ok": 2,
+      "total": 2
+    },
+    "cookies-delete": {
+      "ok": 7,
+      "total": 7
+    },
+    "cookies-set": {
+      "ok": 13,
+      "total": 13
+    },
+    "deflate": {
+      "ok": 3,
+      "total": 3
+    },
+    "delay": {
+      "ok": 11,
+      "total": 11
+    },
+    "delete": {
+      "ok": 36,
+      "total": 36
+    },
+    "digest-auth": {
+      "ok": 8,
+      "total": 8
+    },
+    "docs": {
+      "ok": 7,
+      "total": 7
+    },
+    "drip": {
+      "ok": 5,
+      "total": 5
+    },
+    "dump": {
+      "ok": 5,
+      "total": 5
+    },
+    "etag": {
+      "ok": 8,
+      "total": 8
+    },
+    "formats": {
+      "ok": 7,
+      "total": 7
+    },
+    "get": {
+      "ok": 65,
+      "total": 65
+    },
+    "gzip": {
+      "ok": 2,
+      "total": 2
+    },
+    "head": {
+      "ok": 5,
+      "total": 5
+    },
+    "headers": {
+      "ok": 9,
+      "total": 9
+    },
+    "hidden-basic-auth": {
+      "ok": 4,
+      "total": 4
+    },
+    "image": {
+      "ok": 4,
+      "total": 4
+    },
+    "ip": {
+      "ok": 7,
+      "total": 7
+    },
+    "links": {
+      "ok": 4,
+      "total": 4
+    },
+    "method": {
+      "ok": 4,
+      "total": 4
+    },
+    "not-found": {
+      "ok": 6,
+      "total": 6
+    },
+    "options": {
+      "ok": 3,
+      "total": 3
+    },
+    "patch": {
+      "ok": 36,
+      "total": 36
+    },
+    "post": {
+      "ok": 34,
+      "total": 34
+    },
+    "put": {
+      "ok": 36,
+      "total": 36
+    },
+    "range": {
+      "ok": 7,
+      "total": 7
+    },
+    "redirect": {
+      "ok": 4,
+      "total": 4
+    },
+    "redirect-to": {
+      "ok": 10,
+      "total": 10
+    },
+    "relative-redirect": {
+      "ok": 3,
+      "total": 3
+    },
+    "response-headers": {
+      "ok": 15,
+      "total": 15
+    },
+    "status": {
+      "ok": 30,
+      "total": 30
+    },
+    "stream": {
+      "ok": 4,
+      "total": 4
+    },
+    "stream-bytes": {
+      "ok": 5,
+      "total": 5
+    },
+    "user-agent": {
+      "ok": 6,
+      "total": 6
+    },
+    "uuid": {
+      "ok": 3,
+      "total": 3
+    },
+    "zstd": {
+      "ok": 1,
+      "total": 1
+    }
+  }
+}

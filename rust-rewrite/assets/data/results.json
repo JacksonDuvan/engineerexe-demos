@@ -1,0 +1,339 @@
+{
+  "note": "Derives the numbers the video shows from the raw benchmark files.",
+  "source": "bench-3.json",
+  "meta": {
+    "date": "2026-11-26T20:13:01",
+    "machine": "Apple M1 Pro",
+    "memory_gb": 16,
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14) (Homebrew)",
+    "python": "Python 3.12.7",
+    "gunicorn": "gunicorn (version 26.2.0)",
+    "build_profiles": {
+      "rust": "opt-level 3, flate2 with system zlib (agent's choice)",
+      "rust-cached": "same as rust",
+      "rust-axum": "opt-level 3, lto thin, codegen-units 1, flate2 default backend (agent's choice)"
+    },
+    "order": "rotated every round",
+    "macos": "26.6.1",
+    "cores": 8,
+    "load_before": [
+      1.32,
+      2.58,
+      4.34
+    ],
+    "rounds": 5,
+    "duration_s": 15,
+    "open_rate_rps": 400,
+    "closed_concurrency": 32,
+    "variants": {
+      "py-original": "bench/httpbin-py/.venv/bin/gunicorn -b 127.0.0.1:18100 --no-control-socket httpbin:app -k gevent",
+      "py-tuned": "bench/httpbin-py/.venv/bin/gunicorn -b 127.0.0.1:18100 --no-control-socket httpbin:app -k gevent -w 8",
+      "rust": "bench/httpbin-rs/target/release/httpbin-rs",
+      "rust-cached": "bench/httpbin-rs/target-perf/release/httpbin-rs",
+      "rust-axum": "bench/httpbin-rs-axum/target/release/httpbin-rs-axum"
+    },
+    "workloads": [
+      "get GET /get?a=1&b=dos",
+      "post-json POST /post",
+      "headers GET /headers",
+      "gzip GET /gzip",
+      "bytes GET /bytes/4096?seed=42"
+    ],
+    "load_generator": "oha 1.17.0"
+  },
+  "load_at_start": {
+    "min": 1.32,
+    "max": 4.95,
+    "median": 2.44
+  },
+  "table": {
+    "py-original": {
+      "idle_rss_mb": 71.77,
+      "idle_footprint_mb": 54.0,
+      "peak_rss_mb": 76.03,
+      "processes": 2,
+      "workloads": {
+        "get": {
+          "max_rps": 2626.7,
+          "cpu_ms_per_request": 1.438,
+          "p50_ms": 1.198,
+          "p99_ms": 5.989
+        },
+        "post-json": {
+          "max_rps": 2481.0,
+          "cpu_ms_per_request": 1.45,
+          "p50_ms": 1.225,
+          "p99_ms": 5.94
+        },
+        "headers": {
+          "max_rps": 2612.9,
+          "cpu_ms_per_request": 1.452,
+          "p50_ms": 1.204,
+          "p99_ms": 6.587
+        },
+        "gzip": {
+          "max_rps": 2473.3,
+          "cpu_ms_per_request": 1.444,
+          "p50_ms": 1.22,
+          "p99_ms": 5.797
+        },
+        "bytes": {
+          "max_rps": 677.4,
+          "cpu_ms_per_request": 1.886,
+          "p50_ms": 1.902,
+          "p99_ms": 2.718
+        }
+      }
+    },
+    "py-tuned": {
+      "idle_rss_mb": 365.75,
+      "idle_footprint_mb": 286.0,
+      "peak_rss_mb": 383.34,
+      "processes": 9,
+      "workloads": {
+        "get": {
+          "max_rps": 7225.2,
+          "cpu_ms_per_request": 1.725,
+          "p50_ms": 1.362,
+          "p99_ms": 4.827
+        },
+        "post-json": {
+          "max_rps": 7093.1,
+          "cpu_ms_per_request": 1.703,
+          "p50_ms": 1.304,
+          "p99_ms": 4.585
+        },
+        "headers": {
+          "max_rps": 7208.7,
+          "cpu_ms_per_request": 1.748,
+          "p50_ms": 1.427,
+          "p99_ms": 4.597
+        },
+        "gzip": {
+          "max_rps": 7032.0,
+          "cpu_ms_per_request": 1.751,
+          "p50_ms": 1.299,
+          "p99_ms": 4.542
+        },
+        "bytes": {
+          "max_rps": 3678.2,
+          "cpu_ms_per_request": 2.032,
+          "p50_ms": 1.948,
+          "p99_ms": 2.892
+        }
+      }
+    },
+    "rust": {
+      "idle_rss_mb": 12.12,
+      "idle_footprint_mb": 5.42,
+      "peak_rss_mb": 15.83,
+      "processes": 1,
+      "workloads": {
+        "get": {
+          "max_rps": 40074.3,
+          "cpu_ms_per_request": 0.618,
+          "p50_ms": 0.759,
+          "p99_ms": 3.265
+        },
+        "post-json": {
+          "max_rps": 38148.9,
+          "cpu_ms_per_request": 0.638,
+          "p50_ms": 0.787,
+          "p99_ms": 3.258
+        },
+        "headers": {
+          "max_rps": 95905.6,
+          "cpu_ms_per_request": 0.197,
+          "p50_ms": 0.279,
+          "p99_ms": 1.622
+        },
+        "gzip": {
+          "max_rps": 53590.7,
+          "cpu_ms_per_request": 0.299,
+          "p50_ms": 0.403,
+          "p99_ms": 1.743
+        },
+        "bytes": {
+          "max_rps": 70555.6,
+          "cpu_ms_per_request": 0.381,
+          "p50_ms": 0.496,
+          "p99_ms": 1.993
+        }
+      }
+    },
+    "rust-axum": {
+      "idle_rss_mb": 11.75,
+      "idle_footprint_mb": 4.47,
+      "peak_rss_mb": 14.75,
+      "processes": 1,
+      "workloads": {
+        "get": {
+          "max_rps": 114836.7,
+          "cpu_ms_per_request": 0.185,
+          "p50_ms": 0.284,
+          "p99_ms": 1.668
+        },
+        "post-json": {
+          "max_rps": 105781.7,
+          "cpu_ms_per_request": 0.232,
+          "p50_ms": 0.325,
+          "p99_ms": 1.479
+        },
+        "headers": {
+          "max_rps": 117415.3,
+          "cpu_ms_per_request": 0.169,
+          "p50_ms": 0.267,
+          "p99_ms": 1.258
+        },
+        "gzip": {
+          "max_rps": 34476.4,
+          "cpu_ms_per_request": 0.327,
+          "p50_ms": 0.428,
+          "p99_ms": 1.657
+        },
+        "bytes": {
+          "max_rps": 81668.5,
+          "cpu_ms_per_request": 0.316,
+          "p50_ms": 0.439,
+          "p99_ms": 1.505
+        }
+      }
+    },
+    "rust-cached": {
+      "idle_rss_mb": 9.69,
+      "idle_footprint_mb": 4.66,
+      "peak_rss_mb": 13.78,
+      "processes": 1,
+      "workloads": {
+        "get": {
+          "max_rps": 92379.3,
+          "cpu_ms_per_request": 0.224,
+          "p50_ms": 0.319,
+          "p99_ms": 1.777
+        },
+        "post-json": {
+          "max_rps": 84057.2,
+          "cpu_ms_per_request": 0.284,
+          "p50_ms": 0.381,
+          "p99_ms": 2.215
+        },
+        "headers": {
+          "max_rps": 97072.0,
+          "cpu_ms_per_request": 0.202,
+          "p50_ms": 0.288,
+          "p99_ms": 2.083
+        },
+        "gzip": {
+          "max_rps": 53458.4,
+          "cpu_ms_per_request": 0.313,
+          "p50_ms": 0.403,
+          "p99_ms": 2.175
+        },
+        "bytes": {
+          "max_rps": 69549.9,
+          "cpu_ms_per_request": 0.391,
+          "p50_ms": 0.518,
+          "p99_ms": 2.574
+        }
+      }
+    }
+  },
+  "vs_py_original": {
+    "py-tuned": {
+      "get": {
+        "cpu_change_pct": 20.0,
+        "throughput_x": 2.8
+      },
+      "post-json": {
+        "cpu_change_pct": 17.4,
+        "throughput_x": 2.9
+      },
+      "headers": {
+        "cpu_change_pct": 20.4,
+        "throughput_x": 2.8
+      },
+      "gzip": {
+        "cpu_change_pct": 21.3,
+        "throughput_x": 2.8
+      },
+      "bytes": {
+        "cpu_change_pct": 7.7,
+        "throughput_x": 5.4
+      },
+      "median_cpu_change_pct": 20.0,
+      "idle_rss_change_pct": 409.6
+    },
+    "rust": {
+      "get": {
+        "cpu_change_pct": -57.0,
+        "throughput_x": 15.3
+      },
+      "post-json": {
+        "cpu_change_pct": -56.0,
+        "throughput_x": 15.4
+      },
+      "headers": {
+        "cpu_change_pct": -86.4,
+        "throughput_x": 36.7
+      },
+      "gzip": {
+        "cpu_change_pct": -79.3,
+        "throughput_x": 21.7
+      },
+      "bytes": {
+        "cpu_change_pct": -79.8,
+        "throughput_x": 104.2
+      },
+      "median_cpu_change_pct": -79.3,
+      "idle_rss_change_pct": -83.1
+    },
+    "rust-axum": {
+      "get": {
+        "cpu_change_pct": -87.1,
+        "throughput_x": 43.7
+      },
+      "post-json": {
+        "cpu_change_pct": -84.0,
+        "throughput_x": 42.6
+      },
+      "headers": {
+        "cpu_change_pct": -88.4,
+        "throughput_x": 44.9
+      },
+      "gzip": {
+        "cpu_change_pct": -77.4,
+        "throughput_x": 13.9
+      },
+      "bytes": {
+        "cpu_change_pct": -83.2,
+        "throughput_x": 120.6
+      },
+      "median_cpu_change_pct": -84.0,
+      "idle_rss_change_pct": -83.6
+    },
+    "rust-cached": {
+      "get": {
+        "cpu_change_pct": -84.4,
+        "throughput_x": 35.2
+      },
+      "post-json": {
+        "cpu_change_pct": -80.4,
+        "throughput_x": 33.9
+      },
+      "headers": {
+        "cpu_change_pct": -86.1,
+        "throughput_x": 37.2
+      },
+      "gzip": {
+        "cpu_change_pct": -78.3,
+        "throughput_x": 21.6
+      },
+      "bytes": {
+        "cpu_change_pct": -79.3,
+        "throughput_x": 102.7
+      },
+      "median_cpu_change_pct": -80.4,
+      "idle_rss_change_pct": -86.5
+    }
+  }
+}

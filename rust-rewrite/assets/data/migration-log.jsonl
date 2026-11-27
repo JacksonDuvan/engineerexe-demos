@@ -1,0 +1,20 @@
+{"time": "2026-11-26T15:22:42", "event": "port-v0-start", "note": "worker agent starts the Rust port from the Python source and test_httpbin.py; the judge and corpus are hidden from it in this round"}
+{"time": "2026-11-26T15:24:34", "event": "heavy-pause", "note": "user test battery running until ~16:30: worker writes code only, no builds/tests/servers"}
+{"time": "2026-11-26T15:49:57", "event": "pause-violated", "note": "worker started cargo build at 15:49:57 despite the pause message sent 15:24:34 (target/ created 15:49:57); builds and one test-suite run until ~16:00 during the user test battery"}
+{"time": "2026-11-26T16:00:23", "event": "port-v0-done", "note": "worker reports 122/122 tests over HTTP, 7060 lines of Rust in 12 files, hand-written HTTP/1.x server on tokio (no axum/hyper), 13 guesses listed in PORT_NOTES.md; judge not yet run"}
+{"time": "2026-11-26T16:01:10", "event": "pause-received", "note": "correction to pause-violated: the worker reports the pause message only reached it at 16:01:10, after round 0 finished (16:00:23); builds 15:50-16:00 ran because the message was not delivered in time, not because it was ignored"}
+{"time": "2026-11-26T17:30:29", "event": "resume", "note": "user confirmed the test battery finished; resuming measurements"}
+{"time": "2026-11-26T17:32:04", "event": "round-1-sent", "note": "judge port-v0: 504/505, 3 fingerprints all on POST /delay/inf; fingerprint report sent to port-worker"}
+{"time": "2026-11-26T17:32:04", "event": "tests-only-port-start", "note": "second, independent port (B): typical axum rewrite guided only by the source and the test suite, no access to the running original or to port A"}
+{"time": "2026-11-26T17:33:56", "event": "round-1-done", "note": "cause: parse_seconds returned out-of-range for inf instead of float(inf); fix +3/-1 lines in helpers.rs; 122/122 tests"}
+{"time": "2026-11-26T17:51:17", "event": "tests-only-port-done", "note": "port B (axum, tests only): 17:32:23-17:51:17, 3745 lines, 122/122 tests, 20 guesses in NOTES.md"}
+{"time": "2026-11-26T17:52:54", "event": "axum-round-1-sent", "note": "judge axum-v0: 482/505 with 122/122 tests, 22 fingerprints; shape-only report sent"}
+{"time": "2026-11-26T18:07:18", "event": "axum-round-1-done", "note": "port B round 1: 17:52:59-18:07:18, +934/-45 lines in src, 4634 lines total, 122/122 tests; replaced tower-http ServeDir, added a request-line fixer under hyper"}
+{"time": "2026-11-26T18:10:07", "event": "axum-round-2-done", "note": "port B round 2: 18:09:13-18:10:07, +2/-1 in formats.rs (url_for endpoint table mapped view_landing_page to / instead of /legacy), 4635 lines"}
+{"time": "2026-11-26T18:13:48", "event": "bench-start", "note": "4 variants x 5 rounds x 5 workloads, 15 s closed (c=32) + 15 s open at 400 rps, interleaved"}
+{"time": "2026-11-26T19:06:37", "event": "bench-done", "note": "bench.json written; port A 3x slower than port B on /get"}
+{"time": "2026-11-26T19:07:58", "event": "profile-port-a", "note": "macOS sample, 6 s on GET /get at c=32: hottest frames are regex compilation (Regex::new -> thompson compiler) per request; bench/profile-port-a-get.txt; perf round sent to port-worker"}
+{"time": "2026-11-26T19:09:24", "event": "perf-round-done", "note": "port A perf round: 19:08:08-19:09:24, 17 regexes compiled once (OnceLock), +36/-20 lines, 122/122 tests; binary target-perf/"}
+{"time": "2026-11-26T19:10:38", "event": "bench2-start", "note": "second bench: py-original (anchor), rust, rust-cached, rust-axum; 5 rounds, same settings"}
+{"time": "2026-11-26T20:13:00", "event": "bench3-start", "note": "after gate A review: single run with all 5 variants, order rotated per round, waits for load < 2.5, versions recorded; replaces bench.json/bench-2.json for the video"}
+{"time": "2026-11-27T07:26:15", "event": "agent-model", "note": "record added after the fact: every worker agent (ports A and B, all rounds) ran as a Claude Code subagent of the orchestrating session, which runs on claude-opus-5-5 (subagents inherit the session model)"}
