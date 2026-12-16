@@ -1,0 +1,119 @@
+{
+ "n_files": 15,
+ "total_mb": 2403.8,
+ "linearity_pair_mb": 1410.2,
+ "linearity_coeffs_shape": [
+  10,
+  4096,
+  4096
+ ],
+ "raw_mb": 514.2,
+ "ratio_to_raw": 4.67,
+ "files": [
+  {
+   "type": "apcorr",
+   "file": "roman_wfi_apcorr_0024.asdf",
+   "mb": 0.0,
+   "detector": "WFI03",
+   "description": "Aperture Correction Reference File\nIntended for romancal version: >0.22.0\nroman_datamodels version: 0.31.0\nstpsf: 2.2\n\nSimulated aperture corrections are generated using stpsf to model PSFs and compute encircled energy (EE) profiles directly via stpsf.measure_ee. The aperture corrections are organiz"
+  },
+  {
+   "type": "dark",
+   "file": "roman_wfi_dark_0646.asdf",
+   "mb": 134.8,
+   "detector": "WFI03",
+   "description": "A dark rate image was determined using in-flight data from CAR-94 (PID 1027) combining iterations from Passes 11, 12, 13, 14, 16, 17, 18, 19, 20 that were obtained between 2026-09-15 and 2026-11-15. The dark rates were tested against long darks in CAR-142 (PID 1010) taken between 2026-09-15 and 2026"
+  },
+  {
+   "type": "darkdecaysignal",
+   "file": "roman_wfi_darkdecaysignal_0001.asdf",
+   "mb": 0.0,
+   "detector": "WFI01",
+   "description": "New calibration reference file that has properties of amplitude and time constant for each WFI detector for an exponential decay dark signal to be removed with romancal."
+  },
+  {
+   "type": "distortion",
+   "file": "roman_wfi_distortion_0131.asdf",
+   "mb": 0.0,
+   "detector": "WFI03",
+   "description": "Roman WFI distortion reference file. This file was derived from the distortion terms in the Science Instrument Aperture File (SIAF) in PRDOPSRSOC-14. This file updates the DISTORTION using on-orbit values from Roman commissioning and is valid for observations taken starting with CAR-86.17 (EP 12, Pa"
+  },
+  {
+   "type": "epsf",
+   "file": "roman_wfi_epsf_0302.asdf",
+   "mb": 67.3,
+   "detector": "WFI03",
+   "description": "Roman WFI empirical, effective PSF (ePSF) library computed using in-flight data from CAR-140 (PID 1008). Arrays are (focus, spectral type, grid position, y, x) on a grid oversampled by a factor of 4. Each model is already integrated over the pixels, and is normalized to have a volume equal to the ov"
+  },
+  {
+   "type": "flat",
+   "file": "roman_wfi_flat_0667.asdf",
+   "mb": 134.5,
+   "detector": "WFI03",
+   "description": "Flat reference file from RCS LED band 5, normalized to the dark element. We approximate this flat to filter F158. Pixel-to-pixel variation (P-Flat) derived from CAR-94 (PID 1027) pass 17. The low-frequency variation (L-Flat) component is already applied as derived from CAR-140 (results from 10-24-20"
+  },
+  {
+   "type": "gain",
+   "file": "roman_wfi_gain_0064.asdf",
+   "mb": 67.5,
+   "detector": "WFI03",
+   "description": "Gain calibration reference files were derived from TVAC1, TVAC2, and SCIPA Thermal Vacuum Tests of the Roman Wide Field Instrument. The calibration used the methodology in DOI 10.1088/1538-3873/ae1dab. Data used are a combination of flatfields illuminated to about 10% of full well and dark exposures"
+  },
+  {
+   "type": "integralnonlinearity",
+   "file": "roman_wfi_integralnonlinearity_0017.asdf",
+   "mb": 16.9,
+   "detector": "WFI03",
+   "description": "To support new integral non-linearity correction development for B21. The integral non-linearity correction is applied to each channel, numbered left to right from 1 to 32, with each channel correcting 128 pixels at a time. The correction is applied from the instrument or detectorreference frame to "
+  },
+  {
+   "type": "inverselinearity",
+   "file": "roman_wfi_inverselinearity_0082.asdf",
+   "mb": 738.6,
+   "detector": "WFI03",
+   "description": "Inverse linearity files describe polynomials that approximately invert the linearity polynomials over the range from the pedestal extension in this file up to saturation. The inverse linearity coefficients are directly tied to linearity coefficients derived from a combination of ground-based data fr"
+  },
+  {
+   "type": "linearity",
+   "file": "roman_wfi_linearity_0083.asdf",
+   "mb": 671.6,
+   "detector": "WFI03",
+   "description": "Linearity files were made from both ground-based from TVAC1, TVAC2, and SCIPA Thermal Vacuum Tests of the Roman Wide Field Instrument and in-flight data from CAR 143 (PID 1011) and CAR 094 (PID 1027).  The method used is that published in 10.1088/1538-3873/ae2713.  All linearity corrections are appr"
+  },
+  {
+   "type": "mask",
+   "file": "roman_wfi_mask_0108.asdf",
+   "mb": 0.7,
+   "detector": "WFI03",
+   "description": "Roman WFI science bad pixel masks, created using CAR-094 (PID 1027) data from Passes 17, 18, 19, 20, 21 taken from 2026-10-26 to 2026-11-15. This mask is best for data taken an instrument warming/cooling cycle on 2026-10-20 and prior an instrument warming/cooling cycle on 2026-11-18. The mask refere"
+  },
+  {
+   "type": "photom",
+   "file": "roman_wfi_photom_0103.asdf",
+   "mb": 0.1,
+   "detector": "WFI03",
+   "description": "Roman WFI absolute photometric calibration information. This file was derived using the empirical corrections to the zeropoints based on the CAR-141 (PID 1009). Throughput files have been modified with a gray factor of 1.057 to convert the End of Life values that are available from the Roman Technic"
+  },
+  {
+   "type": "readnoise",
+   "file": "roman_wfi_readnoise_0072.asdf",
+   "mb": 67.4,
+   "detector": "WFI03",
+   "description": "Read noise calibration reference files were derived from TVAC1, TVAC2, and SCIPA Thermal Vacuum Tests of the Roman Wide-Field Instrument. The calibration used the methodology in DOI 10.1088/1538-3873/ae1dab. Data used are a combination of flatfields illuminated to about 10% of full well and dark exp"
+  },
+  {
+   "type": "refpix",
+   "file": "roman_wfi_refpix_0021.asdf",
+   "mb": 440.4,
+   "detector": "WFI03",
+   "description": "The reference pixel reference files were created from TVAC (thermal vacuum chamber testing) and a total noise test from 2023-10-21. They contain reference pixel coefficients to remove 1/f noise from the Roman WFI detectors."
+  },
+  {
+   "type": "saturation",
+   "file": "roman_wfi_saturation_0060.asdf",
+   "mb": 64.0,
+   "detector": "WFI03",
+   "description": "The saturation file defines the upper limit of the validity of the linearity correction valid for a single read of the detector and made from both ground-based and in-flight data. Saturation is typically set 2500 DN below the maximum value ever reached by a given pixel. Saturation is no less than 30"
+  }
+ ]
+}

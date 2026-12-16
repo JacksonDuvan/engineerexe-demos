@@ -1,0 +1,141 @@
+{
+ "checked": "2026-12-09",
+ "repos": {
+  "romancal": {
+   "slug": "spacetelescope/romancal",
+   "commit": "634f2c7 2026-12-07",
+   "lines_nonblank": {
+    "YAML": 117,
+    "Python": 36239
+   },
+   "github_bytes": {
+    "Python": 1484646,
+    "Shell": 15365
+   },
+   "github_pct": {
+    "Python": 99.0,
+    "Shell": 1.0
+   }
+  },
+  "roman_datamodels": {
+   "slug": "spacetelescope/roman_datamodels",
+   "commit": "b37d62a 2026-12-08",
+   "lines_nonblank": {
+    "YAML": 108,
+    "Python": 5082
+   },
+   "github_bytes": {
+    "Python": 216644
+   },
+   "github_pct": {
+    "Python": 100.0
+   }
+  },
+  "rad": {
+   "slug": "spacetelescope/rad",
+   "commit": "7baac94 2026-12-07",
+   "lines_nonblank": {
+    "YAML": 99062,
+    "Python": 4715
+   },
+   "github_bytes": {
+    "Python": 207428
+   },
+   "github_pct": {
+    "Python": 100.0
+   }
+  },
+  "stcal": {
+   "slug": "spacetelescope/stcal",
+   "commit": "be2eb24 2026-12-02",
+   "lines_nonblank": {
+    "YAML": 142,
+    "Python": 19294,
+    "Cython": 1082,
+    "C": 3734
+   },
+   "github_bytes": {
+    "Python": 867225,
+    "C": 136134,
+    "Cython": 46863
+   },
+   "github_pct": {
+    "Python": 82.6,
+    "C": 13.0,
+    "Cython": 4.5
+   }
+  },
+  "romanisim": {
+   "slug": "spacetelescope/romanisim",
+   "commit": "00bb8aa 2026-12-04",
+   "lines_nonblank": {
+    "YAML": 107,
+    "Python": 15240,
+    "Cython": 196
+   },
+   "github_bytes": {
+    "Python": 731153,
+    "Shell": 9057,
+    "Cython": 7727
+   },
+   "github_pct": {
+    "Python": 97.8,
+    "Shell": 1.2,
+    "Cython": 1.0
+   }
+  },
+  "corgidrp": {
+   "slug": "roman-corgi/corgidrp",
+   "commit": "b53ffe1 2026-12-03",
+   "lines_nonblank": {
+    "Python": 73838,
+    "YAML": 225
+   },
+   "github_bytes": {
+    "Python": 4021198
+   },
+   "github_pct": {
+    "Python": 100.0
+   }
+  },
+  "GalSim": {
+   "slug": "GalSim-developers/GalSim",
+   "commit": "a45bc61 2026-11-22",
+   "lines_nonblank": {
+    "Python": 132533,
+    "C++": 36549,
+    "C/C++ header": 15079,
+    "YAML": 5259,
+    "C": 620
+   },
+   "github_bytes": {
+    "Python": 6154276,
+    "C++": 2256369,
+    "TeX": 156755,
+    "Jupyter Notebook": 114676,
+    "sed": 82468,
+    "C": 16123,
+    "Vim Script": 10638,
+    "Emacs Lisp": 6206,
+    "Shell": 3357,
+    "Perl": 2635,
+    "Makefile": 1034,
+    "OpenEdge ABL": 69
+   },
+   "github_pct": {
+    "Python": 69.9,
+    "C++": 25.6,
+    "TeX": 1.8,
+    "Jupyter Notebook": 1.3,
+    "sed": 0.9,
+    "C": 0.2,
+    "Vim Script": 0.1,
+    "Emacs Lisp": 0.1,
+    "Shell": 0.0,
+    "Perl": 0.0,
+    "Makefile": 0.0,
+    "OpenEdge ABL": 0.0
+   }
+  }
+ }
+}

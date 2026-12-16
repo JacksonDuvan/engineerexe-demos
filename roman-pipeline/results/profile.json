@@ -1,0 +1,192 @@
+{
+ "romancal": "1.2.0",
+ "stcal": "1.21.0",
+ "numpy": "2.5.5",
+ "machine": "macOS-26.6.1-arm64-arm-64bit-Mach-O",
+ "input": "r0100902005001006001_0003_wfi03_f158_uncal.asdf",
+ "crop_science_pixels": [
+  1800,
+  2400,
+  1800,
+  2400
+ ],
+ "pixels_science_yx": {
+  "jump": [
+   3810,
+   3648
+  ],
+  "normal": [
+   3804,
+   3642
+  ]
+ },
+ "steps": [
+  {
+   "step": "dq_init",
+   "seconds": 1.62
+  },
+  {
+   "step": "saturation",
+   "seconds": 1.16
+  },
+  {
+   "step": "refpix",
+   "seconds": 13.26
+  },
+  {
+   "step": "dark_decay",
+   "seconds": 1.52
+  },
+  {
+   "step": "wfi18_transient",
+   "seconds": 0.04
+  },
+  {
+   "step": "linearity",
+   "seconds": 27.34
+  },
+  {
+   "step": "rampfit",
+   "seconds": 40.53
+  },
+  {
+   "step": "dark_current",
+   "seconds": 0.82
+  },
+  {
+   "step": "assign_wcs",
+   "seconds": 0.6
+  },
+  {
+   "step": "photom",
+   "seconds": 0.56
+  },
+  {
+   "step": "flatfield",
+   "seconds": 0.89
+  }
+ ],
+ "total_tottime_s": 89.1,
+ "compiled_s": 37.6,
+ "python_s": 51.5,
+ "compiled_pct": 42.2,
+ "by_package_s": {
+  "compiled (C / numpy / Cython)": 37.6,
+  "stcal": 36.4,
+  "romancal": 6.8,
+  "numpy": 3.3,
+  "asdf": 2.1,
+  "astropy": 0.7,
+  "copy.py": 0.7,
+  "yaml": 0.6,
+  "warnings.py": 0.4,
+  "scipy": 0.2,
+  "__init__.py": 0.1,
+  "crds": 0.1,
+  "roman_datamodels": 0.1,
+  "enum.py": 0.0,
+  "ast.py": 0.0
+ },
+ "top_functions_tottime_s": [
+  [
+   "~:<built-in method numpy._core._multiarray_umath.interp>",
+   17.93
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:compute_jump_detects",
+   8.11
+  ],
+  [
+   "~:<method 'partition' of 'numpy.ndarray' objects>",
+   5.15
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:mask_jumps",
+   4.84
+  ],
+  [
+   "~:<built-in method scipy.fft._duccfft.pyduccfft.c2r>",
+   3.49
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:compute_alphas_betas",
+   3.25
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:matrix_computations",
+   2.99
+  ],
+  [
+   "~:<method 'reduce' of 'numpy.ufunc' objects>",
+   2.97
+  ],
+  [
+   "stcal/linearity/linearity.py:apply_polynomial",
+   2.96
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:likely_ramp_fit",
+   2.02
+  ],
+  [
+   "~:<method 'read' of '_io.BufferedReader' objects>",
+   1.28
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:get_ramp_result",
+   1.27
+  ],
+  [
+   "romancal/refpix/_data.py:channel_correction",
+   1.25
+  ],
+  [
+   "asdf/_compression.py:decompress",
+   1.24
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:fit_ramps",
+   1.21
+  ],
+  [
+   "stcal/linearity/linearity.py:_linearity_correction_tile",
+   1.19
+  ],
+  [
+   "romancal/dark_decay/dark_decay.py:subtract_dark_decay",
+   1.12
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:compute_ThetaDs",
+   0.94
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:compute_PhiDs",
+   0.9
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:compute_phis",
+   0.89
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:compute_thetas",
+   0.89
+  ],
+  [
+   "stcal/ramp_fitting/likely_fit.py:compute_Phis",
+   0.89
+  ],
+  [
+   "romancal/refpix/_data.py:remove_trends",
+   0.82
+  ],
+  [
+   "stcal/ramp_fitting/likely_algo_classes.py:fill_masked_reads",
+   0.81
+  ],
+  [
+   "~:<method 'copy' of 'numpy.ndarray' objects>",
+   0.8
+  ]
+ ]
+}

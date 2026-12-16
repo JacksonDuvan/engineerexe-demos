@@ -1,0 +1,54 @@
+{
+ "input": "r0100902005001006001_0003_wfi03_f158_uncal.asdf",
+ "steps_applied": [
+  "dq_init",
+  "saturation",
+  "refpix",
+  "dark_decay",
+  "linearity"
+ ],
+ "n_reads": 14,
+ "frame_time_s": 3.16247,
+ "patch_science_pixels": [
+  1800,
+  2400,
+  1800,
+  2400
+ ],
+ "pixels_clean": 352441,
+ "pixels_used_faint_half": 176219,
+ "median_slope_dn_s_faint": 0.4074551095945765,
+ "spread_two_reads_dn_s": 0.2202,
+ "spread_fit_14_dn_s": 0.1513,
+ "noise_ratio_two_over_fit": 1.46,
+ "selection": "7x7 neighbour median, fainter half of clean pixels",
+ "spread_two_reads_all_clean_dn_s": 0.2251,
+ "spread_fit_14_all_clean_dn_s": 0.156,
+ "noise_ratio_all_clean": 1.44,
+ "read_noise_per_read_dn": 5.94,
+ "noise_ratio_read_noise_only_theory": 1.64,
+ "jump_pixel_science_yx": [
+  3810,
+  3648
+ ],
+ "jump_pixel_ramp_dn": [
+  4565.4,
+  4776.7,
+  4956.1,
+  5160.0,
+  5345.4,
+  5522.4,
+  5728.1,
+  5898.3,
+  6087.0,
+  8785.6,
+  8971.8,
+  9167.0,
+  9368.9,
+  9564.7
+ ],
+ "jump_slope_two_reads_dn_s": 121.6,
+ "jump_slope_fit_before_dn_s": 59.85,
+ "jump_slope_fit_after_dn_s": 61.83,
+ "jump_inflation_ratio": 2.0
+}

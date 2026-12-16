@@ -1,0 +1,67 @@
+{
+ "versions": {
+  "romancal": "1.2.0",
+  "stcal": "1.21.0",
+  "numpy": "2.5.5",
+  "crds_client": "14.1.1"
+ },
+ "official_meta": {
+  "calibration_software_version": "1.2.0",
+  "crds": "{'context': 'roman_0104.pmap', 'version': '14.0.6'}"
+ },
+ "pars_refpix": {
+  "file": "roman_wfi_pars-refpixstep_0001.asdf",
+  "date": "2026-12-01T16:01:37",
+  "weight_mode": "default",
+  "code_default": "dynamic"
+ },
+ "step_dynamic_vs_official": {
+  "pixels": 16703164,
+  "pixels_different": 234466,
+  "pct_exact": 98.596,
+  "nan_mask_equal": true,
+  "dq_equal": false
+ },
+ "step_default_vs_official": {
+  "pixels": 16703164,
+  "pixels_different": 30591,
+  "pct_exact": 99.817,
+  "nan_mask_equal": true,
+  "dq_equal": true
+ },
+ "step_default_vs_run1": {
+  "pixels": 16703164,
+  "pixels_different": 0,
+  "pct_exact": 100.0,
+  "nan_mask_equal": true,
+  "dq_equal": true
+ },
+ "step_dynamic_vs_run1": {
+  "pixels": 16703164,
+  "pixels_different": 204247,
+  "pct_exact": 98.777,
+  "nan_mask_equal": true,
+  "dq_equal": false
+ },
+ "run1_vs_run2": {
+  "pixels": 16703164,
+  "pixels_different": 0,
+  "pct_exact": 100.0,
+  "nan_mask_equal": true,
+  "dq_equal": true
+ },
+ "run1_vs_official": {
+  "pixels": 16703164,
+  "pixels_different": 30591,
+  "pct_exact": 99.817,
+  "nan_mask_equal": true,
+  "dq_equal": true
+ },
+ "jump_indices_rows": {
+  "run1": 56896,
+  "run2": 56896,
+  "official": 56896
+ },
+ "jump_indices_equal_run1_official": true,
+ "jump_indices_equal_run1_run2": true
+}

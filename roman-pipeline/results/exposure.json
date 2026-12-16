@@ -1,0 +1,53 @@
+{
+ "file_uncal_bytes": 514182365,
+ "file_cal_bytes": 213843900,
+ "detector": "WFI03",
+ "filter": "F158",
+ "start_time": "2026-10-27T17:44:24.819",
+ "exposure_time_s": 44.27458,
+ "frame_time_s": 3.16247,
+ "n_reads": 14,
+ "read_shape": [
+  4096,
+  4096
+ ],
+ "dtype": "uint16",
+ "raw_reads_bytes_uncompressed": 469762048,
+ "raw_reads_bytes_rice": 335240640,
+ "rice_ratio_reads": 1.4,
+ "raw_reads_bytes_rice_on_diffs": 184852800,
+ "rice_ratio_diffs": 2.54,
+ "cal_shape": [
+  4088,
+  4088
+ ],
+ "jump_indices_count": 56896,
+ "jump_unique_pixels": 37555,
+ "jump_connected_groups_8conn_per_resultant": 30506,
+ "astropy_version": "8.0.3",
+ "numpy_version": "2.5.5",
+ "pixels_with_any_dq_flag": 340011,
+ "calibration_software_version": "1.2.0",
+ "origin": "STSCI/SOC",
+ "cal_steps": {
+  "assign_wcs": "COMPLETE",
+  "dark": "COMPLETE",
+  "dark_decay": "COMPLETE",
+  "dq_init": "COMPLETE",
+  "flat_field": "COMPLETE",
+  "flux": "INCOMPLETE",
+  "linearity": "COMPLETE",
+  "outlier_detection": "INCOMPLETE",
+  "photom": "COMPLETE",
+  "ramp_fit": "COMPLETE",
+  "refpix": "COMPLETE",
+  "saturation": "COMPLETE",
+  "skymatch": "INCOMPLETE",
+  "source_catalog": "COMPLETE",
+  "tweakreg": "COMPLETE",
+  "wfi18_transient": "N/A"
+ },
+ "source_catalog_meta": {
+  "tweakreg_catalog_name": "/app/data/outputs/r0100902005001006001_0003_wfi03_f158_cat.parquet"
+ }
+}

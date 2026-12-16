@@ -1,0 +1,9 @@
+romancal==1.2.0
+stcal==1.21.0
+roman_datamodels==1.2.0
+crds==14.1.1
+asdf==6.0.0
+astropy==8.0.3
+numpy==2.5.5
+scipy==1.18.1
+pyarrow==26.0.1

@@ -1,0 +1,20 @@
+{
+ "romancal": "1.2.0",
+ "input": "r0100902005001006001_0003_wfi03_f158_uncal.asdf",
+ "seconds_including_crds_download": 1996.8,
+ "machine": "macOS-26.6.1-arm64-arm-64bit-Mach-O",
+ "cpu": "arm",
+ "versions": {
+  "romancal": "1.2.0",
+  "roman_datamodels": "1.2.0",
+  "stcal": "1.21.0",
+  "crds": "14.1.1",
+  "asdf": "6.0.0",
+  "numpy": "2.5.5",
+  "astropy": "8.0.3",
+  "scipy": "1.18.1"
+ },
+ "crds_context": [
+  "roman_0104.pmap"
+ ]
+}

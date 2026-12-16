@@ -1,0 +1,72 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "wall_seconds": 124.6,
+   "step_seconds": {
+    "dq_init": 0.68,
+    "saturation": 1.46,
+    "refpix": 6.05,
+    "dark_decay": 1.66,
+    "wfi18_transient": 0.0,
+    "linearity": 26.1,
+    "rampfit": 39.71,
+    "dark_current": 0.61,
+    "assign_wcs": 0.5,
+    "photom": 0.52,
+    "flatfield": 0.94,
+    "source_catalog": 35.57,
+    "tweakreg": 7.16,
+    "ExposurePipeline": 123.52
+   }
+  },
+  {
+   "run": 2,
+   "wall_seconds": 120.1,
+   "step_seconds": {
+    "dq_init": 0.63,
+    "saturation": 1.03,
+    "refpix": 5.69,
+    "dark_decay": 1.26,
+    "wfi18_transient": 0.0,
+    "linearity": 26.45,
+    "rampfit": 39.5,
+    "dark_current": 0.63,
+    "assign_wcs": 0.5,
+    "photom": 0.49,
+    "flatfield": 0.82,
+    "source_catalog": 35.74,
+    "tweakreg": 4.77,
+    "ExposurePipeline": 120.06
+   }
+  }
+ ],
+ "run1_vs_run2": {
+  "pixels": 16703164,
+  "pixels_different": 0,
+  "pct_exact": 100.0,
+  "max_rel_difference": 0.0,
+  "dq_equal": true
+ },
+ "run1_vs_official": {
+  "pixels": 16703164,
+  "pixels_different": 30591,
+  "pct_exact": 99.817,
+  "max_rel_difference": 0.04349739849567413,
+  "dq_equal": true
+ },
+ "run2_vs_official": {
+  "pixels": 16703164,
+  "pixels_different": 30591,
+  "pct_exact": 99.817,
+  "max_rel_difference": 0.04349739849567413,
+  "dq_equal": true
+ },
+ "first_run_vs_run1": {
+  "pixels": 16703164,
+  "pixels_different": 0,
+  "pct_exact": 100.0,
+  "max_rel_difference": 0.0,
+  "dq_equal": true
+ }
+}
