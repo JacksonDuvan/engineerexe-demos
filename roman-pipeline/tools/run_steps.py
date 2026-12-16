@@ -1,7 +1,7 @@
 """Run the romancal ExposurePipeline step by step on the real raw WFI03 file, timing each step and keeping
 a snapshot of the image after each one (downsampled frame, full-resolution crop and two pixel ramps).
 
-Usage: .venv/bin/python tools/run_steps.py [--profile]
+Usage: .venv/bin/python tools/run_steps.py [--dynamic] [--profile]
   without --profile: plain timing run, writes assets/data/steps/*.npy and assets/data/steps.json
   with --profile:    same steps under cProfile, writes assets/data/profile.json (time by package / compiled code)
 """

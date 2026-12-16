@@ -1,4 +1,4 @@
-"""Why read every pixel 14 times? Compare two slope estimators on the same real, corrected ramps:
+"""Why read each pixel many times (14 in this exposure)? Compare two slope estimators on the same real, corrected ramps:
   - two reads only (last minus first, like a camera that takes one exposure),
   - a straight-line fit through all 14 reads.
 Run on the real WFI03 file after the official dq_init, saturation, refpix and linearity steps.
