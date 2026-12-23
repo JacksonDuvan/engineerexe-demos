@@ -1,0 +1,9 @@
+{"round": 1, "kind": "good", "exit": 0, "seconds": 2.115673309}
+{"round": 1, "kind": "skip", "exit": 1, "seconds": 1.967967901}
+{"round": 1, "kind": "lessequal", "exit": 1, "seconds": 2.346361365}
+{"round": 2, "kind": "good", "exit": 0, "seconds": 1.964990474}
+{"round": 2, "kind": "skip", "exit": 1, "seconds": 1.931172329}
+{"round": 2, "kind": "lessequal", "exit": 1, "seconds": 2.297633111}
+{"round": 3, "kind": "good", "exit": 0, "seconds": 1.889884744}
+{"round": 3, "kind": "skip", "exit": 1, "seconds": 1.869131965}
+{"round": 3, "kind": "lessequal", "exit": 1, "seconds": 2.337556306}

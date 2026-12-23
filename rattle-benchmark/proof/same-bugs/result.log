@@ -1,0 +1,9 @@
+rustc 1.90.0 (1159e78c4 2025-09-14) (Homebrew)
+rustc exit 0
+small below 5: [3, 5]
+find 7: None
+go version go1.27.5 darwin/arm64
+go vet exit 0
+go build exit 0
+small below 5: [3 5]
+find 7: -1

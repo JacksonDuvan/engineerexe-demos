@@ -1,0 +1,60 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //:sift (0 packages loaded, 0 targets configured)
+Analyzing: target //:sift (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //:sift (0 packages loaded, 0 targets configured).
+[7 / 9] Checking the theorem of //:sift; 1s processwrapper-sandbox
+ERROR: /home/ubuntu/proof-demo/BUILD.bazel:3:15: Checking the theorem of //:sift failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //:sift) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name sift --output bazel-out/k8-fastbuild/bin/sift.theorem --threads 12 --logic-hashes ... (remaining 111 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `small` has goals that its tactic doesn't prove
+ --> src/lib.rt:6:1
+  |
+6 | pub fn small(items: &[u32], limit: u32) -> Vec<u32>
+  | ^
+    given loop-x : small-loop-x → Type κ
+      -- small-loop-x is { this-call : ThisCall; args : { items : slice-RefSlice-Value ℕ; limit : ℕ; }; items : slice-RefSlice-Value ℕ; limit : ℕ; kept : vec-Vec-Value ℕ alloc-Global-Value; kept-initial : vec-Vec-Value ℕ alloc-Global-Value; x-iterator : slice-iter-Iter-Value ℕ; x-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
+      this-call : ThisCall
+      args : { items : slice-RefSlice-Value ℕ; limit : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { items-length : (2 * (length args.items.now)) < (address_space target); items-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.items.now; limit : args.limit < (2 ^ 32); }
+      new-kept : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-kept.result; }; range-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 32)) (λ item. NoFact) new-kept.result; }
+      into_iter : { result : slice-iter-Iter-Value ℕ; ensures : { value : ⟦into_iter_gives self result⟧ where self = args.items, result = into_iter.result; }; }
+      loop-x : { kept : vec-Vec-Value ℕ alloc-Global-Value; x-iterator : slice-iter-Iter-Value ℕ; is-finite : ((slice-iter-impl-Iterator-for-Iter-a-T-members ℕ).remaining.at_most loop-x.x-iterator) < endless; invariant : small.loop-x { this-call = this-call; args = args; items = args.items; limit = args.limit; kept = loop-x.kept; x-iterator = loop-x.x-iterator; kept-initial = new-kept.result; x-iterator-initial = into_iter.result; target = target; }; }
+      ranges-loop-x : { kept-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 32)) (λ item. NoFact) loop-x.kept; }
+      borrow-next : { new : slice-iter-Iter-Value ℕ; }
+      next : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-x.x-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (next.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 32); }; }
+      in-Some : { field-0 : RefValue ℕ; is : next.result ≡ option-Option-make-Some (RefValue ℕ) in-Some.field-0; }
+      ranges-x : { x : in-Some.field-0.now < (2 ^ 32); }
+      if-x-limit : { kept : vec-Vec-Value ℕ alloc-Global-Value; branch :
+      | inl way
+        if-x-limit : { is : in-Some.field-0.now ≤ args.limit; }
+        borrow-push : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+        push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = loop-x.kept; new = borrow-push.new; }, value = in-Some.field-0.now; }; }
+        ranges-returned-kept : { kept-facts; }
+        kept-is : if-x-limit.kept ≡ borrow-push.new
+      | inr way
+        if-x-limit : { is : args.limit < in-Some.field-0.now; }
+        kept-is : if-x-limit.kept ≡ loop-x.kept
+      }
+      ranges-if-x-limit : { kept-facts; }
+    goal loop-x-preserved, line 10 : small.loop-x { this-call = this-call; args = args; items = args.items; limit = args.limit; kept = if-x-limit.kept; x-iterator = borrow-next.new; kept-initial = new-kept.result; x-iterator-initial = into_iter.result; target = target; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.sift.crate.needs use small-loop-x-preserved-goal
+      pub small-loop-x-preserved {𝓁} : small-loop-x-preserved-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      small-loop-x-preserved known = grind_qf
+
+found 1 error
+Target //:sift failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.325s, Critical Path: 2.19s
+INFO: 8 processes: 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

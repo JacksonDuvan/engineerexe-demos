@@ -1,0 +1,31 @@
+#![targets("x86_64-linux")]
+
+ghost { from native.List use get_elem? as item_at };
+
+#[total]
+pub fn small(items: &[u32], limit: u32) -> Vec<u32>
+    ensures { result ≡ specs.below limit items.now }
+{
+    let mut kept = Vec::new();
+    for &x in items {
+        if x < limit {
+            kept.push(x);
+        }
+    }
+    kept
+}
+
+#[total]
+pub fn find(items: &[u32], key: u32) -> Option<usize>
+    ensures hit { (i : ℕ) → result ≡ Some i → item_at items.now i ≡ Some key }
+    ensures miss { result ≡ None → (i : ℕ) → item_at items.now i ≢ Some key }
+{
+    let mut i = 0;
+    while i < items.len() {
+        if items[i] == key {
+            return Some(i);
+        }
+        i += 1;
+    }
+    None
+}

@@ -1,0 +1,363 @@
+rattle dev clean 0.0697
+rattle release clean 0.6951
+rustc-same dev clean 1.3993
+rustc-same release clean 1.989
+rustc-same release-lto clean 11.1772
+rattle dev clean 0.0648
+rattle release clean 0.6989
+rustc-same dev clean 1.4297
+rustc-same release clean 1.9632
+rustc-same release-lto clean 11.2813
+rattle dev clean 0.0657
+rattle release clean 0.6918
+rustc-same dev clean 1.4602
+rustc-same release clean 1.9964
+rustc-same release-lto clean 11.2782
+rattle dev clean 0.0656
+rattle release clean 0.7
+rustc-same dev clean 1.4277
+rustc-same release clean 1.9677
+rustc-same release-lto clean 11.1218
+rattle dev clean 0.0657
+rattle release clean 0.6988
+rustc-same dev clean 1.4329
+rustc-same release clean 1.9886
+rustc-same release-lto clean 11.1566
+rattle-session dev edit-main 0.0034
+rattle dev edit-main 0.0668
+rattle release edit-main 0.6938
+rustc-same dev edit-main 0.261
+rattle-session dev edit-server 0.0172
+rattle dev edit-server 0.0655
+rattle release edit-server 0.6962
+rustc-same dev edit-server 0.2506
+rattle-session dev edit-main 0.0036
+rattle dev edit-main 0.0662
+rattle release edit-main 0.696
+rustc-same dev edit-main 0.2535
+rattle-session dev edit-server 0.0168
+rattle dev edit-server 0.0644
+rattle release edit-server 0.6958
+rustc-same dev edit-server 0.26
+rattle-session dev edit-main 0.0031
+rattle dev edit-main 0.0647
+rattle release edit-main 0.697
+rustc-same dev edit-main 0.2445
+rattle-session dev edit-server 0.0176
+rattle dev edit-server 0.0662
+rattle release edit-server 0.6926
+rustc-same dev edit-server 0.2551
+rattle-session dev edit-main 0.0033
+rattle dev edit-main 0.0644
+rattle release edit-main 0.6938
+rustc-same dev edit-main 0.2499
+rattle-session dev edit-server 0.0168
+rattle dev edit-server 0.0649
+rattle release edit-server 0.6936
+rustc-same dev edit-server 0.2544
+rattle-session dev edit-main 0.0033
+rattle dev edit-main 0.0667
+rattle release edit-main 0.696
+rustc-same dev edit-main 0.251
+rattle-session dev edit-server 0.017
+rattle dev edit-server 0.0659
+rattle release edit-server 0.6963
+rustc-same dev edit-server 0.252
+rust-axum dev clean 11.0387
+rust-axum dev edit-main 0.9491
+rust-axum release clean 34.5481
+rust-axum release edit-main 20.1078
+go default clean 5.6749
+go default edit-main 0.4879
+rust-axum dev clean 11.0193
+rust-axum dev edit-main 0.8399
+rust-axum release clean 34.8917
+rust-axum release edit-main 20.2796
+go default clean 5.1828
+go default edit-main 0.4778
+rust-axum dev clean 11.0202
+rust-axum dev edit-main 0.8173
+rust-axum release clean 34.3548
+rust-axum release edit-main 19.9714
+go default clean 5.2028
+go default edit-main 0.4819
+{
+ "rattle|dev|clean": 0.0657,
+ "rattle|release|clean": 0.6988,
+ "rustc-same|dev|clean": 1.4297,
+ "rustc-same|release|clean": 1.9886,
+ "rustc-same|release-lto|clean": 11.1772,
+ "rattle-session|dev|edit-main": 0.0033,
+ "rattle|dev|edit-main": 0.0662,
+ "rattle|release|edit-main": 0.696,
+ "rustc-same|dev|edit-main": 0.251,
+ "rattle-session|dev|edit-server": 0.017,
+ "rattle|dev|edit-server": 0.0655,
+ "rattle|release|edit-server": 0.6958,
+ "rustc-same|dev|edit-server": 0.2544,
+ "rust-axum|dev|clean": 11.0202,
+ "rust-axum|dev|edit-main": 0.8399,
+ "rust-axum|release|clean": 34.5481,
+ "rust-axum|release|edit-main": 20.1078,
+ "go|default|clean": 5.2028,
+ "go|default|edit-main": 0.4819
+} {'rattle-dev': 1114960, 'rattle-release': 1201392, 'rustc-dev': 11299384, 'rustc-release': 4849592, 'rustc-release-lto': 2935448, 'go-bin': 12640758, 'rust-axum-release': 7812840}
+BUILDS 0
+[2026-12-22T21:04:10] start {'date': '2026-12-22T21:04:09', 'machine': 'Intel(R) Xeon(R) Platinum 8488C', 'memory_gb': 61, 'rustc': 'rustc 1.90.0 (1159e78c4 2025-09-14)', 'go': 'go version go1.27.5 linux/amd64', 'python': 'Python 3.12.7', 'gunicorn': 'gunicorn (version 26.2.0)', 'build_profiles': {'rust': "opt-level 3, flate2 with system zlib (agent's choice)", 'rust-cached': 'same as rust', 'rust-axum': "opt-level 3, lto thin, codegen-units 1, flate2 default backend (agent's choice)", 'go-v2': 'go build with default flags (GOGC=100, GOMAXPROCS=cores)', 'go': 'go build with default flags (GOGC=100)', 'go-gogc': 'same binary as go, env GOGC=400', 'rattle': 'rattle build --unproved -O3, library at O3', 'rattle-src-rustc': 'same source, rustc -C opt-level=3 -C codegen-units=1 -C lto=fat', 'rattle-src-rustc-mi': 'same binary, LD_PRELOAD libmimalloc 3.2.8'}, 'order': 'rotated every round', 'macos': '', 'platform': 'Linux-7.0.0-1021-aws-x86_64-with-glibc2.43', 'server_cpus': '0-3,8-11', 'load_cpus': '4-7,12-15', 'footprint_is': 'PSS (smaps_rollup)', 'cores': 8, 'load_before': [2.08, 3.77, 2.85], 'rounds': 5, 'duration_s': 15, 'open_rate_rps': 400, 'closed_concurrency': 32, 'variants': {'py-original': 'bench/httpbin-py/.venv/bin/gunicorn -b 127.0.0.1:18100 --no-control-socket httpbin:app -k gevent', 'py-tuned': 'bench/httpbin-py/.venv/bin/gunicorn -b 127.0.0.1:18100 --no-control-socket httpbin:app -k gevent -w 8', 'rust-cached': 'bench/httpbin-rs/target-perf/release/httpbin-rs', 'rust-axum': 'bench/httpbin-rs-axum/target/release/httpbin-rs-axum', 'go': 'bench/httpbin-go/httpbin-go', 'go-gogc': 'bench/httpbin-go/httpbin-go', 'rattle': 'bench/httpbin-rattle/httpbin-rattle', 'rattle-src-rustc': 'bench/httpbin-rattle-rustc/httpbin-rattle-rustc', 'rattle-src-rustc-mi': 'bench/httpbin-rattle-rustc/httpbin-rattle-rustc'}, 'workloads': ['get GET /get?a=1&b=dos', 'post-json POST /post', 'headers GET /headers', 'gzip GET /gzip', 'bytes GET /bytes/4096?seed=42'], 'load_generator': 'oha 1.17.0'}
+[2026-12-22T21:04:46] py-original  get        max    3464.3 rps | at 400 rps p50 0.725 ms p99 0.916 ms cpu/1k 0.5483 s
+[2026-12-22T21:05:16] py-original  post-json  max    3169.3 rps | at 400 rps p50 0.747 ms p99 0.943 ms cpu/1k 0.5683 s
+[2026-12-22T21:05:46] py-original  headers    max    3543.7 rps | at 400 rps p50 0.718 ms p99 0.916 ms cpu/1k 0.5367 s
+[2026-12-22T21:06:16] py-original  gzip       max    2803.7 rps | at 400 rps p50 0.804 ms p99 1.004 ms cpu/1k 0.62 s
+[2026-12-22T21:06:46] py-original  bytes      max     769.2 rps | at 400 rps p50 1.655 ms p99 2.105 ms cpu/1k 1.4817 s
+[2026-12-22T21:07:23] py-tuned     get        max   16661.0 rps | at 400 rps p50 0.73 ms p99 0.954 ms cpu/1k 0.57 s
+[2026-12-22T21:07:53] py-tuned     post-json  max   15175.7 rps | at 400 rps p50 0.763 ms p99 0.967 ms cpu/1k 0.58 s
+[2026-12-22T21:08:23] py-tuned     headers    max   17076.4 rps | at 400 rps p50 0.727 ms p99 0.922 ms cpu/1k 0.55 s
+[2026-12-22T21:08:53] py-tuned     gzip       max   13409.3 rps | at 400 rps p50 0.802 ms p99 1.02 ms cpu/1k 0.6317 s
+[2026-12-22T21:09:23] py-tuned     bytes      max    2786.2 rps | at 400 rps p50 1.74 ms p99 2.25 ms cpu/1k 1.5583 s
+[2026-12-22T21:10:02] rust-axum    get        max  327611.0 rps | at 400 rps p50 0.227 ms p99 0.499 ms cpu/1k 0.0867 s
+[2026-12-22T21:10:34] rust-axum    post-json  max  256111.6 rps | at 400 rps p50 0.238 ms p99 0.509 ms cpu/1k 0.11 s
+[2026-12-22T21:11:05] rust-axum    headers    max  363248.2 rps | at 400 rps p50 0.226 ms p99 0.498 ms cpu/1k 0.0867 s
+[2026-12-22T21:11:36] rust-axum    gzip       max  119967.0 rps | at 400 rps p50 0.252 ms p99 0.533 ms cpu/1k 0.1133 s
+[2026-12-22T21:12:07] rust-axum    bytes      max  104562.9 rps | at 400 rps p50 0.282 ms p99 0.561 ms cpu/1k 0.1383 s
+[2026-12-22T21:12:44] rust-cached  get        max  205924.0 rps | at 400 rps p50 0.233 ms p99 0.515 ms cpu/1k 0.095 s
+[2026-12-22T21:13:15] rust-cached  post-json  max  159800.6 rps | at 400 rps p50 0.246 ms p99 0.48 ms cpu/1k 0.1066 s
+[2026-12-22T21:13:46] rust-cached  headers    max  257244.0 rps | at 400 rps p50 0.223 ms p99 0.49 ms cpu/1k 0.0817 s
+[2026-12-22T21:14:17] rust-cached  gzip       max  194748.8 rps | at 400 rps p50 0.242 ms p99 0.524 ms cpu/1k 0.1033 s
+[2026-12-22T21:14:47] rust-cached  bytes      max  102599.2 rps | at 400 rps p50 0.286 ms p99 0.566 ms cpu/1k 0.1466 s
+[2026-12-22T21:15:24] go           get        max   87841.4 rps | at 400 rps p50 0.254 ms p99 0.523 ms cpu/1k 0.1633 s
+[2026-12-22T21:15:54] go           post-json  max   63025.2 rps | at 400 rps p50 0.287 ms p99 0.564 ms cpu/1k 0.185 s
+[2026-12-22T21:16:25] go           headers    max  146236.8 rps | at 400 rps p50 0.249 ms p99 0.509 ms cpu/1k 0.1533 s
+[2026-12-22T21:16:56] go           gzip       max  154383.7 rps | at 400 rps p50 0.275 ms p99 0.536 ms cpu/1k 0.1716 s
+[2026-12-22T21:17:26] go           bytes      max   62586.4 rps | at 400 rps p50 0.317 ms p99 0.578 ms cpu/1k 0.2283 s
+[2026-12-22T21:18:03] go-gogc      get        max  206729.3 rps | at 400 rps p50 0.262 ms p99 0.514 ms cpu/1k 0.1533 s
+[2026-12-22T21:18:34] go-gogc      post-json  max  152299.7 rps | at 400 rps p50 0.284 ms p99 0.553 ms cpu/1k 0.1733 s
+[2026-12-22T21:19:05] go-gogc      headers    max  246129.9 rps | at 400 rps p50 0.248 ms p99 0.503 ms cpu/1k 0.145 s
+[2026-12-22T21:19:36] go-gogc      gzip       max  181571.1 rps | at 400 rps p50 0.274 ms p99 0.544 ms cpu/1k 0.165 s
+[2026-12-22T21:20:07] go-gogc      bytes      max   72300.6 rps | at 400 rps p50 0.31 ms p99 0.575 ms cpu/1k 0.215 s
+[2026-12-22T21:20:46] rattle       get        max  551951.9 rps | at 400 rps p50 0.203 ms p99 0.468 ms cpu/1k 0.06 s
+[2026-12-22T21:21:18] rattle       post-json  max  466037.3 rps | at 400 rps p50 0.209 ms p99 0.487 ms cpu/1k 0.0633 s
+[2026-12-22T21:21:50] rattle       headers    max  585745.2 rps | at 400 rps p50 0.2 ms p99 0.456 ms cpu/1k 0.0583 s
+[2026-12-22T21:22:22] rattle       gzip       max  293216.8 rps | at 400 rps p50 0.227 ms p99 0.522 ms cpu/1k 0.085 s
+[2026-12-22T21:22:52] rattle       bytes      max   90740.3 rps | at 400 rps p50 0.264 ms p99 0.559 ms cpu/1k 0.1216 s
+[2026-12-22T21:24:06] rattle-src-rustc get        max  503147.8 rps | at 400 rps p50 0.207 ms p99 0.481 ms cpu/1k 0.065 s
+[2026-12-22T21:24:38] rattle-src-rustc post-json  max  399653.9 rps | at 400 rps p50 0.218 ms p99 0.487 ms cpu/1k 0.07 s
+[2026-12-22T21:25:11] rattle-src-rustc headers    max  534273.4 rps | at 400 rps p50 0.204 ms p99 0.466 ms cpu/1k 0.0617 s
+[2026-12-22T21:25:42] rattle-src-rustc gzip       max  262219.6 rps | at 400 rps p50 0.227 ms p99 0.515 ms cpu/1k 0.085 s
+[2026-12-22T21:26:12] rattle-src-rustc bytes      max   91286.4 rps | at 400 rps p50 0.268 ms p99 0.54 ms cpu/1k 0.1217 s
+[2026-12-22T21:27:27] rattle-src-rustc-mi get        max  551868.5 rps | at 400 rps p50 0.205 ms p99 0.469 ms cpu/1k 0.0617 s
+[2026-12-22T21:27:59] rattle-src-rustc-mi post-json  max  455739.8 rps | at 400 rps p50 0.213 ms p99 0.494 ms cpu/1k 0.0683 s
+[2026-12-22T21:28:31] rattle-src-rustc-mi headers    max  579272.9 rps | at 400 rps p50 0.202 ms p99 0.484 ms cpu/1k 0.0583 s
+[2026-12-22T21:29:03] rattle-src-rustc-mi gzip       max  276187.4 rps | at 400 rps p50 0.236 ms p99 0.515 ms cpu/1k 0.0883 s
+[2026-12-22T21:29:33] rattle-src-rustc-mi bytes      max   91832.5 rps | at 400 rps p50 0.265 ms p99 0.549 ms cpu/1k 0.1233 s
+[2026-12-22T21:30:45] py-tuned     get        max   16810.3 rps | at 400 rps p50 0.737 ms p99 0.975 ms cpu/1k 0.5667 s
+[2026-12-22T21:31:15] py-tuned     post-json  max   15295.8 rps | at 400 rps p50 0.755 ms p99 0.964 ms cpu/1k 0.5883 s
+[2026-12-22T21:31:45] py-tuned     headers    max   17053.6 rps | at 400 rps p50 0.735 ms p99 0.951 ms cpu/1k 0.56 s
+[2026-12-22T21:32:15] py-tuned     gzip       max   13520.0 rps | at 400 rps p50 0.822 ms p99 1.043 ms cpu/1k 0.6417 s
+[2026-12-22T21:32:45] py-tuned     bytes      max    2786.3 rps | at 400 rps p50 1.747 ms p99 2.126 ms cpu/1k 1.5583 s
+[2026-12-22T21:33:24] rust-axum    get        max  331288.8 rps | at 400 rps p50 0.231 ms p99 0.511 ms cpu/1k 0.0867 s
+[2026-12-22T21:33:56] rust-axum    post-json  max  255550.7 rps | at 400 rps p50 0.242 ms p99 0.524 ms cpu/1k 0.11 s
+[2026-12-22T21:34:28] rust-axum    headers    max  368494.9 rps | at 400 rps p50 0.221 ms p99 0.494 ms cpu/1k 0.0817 s
+[2026-12-22T21:34:58] rust-axum    gzip       max   90912.1 rps | at 400 rps p50 0.271 ms p99 0.58 ms cpu/1k 0.1283 s
+[2026-12-22T21:35:29] rust-axum    bytes      max  104015.8 rps | at 400 rps p50 0.278 ms p99 0.559 ms cpu/1k 0.1333 s
+[2026-12-22T21:36:06] rust-cached  get        max  206482.0 rps | at 400 rps p50 0.232 ms p99 0.512 ms cpu/1k 0.0967 s
+[2026-12-22T21:36:37] rust-cached  post-json  max  161520.3 rps | at 400 rps p50 0.249 ms p99 0.528 ms cpu/1k 0.1083 s
+[2026-12-22T21:37:08] rust-cached  headers    max  258673.6 rps | at 400 rps p50 0.227 ms p99 0.516 ms cpu/1k 0.085 s
+[2026-12-22T21:37:39] rust-cached  gzip       max  195426.5 rps | at 400 rps p50 0.244 ms p99 0.511 ms cpu/1k 0.1033 s
+[2026-12-22T21:38:10] rust-cached  bytes      max  101774.0 rps | at 400 rps p50 0.302 ms p99 0.564 ms cpu/1k 0.1533 s
+[2026-12-22T21:38:47] go           get        max   82990.6 rps | at 400 rps p50 0.253 ms p99 0.52 ms cpu/1k 0.16 s
+[2026-12-22T21:39:17] go           post-json  max   59440.7 rps | at 400 rps p50 0.277 ms p99 0.56 ms cpu/1k 0.1883 s
+[2026-12-22T21:39:48] go           headers    max  141662.6 rps | at 400 rps p50 0.249 ms p99 0.518 ms cpu/1k 0.1467 s
+[2026-12-22T21:40:18] go           gzip       max  154328.8 rps | at 400 rps p50 0.271 ms p99 0.53 ms cpu/1k 0.17 s
+[2026-12-22T21:40:49] go           bytes      max   61749.4 rps | at 400 rps p50 0.327 ms p99 0.589 ms cpu/1k 0.235 s
+[2026-12-22T21:41:26] go-gogc      get        max  206363.0 rps | at 400 rps p50 0.257 ms p99 0.524 ms cpu/1k 0.155 s
+[2026-12-22T21:41:57] go-gogc      post-json  max  152455.0 rps | at 400 rps p50 0.283 ms p99 0.546 ms cpu/1k 0.1767 s
+[2026-12-22T21:42:28] go-gogc      headers    max  245817.6 rps | at 400 rps p50 0.247 ms p99 0.509 ms cpu/1k 0.145 s
+[2026-12-22T21:42:59] go-gogc      gzip       max  181604.0 rps | at 400 rps p50 0.266 ms p99 0.547 ms cpu/1k 0.1617 s
+[2026-12-22T21:43:30] go-gogc      bytes      max   72242.7 rps | at 400 rps p50 0.316 ms p99 0.565 ms cpu/1k 0.2166 s
+[2026-12-22T21:44:09] rattle       get        max  552004.9 rps | at 400 rps p50 0.202 ms p99 0.473 ms cpu/1k 0.06 s
+[2026-12-22T21:44:41] rattle       post-json  max  467004.3 rps | at 400 rps p50 0.212 ms p99 0.489 ms cpu/1k 0.07 s
+[2026-12-22T21:45:14] rattle       headers    max  587105.0 rps | at 400 rps p50 0.202 ms p99 0.495 ms cpu/1k 0.06 s
+[2026-12-22T21:45:46] rattle       gzip       max  292193.1 rps | at 400 rps p50 0.231 ms p99 0.519 ms cpu/1k 0.09 s
+[2026-12-22T21:46:16] rattle       bytes      max   90579.8 rps | at 400 rps p50 0.271 ms p99 0.56 ms cpu/1k 0.125 s
+[2026-12-22T21:47:30] rattle-src-rustc get        max  500848.0 rps | at 400 rps p50 0.211 ms p99 0.485 ms cpu/1k 0.0667 s
+[2026-12-22T21:48:02] rattle-src-rustc post-json  max  400141.0 rps | at 400 rps p50 0.215 ms p99 0.484 ms cpu/1k 0.07 s
+[2026-12-22T21:48:35] rattle-src-rustc headers    max  533239.2 rps | at 400 rps p50 0.204 ms p99 0.47 ms cpu/1k 0.0617 s
+[2026-12-22T21:49:06] rattle-src-rustc gzip       max  263242.6 rps | at 400 rps p50 0.235 ms p99 0.514 ms cpu/1k 0.0933 s
+[2026-12-22T21:49:36] rattle-src-rustc bytes      max   91315.7 rps | at 400 rps p50 0.27 ms p99 0.541 ms cpu/1k 0.1233 s
+[2026-12-22T21:50:50] rattle-src-rustc-mi get        max  551708.2 rps | at 400 rps p50 0.208 ms p99 0.481 ms cpu/1k 0.065 s
+[2026-12-22T21:51:23] rattle-src-rustc-mi post-json  max  455604.1 rps | at 400 rps p50 0.219 ms p99 0.491 ms cpu/1k 0.0733 s
+[2026-12-22T21:51:56] rattle-src-rustc-mi headers    max  579680.8 rps | at 400 rps p50 0.205 ms p99 0.483 ms cpu/1k 0.0633 s
+[2026-12-22T21:52:27] rattle-src-rustc-mi gzip       max  276002.6 rps | at 400 rps p50 0.236 ms p99 0.515 ms cpu/1k 0.0917 s
+[2026-12-22T21:52:57] rattle-src-rustc-mi bytes      max   91866.0 rps | at 400 rps p50 0.282 ms p99 0.545 ms cpu/1k 0.1283 s
+[2026-12-22T21:54:09] py-original  get        max    3478.1 rps | at 400 rps p50 0.729 ms p99 0.967 ms cpu/1k 0.5583 s
+[2026-12-22T21:54:39] py-original  post-json  max    3169.9 rps | at 400 rps p50 0.761 ms p99 1.001 ms cpu/1k 0.585 s
+[2026-12-22T21:55:09] py-original  headers    max    3552.8 rps | at 400 rps p50 0.717 ms p99 0.967 ms cpu/1k 0.55 s
+[2026-12-22T21:55:39] py-original  gzip       max    2787.1 rps | at 400 rps p50 0.807 ms p99 1.001 ms cpu/1k 0.625 s
+[2026-12-22T21:56:09] py-original  bytes      max     773.4 rps | at 400 rps p50 1.648 ms p99 2.12 ms cpu/1k 1.48 s
+[2026-12-22T21:56:47] rust-axum    get        max  327907.8 rps | at 400 rps p50 0.231 ms p99 0.508 ms cpu/1k 0.085 s
+[2026-12-22T21:57:19] rust-axum    post-json  max  253194.8 rps | at 400 rps p50 0.243 ms p99 0.5 ms cpu/1k 0.1116 s
+[2026-12-22T21:57:50] rust-axum    headers    max  362555.5 rps | at 400 rps p50 0.225 ms p99 0.497 ms cpu/1k 0.0833 s
+[2026-12-22T21:58:21] rust-axum    gzip       max  134945.7 rps | at 400 rps p50 0.259 ms p99 0.544 ms cpu/1k 0.115 s
+[2026-12-22T21:58:52] rust-axum    bytes      max  103635.9 rps | at 400 rps p50 0.28 ms p99 0.555 ms cpu/1k 0.1367 s
+[2026-12-22T21:59:29] rust-cached  get        max  206323.1 rps | at 400 rps p50 0.237 ms p99 0.516 ms cpu/1k 0.0967 s
+[2026-12-22T22:00:00] rust-cached  post-json  max  161728.3 rps | at 400 rps p50 0.248 ms p99 0.529 ms cpu/1k 0.1067 s
+[2026-12-22T22:00:31] rust-cached  headers    max  257045.5 rps | at 400 rps p50 0.222 ms p99 0.491 ms cpu/1k 0.0833 s
+[2026-12-22T22:01:02] rust-cached  gzip       max  195128.9 rps | at 400 rps p50 0.248 ms p99 0.509 ms cpu/1k 0.11 s
+[2026-12-22T22:01:33] rust-cached  bytes      max  102620.8 rps | at 400 rps p50 0.291 ms p99 0.585 ms cpu/1k 0.1517 s
+[2026-12-22T22:02:10] go           get        max   86745.0 rps | at 400 rps p50 0.262 ms p99 0.509 ms cpu/1k 0.1667 s
+[2026-12-22T22:02:40] go           post-json  max   62465.6 rps | at 400 rps p50 0.28 ms p99 0.563 ms cpu/1k 0.1883 s
+[2026-12-22T22:03:11] go           headers    max  145843.5 rps | at 400 rps p50 0.255 ms p99 0.507 ms cpu/1k 0.1516 s
+[2026-12-22T22:03:42] go           gzip       max  152888.9 rps | at 400 rps p50 0.286 ms p99 0.528 ms cpu/1k 0.175 s
+[2026-12-22T22:04:12] go           bytes      max   62231.6 rps | at 400 rps p50 0.317 ms p99 0.576 ms cpu/1k 0.225 s
+[2026-12-22T22:04:49] go-gogc      get        max  205603.0 rps | at 400 rps p50 0.255 ms p99 0.514 ms cpu/1k 0.1517 s
+[2026-12-22T22:05:20] go-gogc      post-json  max  152164.1 rps | at 400 rps p50 0.288 ms p99 0.545 ms cpu/1k 0.1767 s
+[2026-12-22T22:05:51] go-gogc      headers    max  245465.6 rps | at 400 rps p50 0.251 ms p99 0.509 ms cpu/1k 0.1483 s
+[2026-12-22T22:06:22] go-gogc      gzip       max  181751.9 rps | at 400 rps p50 0.264 ms p99 0.518 ms cpu/1k 0.1633 s
+[2026-12-22T22:06:53] go-gogc      bytes      max   72278.3 rps | at 400 rps p50 0.315 ms p99 0.571 ms cpu/1k 0.2167 s
+[2026-12-22T22:07:31] rattle       get        max  550744.1 rps | at 400 rps p50 0.201 ms p99 0.474 ms cpu/1k 0.06 s
+[2026-12-22T22:08:04] rattle       post-json  max  465666.7 rps | at 400 rps p50 0.208 ms p99 0.479 ms cpu/1k 0.065 s
+[2026-12-22T22:08:37] rattle       headers    max  585241.6 rps | at 400 rps p50 0.196 ms p99 0.466 ms cpu/1k 0.055 s
+[2026-12-22T22:09:08] rattle       gzip       max  291561.3 rps | at 400 rps p50 0.219 ms p99 0.494 ms cpu/1k 0.0783 s
+[2026-12-22T22:09:39] rattle       bytes      max   90866.2 rps | at 400 rps p50 0.263 ms p99 0.54 ms cpu/1k 0.12 s
+[2026-12-22T22:10:53] rattle-src-rustc get        max  503348.2 rps | at 400 rps p50 0.203 ms p99 0.468 ms cpu/1k 0.0583 s
+[2026-12-22T22:11:24] rattle-src-rustc post-json  max  401602.4 rps | at 400 rps p50 0.211 ms p99 0.479 ms cpu/1k 0.0683 s
+[2026-12-22T22:11:57] rattle-src-rustc headers    max  533587.5 rps | at 400 rps p50 0.199 ms p99 0.466 ms cpu/1k 0.0583 s
+[2026-12-22T22:12:28] rattle-src-rustc gzip       max  262662.5 rps | at 400 rps p50 0.221 ms p99 0.496 ms cpu/1k 0.08 s
+[2026-12-22T22:12:59] rattle-src-rustc bytes      max   91518.8 rps | at 400 rps p50 0.265 ms p99 0.532 ms cpu/1k 0.12 s
+[2026-12-22T22:14:12] rattle-src-rustc-mi get        max  552136.9 rps | at 400 rps p50 0.201 ms p99 0.463 ms cpu/1k 0.0583 s
+[2026-12-22T22:14:45] rattle-src-rustc-mi post-json  max  456541.8 rps | at 400 rps p50 0.21 ms p99 0.472 ms cpu/1k 0.0633 s
+[2026-12-22T22:15:17] rattle-src-rustc-mi headers    max  579771.1 rps | at 400 rps p50 0.198 ms p99 0.461 ms cpu/1k 0.0567 s
+[2026-12-22T22:15:49] rattle-src-rustc-mi gzip       max  275862.5 rps | at 400 rps p50 0.22 ms p99 0.497 ms cpu/1k 0.08 s
+[2026-12-22T22:16:19] rattle-src-rustc-mi bytes      max   92096.6 rps | at 400 rps p50 0.262 ms p99 0.524 ms cpu/1k 0.12 s
+[2026-12-22T22:17:31] py-original  get        max    3485.9 rps | at 400 rps p50 0.711 ms p99 0.911 ms cpu/1k 0.54 s
+[2026-12-22T22:18:01] py-original  post-json  max    3214.5 rps | at 400 rps p50 0.73 ms p99 0.923 ms cpu/1k 0.5633 s
+[2026-12-22T22:18:31] py-original  headers    max    3594.1 rps | at 400 rps p50 0.685 ms p99 0.896 ms cpu/1k 0.535 s
+[2026-12-22T22:19:01] py-original  gzip       max    2819.8 rps | at 400 rps p50 0.8 ms p99 0.993 ms cpu/1k 0.6167 s
+[2026-12-22T22:19:31] py-original  bytes      max     769.3 rps | at 400 rps p50 1.683 ms p99 2.103 ms cpu/1k 1.5017 s
+[2026-12-22T22:20:08] py-tuned     get        max   16800.4 rps | at 400 rps p50 0.721 ms p99 0.882 ms cpu/1k 0.5533 s
+[2026-12-22T22:20:38] py-tuned     post-json  max   15311.8 rps | at 400 rps p50 0.753 ms p99 0.916 ms cpu/1k 0.5783 s
+[2026-12-22T22:21:08] py-tuned     headers    max   17222.1 rps | at 400 rps p50 0.72 ms p99 0.883 ms cpu/1k 0.5467 s
+[2026-12-22T22:21:38] py-tuned     gzip       max   13536.8 rps | at 400 rps p50 0.809 ms p99 0.997 ms cpu/1k 0.635 s
+[2026-12-22T22:22:08] py-tuned     bytes      max    2790.9 rps | at 400 rps p50 1.724 ms p99 2.103 ms cpu/1k 1.5383 s
+[2026-12-22T22:22:47] rust-cached  get        max  207748.2 rps | at 400 rps p50 0.234 ms p99 0.5 ms cpu/1k 0.0967 s
+[2026-12-22T22:23:17] rust-cached  post-json  max  161451.4 rps | at 400 rps p50 0.247 ms p99 0.519 ms cpu/1k 0.1067 s
+[2026-12-22T22:23:49] rust-cached  headers    max  256076.8 rps | at 400 rps p50 0.221 ms p99 0.495 ms cpu/1k 0.085 s
+[2026-12-22T22:24:19] rust-cached  gzip       max  195240.8 rps | at 400 rps p50 0.242 ms p99 0.525 ms cpu/1k 0.1083 s
+[2026-12-22T22:24:50] rust-cached  bytes      max  103395.3 rps | at 400 rps p50 0.289 ms p99 0.565 ms cpu/1k 0.1516 s
+[2026-12-22T22:25:27] go           get        max   80570.4 rps | at 400 rps p50 0.256 ms p99 0.511 ms cpu/1k 0.1666 s
+[2026-12-22T22:25:57] go           post-json  max   58239.8 rps | at 400 rps p50 0.28 ms p99 0.563 ms cpu/1k 0.1883 s
+[2026-12-22T22:26:28] go           headers    max  137518.0 rps | at 400 rps p50 0.248 ms p99 0.511 ms cpu/1k 0.15 s
+[2026-12-22T22:26:58] go           gzip       max  153627.6 rps | at 400 rps p50 0.274 ms p99 0.547 ms cpu/1k 0.1716 s
+[2026-12-22T22:27:29] go           bytes      max   61561.4 rps | at 400 rps p50 0.308 ms p99 0.562 ms cpu/1k 0.2267 s
+[2026-12-22T22:28:06] go-gogc      get        max  199241.3 rps | at 400 rps p50 0.284 ms p99 0.556 ms cpu/1k 0.19 s
+[2026-12-22T22:28:37] go-gogc      post-json  max  143715.0 rps | at 400 rps p50 0.343 ms p99 0.645 ms cpu/1k 0.2017 s
+[2026-12-22T22:29:08] go-gogc      headers    max  212504.1 rps | at 400 rps p50 0.329 ms p99 0.656 ms cpu/1k 0.1667 s
+[2026-12-22T22:29:39] go-gogc      gzip       max  155564.7 rps | at 400 rps p50 0.338 ms p99 0.635 ms cpu/1k 0.1916 s
+[2026-12-22T22:30:09] go-gogc      bytes      max   60780.1 rps | at 400 rps p50 0.408 ms p99 0.65 ms cpu/1k 0.2433 s
+[2026-12-22T22:30:48] rattle       get        max  474532.8 rps | at 400 rps p50 0.255 ms p99 0.596 ms cpu/1k 0.0717 s
+[2026-12-22T22:31:21] rattle       post-json  max  402752.3 rps | at 400 rps p50 0.265 ms p99 0.6 ms cpu/1k 0.0767 s
+[2026-12-22T22:31:53] rattle       headers    max  518686.7 rps | at 400 rps p50 0.228 ms p99 0.551 ms cpu/1k 0.065 s
+[2026-12-22T22:32:25] rattle       gzip       max  260257.4 rps | at 400 rps p50 0.284 ms p99 0.64 ms cpu/1k 0.105 s
+[2026-12-22T22:32:55] rattle       bytes      max   76191.7 rps | at 400 rps p50 0.412 ms p99 0.655 ms cpu/1k 0.1433 s
+[2026-12-22T22:34:09] rattle-src-rustc get        max  430594.5 rps | at 400 rps p50 0.259 ms p99 0.579 ms cpu/1k 0.075 s
+[2026-12-22T22:34:41] rattle-src-rustc post-json  max  341453.2 rps | at 400 rps p50 0.276 ms p99 0.6 ms cpu/1k 0.0833 s
+[2026-12-22T22:35:13] rattle-src-rustc headers    max  460649.7 rps | at 400 rps p50 0.257 ms p99 0.58 ms cpu/1k 0.0717 s
+[2026-12-22T22:35:44] rattle-src-rustc gzip       max  225361.6 rps | at 400 rps p50 0.295 ms p99 0.634 ms cpu/1k 0.1067 s
+[2026-12-22T22:36:15] rattle-src-rustc bytes      max   76906.3 rps | at 400 rps p50 0.411 ms p99 0.642 ms cpu/1k 0.1433 s
+[2026-12-22T22:37:29] rattle-src-rustc-mi get        max  476470.4 rps | at 400 rps p50 0.267 ms p99 0.598 ms cpu/1k 0.0783 s
+[2026-12-22T22:38:01] rattle-src-rustc-mi post-json  max  392756.3 rps | at 400 rps p50 0.268 ms p99 0.621 ms cpu/1k 0.085 s
+[2026-12-22T22:38:34] rattle-src-rustc-mi headers    max  499726.9 rps | at 400 rps p50 0.249 ms p99 0.593 ms cpu/1k 0.0717 s
+[2026-12-22T22:39:05] rattle-src-rustc-mi gzip       max  240410.9 rps | at 400 rps p50 0.355 ms p99 0.655 ms cpu/1k 0.1083 s
+[2026-12-22T22:39:35] rattle-src-rustc-mi bytes      max   76996.1 rps | at 400 rps p50 0.406 ms p99 0.691 ms cpu/1k 0.1433 s
+[2026-12-22T22:40:47] py-original  get        max    3190.8 rps | at 400 rps p50 0.832 ms p99 1.149 ms cpu/1k 0.6367 s
+[2026-12-22T22:41:17] py-original  post-json  max    2741.4 rps | at 400 rps p50 0.858 ms p99 1.217 ms cpu/1k 0.665 s
+[2026-12-22T22:41:47] py-original  headers    max    3057.3 rps | at 400 rps p50 0.825 ms p99 1.184 ms cpu/1k 0.63 s
+[2026-12-22T22:42:17] py-original  gzip       max    2399.9 rps | at 400 rps p50 0.895 ms p99 1.267 ms cpu/1k 0.7033 s
+[2026-12-22T22:42:47] py-original  bytes      max     661.4 rps | at 400 rps p50 1.936 ms p99 2.623 ms cpu/1k 1.7167 s
+[2026-12-22T22:43:24] py-tuned     get        max   14359.3 rps | at 400 rps p50 0.953 ms p99 1.336 ms cpu/1k 0.785 s
+[2026-12-22T22:43:54] py-tuned     post-json  max   13138.1 rps | at 400 rps p50 1.029 ms p99 1.381 ms cpu/1k 0.8283 s
+[2026-12-22T22:44:24] py-tuned     headers    max   14701.8 rps | at 400 rps p50 0.923 ms p99 1.291 ms cpu/1k 0.7533 s
+[2026-12-22T22:44:54] py-tuned     gzip       max   11604.8 rps | at 400 rps p50 1.084 ms p99 1.534 ms cpu/1k 0.9017 s
+[2026-12-22T22:45:25] py-tuned     bytes      max    2390.2 rps | at 400 rps p50 2.071 ms p99 3.017 ms cpu/1k 1.8983 s
+[2026-12-22T22:46:04] rust-axum    get        max  292307.5 rps | at 400 rps p50 0.3 ms p99 0.599 ms cpu/1k 0.1 s
+[2026-12-22T22:46:35] rust-axum    post-json  max  225106.9 rps | at 400 rps p50 0.356 ms p99 0.638 ms cpu/1k 0.1267 s
+[2026-12-22T22:47:07] rust-axum    headers    max  325984.3 rps | at 400 rps p50 0.277 ms p99 0.606 ms cpu/1k 0.0917 s
+[2026-12-22T22:47:38] rust-axum    gzip       max   91573.1 rps | at 400 rps p50 0.317 ms p99 0.648 ms cpu/1k 0.125 s
+[2026-12-22T22:48:08] rust-axum    bytes      max   86953.4 rps | at 400 rps p50 0.364 ms p99 0.657 ms cpu/1k 0.15 s
+[2026-12-22T22:48:45] go           get        max   73744.7 rps | at 400 rps p50 0.331 ms p99 0.644 ms cpu/1k 0.1783 s
+[2026-12-22T22:49:15] go           post-json  max   53073.7 rps | at 400 rps p50 0.349 ms p99 0.678 ms cpu/1k 0.2017 s
+[2026-12-22T22:49:46] go           headers    max  129019.5 rps | at 400 rps p50 0.342 ms p99 0.604 ms cpu/1k 0.1617 s
+[2026-12-22T22:50:16] go           gzip       max  136237.5 rps | at 400 rps p50 0.376 ms p99 0.639 ms cpu/1k 0.1867 s
+[2026-12-22T22:50:47] go           bytes      max   56201.3 rps | at 400 rps p50 0.394 ms p99 0.714 ms cpu/1k 0.2416 s
+[2026-12-22T22:51:24] go-gogc      get        max  184903.4 rps | at 400 rps p50 0.323 ms p99 0.62 ms cpu/1k 0.1667 s
+[2026-12-22T22:51:55] go-gogc      post-json  max  134759.8 rps | at 400 rps p50 0.36 ms p99 0.67 ms cpu/1k 0.1816 s
+[2026-12-22T22:52:26] go-gogc      headers    max  221778.6 rps | at 400 rps p50 0.305 ms p99 0.601 ms cpu/1k 0.155 s
+[2026-12-22T22:52:57] go-gogc      gzip       max  163443.6 rps | at 400 rps p50 0.399 ms p99 0.63 ms cpu/1k 0.18 s
+[2026-12-22T22:53:27] go-gogc      bytes      max   63911.3 rps | at 400 rps p50 0.427 ms p99 0.672 ms cpu/1k 0.23 s
+[2026-12-22T22:54:06] rattle       get        max  491778.0 rps | at 400 rps p50 0.231 ms p99 0.586 ms cpu/1k 0.0683 s
+[2026-12-22T22:54:38] rattle       post-json  max  414618.4 rps | at 400 rps p50 0.237 ms p99 0.594 ms cpu/1k 0.0717 s
+[2026-12-22T22:55:11] rattle       headers    max  524756.0 rps | at 400 rps p50 0.241 ms p99 0.563 ms cpu/1k 0.065 s
+[2026-12-22T22:55:42] rattle       gzip       max  260648.4 rps | at 400 rps p50 0.279 ms p99 0.625 ms cpu/1k 0.0967 s
+[2026-12-22T22:56:13] rattle       bytes      max   77495.8 rps | at 400 rps p50 0.378 ms p99 0.676 ms cpu/1k 0.1366 s
+[2026-12-22T22:57:21] rattle-src-rustc get        max  440343.8 rps | at 400 rps p50 0.248 ms p99 0.562 ms cpu/1k 0.07 s
+[2026-12-22T22:57:53] rattle-src-rustc post-json  max  356170.9 rps | at 400 rps p50 0.24 ms p99 0.59 ms cpu/1k 0.0783 s
+[2026-12-22T22:58:25] rattle-src-rustc headers    max  472956.0 rps | at 400 rps p50 0.237 ms p99 0.562 ms cpu/1k 0.0667 s
+[2026-12-22T22:58:56] rattle-src-rustc gzip       max  234311.3 rps | at 400 rps p50 0.288 ms p99 0.611 ms cpu/1k 0.1017 s
+[2026-12-22T22:59:27] rattle-src-rustc bytes      max   78402.0 rps | at 400 rps p50 0.365 ms p99 0.654 ms cpu/1k 0.1366 s
+[2026-12-22T23:00:40] rattle-src-rustc-mi get        max  488456.6 rps | at 400 rps p50 0.249 ms p99 0.595 ms cpu/1k 0.0683 s
+[2026-12-22T23:01:12] rattle-src-rustc-mi post-json  max  403724.7 rps | at 400 rps p50 0.252 ms p99 0.599 ms cpu/1k 0.0817 s
+[2026-12-22T23:01:45] rattle-src-rustc-mi headers    max  512276.0 rps | at 400 rps p50 0.236 ms p99 0.603 ms cpu/1k 0.0667 s
+[2026-12-22T23:02:16] rattle-src-rustc-mi gzip       max  248609.1 rps | at 400 rps p50 0.277 ms p99 0.628 ms cpu/1k 0.1016 s
+[2026-12-22T23:02:47] rattle-src-rustc-mi bytes      max   78878.9 rps | at 400 rps p50 0.366 ms p99 0.684 ms cpu/1k 0.1366 s
+[2026-12-22T23:03:58] py-original  get        max    3205.3 rps | at 400 rps p50 0.789 ms p99 1.044 ms cpu/1k 0.59 s
+[2026-12-22T23:04:28] py-original  post-json  max    2927.2 rps | at 400 rps p50 0.815 ms p99 1.089 ms cpu/1k 0.6183 s
+[2026-12-22T23:04:58] py-original  headers    max    3268.5 rps | at 400 rps p50 0.788 ms p99 1.037 ms cpu/1k 0.58 s
+[2026-12-22T23:05:28] py-original  gzip       max    2515.9 rps | at 400 rps p50 0.904 ms p99 1.272 ms cpu/1k 0.7017 s
+[2026-12-22T23:05:58] py-original  bytes      max     662.1 rps | at 400 rps p50 1.911 ms p99 2.619 ms cpu/1k 1.71 s
+[2026-12-22T23:06:36] py-tuned     get        max   14412.4 rps | at 400 rps p50 1.004 ms p99 1.36 ms cpu/1k 0.8083 s
+[2026-12-22T23:07:06] py-tuned     post-json  max   13073.0 rps | at 400 rps p50 0.962 ms p99 1.353 ms cpu/1k 0.7767 s
+[2026-12-22T23:07:36] py-tuned     headers    max   14644.4 rps | at 400 rps p50 0.881 ms p99 1.288 ms cpu/1k 0.7233 s
+[2026-12-22T23:08:06] py-tuned     gzip       max   11584.4 rps | at 400 rps p50 1.086 ms p99 1.472 ms cpu/1k 0.8983 s
+[2026-12-22T23:08:36] py-tuned     bytes      max    2389.4 rps | at 400 rps p50 2.059 ms p99 2.936 ms cpu/1k 1.91 s
+[2026-12-22T23:09:15] rust-axum    get        max  291632.3 rps | at 400 rps p50 0.303 ms p99 0.616 ms cpu/1k 0.095 s
+[2026-12-22T23:09:46] rust-axum    post-json  max  222480.5 rps | at 400 rps p50 0.316 ms p99 0.642 ms cpu/1k 0.1233 s
+[2026-12-22T23:10:18] rust-axum    headers    max  325709.0 rps | at 400 rps p50 0.271 ms p99 0.606 ms cpu/1k 0.0917 s
+[2026-12-22T23:10:48] rust-axum    gzip       max   86545.3 rps | at 400 rps p50 0.387 ms p99 0.695 ms cpu/1k 0.16 s
+[2026-12-22T23:11:19] rust-axum    bytes      max   87592.4 rps | at 400 rps p50 0.372 ms p99 0.641 ms cpu/1k 0.1566 s
+[2026-12-22T23:11:56] rust-cached  get        max  177626.1 rps | at 400 rps p50 0.292 ms p99 0.64 ms cpu/1k 0.105 s
+[2026-12-22T23:12:27] rust-cached  post-json  max  134414.5 rps | at 400 rps p50 0.309 ms p99 0.634 ms cpu/1k 0.1216 s
+[2026-12-22T23:12:58] rust-cached  headers    max  220998.0 rps | at 400 rps p50 0.263 ms p99 0.637 ms cpu/1k 0.0917 s
+[2026-12-22T23:13:29] rust-cached  gzip       max  170574.2 rps | at 400 rps p50 0.29 ms p99 0.637 ms cpu/1k 0.1116 s
+[2026-12-22T23:13:59] rust-cached  bytes      max   82432.4 rps | at 400 rps p50 0.37 ms p99 0.647 ms cpu/1k 0.16 s
+[2026-12-22T23:13:59] wrote assets/data/ec2/bench.json
+BENCH 0
+usage: tail.py [-h] [--rounds ROUNDS] [--duration DURATION] [--rate RATE]
+               [--size-kb SIZE_KB] [--variants [VARIANTS ...]] [--out OUT]
+
+options:
+  -h, --help            show this help message and exit
+  --rounds ROUNDS
+  --duration DURATION
+  --rate RATE
+  --size-kb SIZE_KB
+  --variants [VARIANTS ...]
+  --out OUT
+{"variant": "rust-axum", "rps": 1000.0, "p50_ms": 1.69, "p99_ms": 2.411, "p999_ms": 2.779, "max_ms": 3.389, "gc": null}
+{"variant": "rust-cached", "rps": 1000.0, "p50_ms": 2.571, "p99_ms": 4.108, "p999_ms": 5.031, "max_ms": 33.426, "gc": null}
+{"variant": "go", "rps": 1000.0, "p50_ms": 5.146, "p99_ms": 7.456, "p999_ms": 13.654, "max_ms": 57.913, "gc": {"cycles": 7291, "stw_ms_total": 813.608, "stw_ms_max": 15.5, "concurrent_mark_ms_total": 7112.22}}
+{"variant": "go-gogc", "rps": 1000.0, "p50_ms": 4.693, "p99_ms": 6.844, "p999_ms": 7.912, "max_ms": 13.501, "gc": {"cycles": 1257, "stw_ms_total": 176.708, "stw_ms_max": 0.63, "concurrent_mark_ms_total": 1390.3}}
+{"variant": "rattle", "rps": 1000.0, "p50_ms": 1.429, "p99_ms": 2.283, "p999_ms": 2.397, "max_ms": 18.023, "gc": null}
+{"variant": "rattle-src-rustc", "rps": 1000.0, "p50_ms": 1.694, "p99_ms": 2.717, "p999_ms": 2.91, "max_ms": 3.674, "gc": null}
+{"variant": "rust-cached", "rps": 1000.0, "p50_ms": 2.365, "p99_ms": 3.662, "p999_ms": 4.33, "max_ms": 5.644, "gc": null}
+{"variant": "go", "rps": 1000.0, "p50_ms": 5.133, "p99_ms": 7.468, "p999_ms": 12.076, "max_ms": 30.747, "gc": {"cycles": 7310, "stw_ms_total": 813.537, "stw_ms_max": 8.149, "concurrent_mark_ms_total": 7215.91}}
+{"variant": "go-gogc", "rps": 1000.0, "p50_ms": 4.668, "p99_ms": 6.801, "p999_ms": 7.973, "max_ms": 27.194, "gc": {"cycles": 1253, "stw_ms_total": 172.651, "stw_ms_max": 1.139, "concurrent_mark_ms_total": 1404.39}}
+{"variant": "rattle", "rps": 1000.0, "p50_ms": 1.433, "p99_ms": 2.375, "p999_ms": 2.523, "max_ms": 5.627, "gc": null}
+{"variant": "rattle-src-rustc", "rps": 1000.0, "p50_ms": 1.693, "p99_ms": 2.65, "p999_ms": 2.858, "max_ms": 4.73, "gc": null}
+{"variant": "rust-axum", "rps": 1000.1, "p50_ms": 1.693, "p99_ms": 2.452, "p999_ms": 2.832, "max_ms": 21.137, "gc": null}
+{"variant": "go", "rps": 1000.0, "p50_ms": 5.172, "p99_ms": 7.56, "p999_ms": 14.537, "max_ms": 61.895, "gc": {"cycles": 7297, "stw_ms_total": 811.328, "stw_ms_max": 0.62, "concurrent_mark_ms_total": 7225.45}}
+{"variant": "go-gogc", "rps": 1000.0, "p50_ms": 4.329, "p99_ms": 6.488, "p999_ms": 7.404, "max_ms": 21.491, "gc": {"cycles": 1277, "stw_ms_total": 152.531, "stw_ms_max": 0.49, "concurrent_mark_ms_total": 1236.8}}
+{"variant": "rattle", "rps": 1000.0, "p50_ms": 1.432, "p99_ms": 2.361, "p999_ms": 2.529, "max_ms": 4.011, "gc": null}
+{"variant": "rattle-src-rustc", "rps": 1000.0, "p50_ms": 1.707, "p99_ms": 2.691, "p999_ms": 2.916, "max_ms": 22.021, "gc": null}
+{"variant": "rust-axum", "rps": 1000.0, "p50_ms": 1.681, "p99_ms": 2.417, "p999_ms": 2.819, "max_ms": 3.503, "gc": null}
+{"variant": "rust-cached", "rps": 1000.0, "p50_ms": 2.533, "p99_ms": 4.107, "p999_ms": 4.727, "max_ms": 5.479, "gc": null}
+TAIL 0

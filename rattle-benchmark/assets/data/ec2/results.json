@@ -1,0 +1,214 @@
+{
+ "servers": {
+  "py-original": {
+   "rounds": 5,
+   "idle_mb": 57.69,
+   "max_rps": {
+    "get": 3464,
+    "post-json": 3169,
+    "headers": 3544,
+    "gzip": 2787,
+    "bytes": 769
+   },
+   "rps_range_get": [
+    3191,
+    3486
+   ],
+   "cpu_ms_per_request_get_400rps": 0.558
+  },
+  "py-tuned": {
+   "rounds": 5,
+   "idle_mb": 237.51,
+   "max_rps": {
+    "get": 16661,
+    "post-json": 15176,
+    "headers": 17054,
+    "gzip": 13409,
+    "bytes": 2786
+   },
+   "rps_range_get": [
+    14359,
+    16810
+   ],
+   "cpu_ms_per_request_get_400rps": 0.57
+  },
+  "rust-axum": {
+   "rounds": 5,
+   "idle_mb": 7.97,
+   "max_rps": {
+    "get": 327611,
+    "post-json": 253195,
+    "headers": 362556,
+    "gzip": 91573,
+    "bytes": 103636
+   },
+   "rps_range_get": [
+    291632,
+    331289
+   ],
+   "cpu_ms_per_request_get_400rps": 0.087
+  },
+  "rust-cached": {
+   "rounds": 5,
+   "idle_mb": 6.0,
+   "max_rps": {
+    "get": 206323,
+    "post-json": 161451,
+    "headers": 257046,
+    "gzip": 195129,
+    "bytes": 102599
+   },
+   "rps_range_get": [
+    177626,
+    207748
+   ],
+   "cpu_ms_per_request_get_400rps": 0.097
+  },
+  "go": {
+   "rounds": 5,
+   "idle_mb": 16.44,
+   "max_rps": {
+    "get": 82991,
+    "post-json": 59441,
+    "headers": 141663,
+    "gzip": 153628,
+    "bytes": 61749
+   },
+   "rps_range_get": [
+    73745,
+    87841
+   ],
+   "cpu_ms_per_request_get_400rps": 0.167
+  },
+  "go-gogc": {
+   "rounds": 5,
+   "idle_mb": 30.26,
+   "max_rps": {
+    "get": 205603,
+    "post-json": 152164,
+    "headers": 245466,
+    "gzip": 181571,
+    "bytes": 72243
+   },
+   "rps_range_get": [
+    184903,
+    206729
+   ],
+   "cpu_ms_per_request_get_400rps": 0.155
+  },
+  "rattle": {
+   "rounds": 5,
+   "idle_mb": 2.62,
+   "max_rps": {
+    "get": 550744,
+    "post-json": 465667,
+    "headers": 585242,
+    "gzip": 291561,
+    "bytes": 90580
+   },
+   "rps_range_get": [
+    474533,
+    552005
+   ],
+   "cpu_ms_per_request_get_400rps": 0.06
+  },
+  "rattle-src-rustc": {
+   "rounds": 5,
+   "idle_mb": 2.8,
+   "max_rps": {
+    "get": 500848,
+    "post-json": 399654,
+    "headers": 533239,
+    "gzip": 262220,
+    "bytes": 91286
+   },
+   "rps_range_get": [
+    430594,
+    503348
+   ],
+   "cpu_ms_per_request_get_400rps": 0.067
+  },
+  "rattle-src-rustc-mi": {
+   "rounds": 5,
+   "idle_mb": 3.83,
+   "max_rps": {
+    "get": 551708,
+    "post-json": 455604,
+    "headers": 579273,
+    "gzip": 275862,
+    "bytes": 91832
+   },
+   "rps_range_get": [
+    476470,
+    552137
+   ],
+   "cpu_ms_per_request_get_400rps": 0.065
+  }
+ },
+ "tail_64k_1000rps": {
+  "rust-axum": {
+   "p50_ms": 1.69,
+   "p99_ms": 2.42,
+   "p999_ms": 2.82
+  },
+  "rust-cached": {
+   "p50_ms": 2.53,
+   "p99_ms": 4.11,
+   "p999_ms": 4.73
+  },
+  "go": {
+   "p50_ms": 5.15,
+   "p99_ms": 7.47,
+   "p999_ms": 13.65
+  },
+  "go-gogc": {
+   "p50_ms": 4.67,
+   "p99_ms": 6.8,
+   "p999_ms": 7.91
+  },
+  "rattle": {
+   "p50_ms": 1.43,
+   "p99_ms": 2.36,
+   "p999_ms": 2.52
+  },
+  "rattle-src-rustc": {
+   "p50_ms": 1.69,
+   "p99_ms": 2.69,
+   "p999_ms": 2.91
+  }
+ },
+ "build_medians_s": {
+  "rattle|dev|clean": 0.0657,
+  "rattle|release|clean": 0.6988,
+  "rustc-same|dev|clean": 1.4297,
+  "rustc-same|release|clean": 1.9886,
+  "rustc-same|release-lto|clean": 11.1772,
+  "rattle-session|dev|edit-main": 0.0033,
+  "rattle|dev|edit-main": 0.0662,
+  "rattle|release|edit-main": 0.696,
+  "rustc-same|dev|edit-main": 0.251,
+  "rattle-session|dev|edit-server": 0.017,
+  "rattle|dev|edit-server": 0.0655,
+  "rattle|release|edit-server": 0.6958,
+  "rustc-same|dev|edit-server": 0.2544,
+  "rust-axum|dev|clean": 11.0202,
+  "rust-axum|dev|edit-main": 0.8399,
+  "rust-axum|release|clean": 34.5481,
+  "rust-axum|release|edit-main": 20.1078,
+  "go|default|clean": 5.2028,
+  "go|default|edit-main": 0.4819
+ },
+ "ratios": {
+  "rattle_vs_py_original_get": 158.991,
+  "rattle_vs_axum_get": 1.681,
+  "same_source_rustc_vs_axum_get": 1.529,
+  "axum_vs_rattle_bytes": 1.144,
+  "build_dev_clean_rustc_vs_rattle": 21.761,
+  "build_release_rustc_vs_rattle": 2.846,
+  "rattle_vs_same_source_mimalloc_get": 0.998,
+  "rattle_vs_same_source_mimalloc_post-json": 1.022,
+  "rattle_vs_same_source_mimalloc_headers": 1.01,
+  "rattle_vs_same_source_mimalloc_gzip": 1.057,
+  "rattle_vs_same_source_mimalloc_bytes": 0.986
+ }
+}

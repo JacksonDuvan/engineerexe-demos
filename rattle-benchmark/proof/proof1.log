@@ -1,0 +1,115 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //:sift (5 packages loaded, 6 targets configured)
+Analyzing: target //:sift (5 packages loaded, 6 targets configured)
+
+Analyzing: target //:sift (155 packages loaded, 7817 targets configured)
+
+Analyzing: target //:sift (170 packages loaded, 8024 targets configured)
+
+Analyzing: target //:sift (170 packages loaded, 8024 targets configured)
+
+Analyzing: target //:sift (170 packages loaded, 8024 targets configured)
+
+Analyzing: target //:sift (170 packages loaded, 8024 targets configured)
+
+Analyzing: target //:sift (170 packages loaded, 8024 targets configured)
+
+Analyzing: target //:sift (170 packages loaded, 8024 targets configured)
+
+Analyzing: target //:sift (170 packages loaded, 8024 targets configured)
+
+INFO: Analyzed target //:sift (174 packages loaded, 8299 targets configured).
+[6 / 70] Running the interface step of @rattle//library/core:core; 0s processwrapper-sandbox ... (3 actions, 2 running)
+[26 / 70] Checking the logic of @rattle//bazel:checked_logic; 1s processwrapper-sandbox ... (3 actions, 2 running)
+[30 / 70] Checking the logic of @rattle//bazel:checked_logic; 2s processwrapper-sandbox ... (3 actions, 2 running)
+[37 / 70] Checking the logic of @rattle//bazel:checked_logic; 3s processwrapper-sandbox
+[38 / 70] [Prepa] Checking the contracts of @rattle//library/core:core
+[39 / 70] Checking the contracts of @rattle//library/core:core; 1s processwrapper-sandbox
+[39 / 70] Checking the contracts of @rattle//library/core:core; 11s processwrapper-sandbox
+[40 / 70] [Prepa] Checking the theorem of @rattle//library/global:global.tests ... (4 actions, 0 running)
+[43 / 70] Checking the theorem of @rattle//library/core:core; 1s processwrapper-sandbox ... (5 actions, 2 running)
+[46 / 70] Checking the theorem of @rattle//library/core:core; 2s processwrapper-sandbox ... (5 actions running)
+[47 / 70] Checking the theorem of @rattle//library/core:core; 3s processwrapper-sandbox ... (5 actions running)
+[50 / 70] Checking the theorem of @rattle//library/core:core; 4s processwrapper-sandbox ... (5 actions running)
+[53 / 70] Checking the theorem of @rattle//library/core:core; 5s processwrapper-sandbox ... (4 actions running)
+[54 / 70] Checking the theorem of @rattle//library/core:core; 6s processwrapper-sandbox ... (4 actions, 3 running)
+[56 / 70] Checking the theorem of @rattle//library/core:core; 7s processwrapper-sandbox ... (3 actions, 2 running)
+[57 / 70] Checking the theorem of @rattle//library/core:core; 9s processwrapper-sandbox ... (4 actions running)
+[58 / 70] Checking the theorem of @rattle//library/core:core; 16s processwrapper-sandbox ... (4 actions, 3 running)
+[59 / 70] Checking the theorem of @rattle//library/core:core; 17s processwrapper-sandbox ... (3 actions running)
+[60 / 70] Checking the theorem of @rattle//library/core:core; 18s processwrapper-sandbox ... (3 actions, 2 running)
+[61 / 70] Checking the theorem of @rattle//library/core:core; 20s processwrapper-sandbox ... (2 actions running)
+[61 / 70] Checking the theorem of @rattle//library/core:core; 30s processwrapper-sandbox ... (2 actions running)
+[62 / 70] Checking the theorem of @rattle//library/core:core; 32s processwrapper-sandbox ... (3 actions, 1 running)
+[64 / 70] Checking the theorem of @rattle//library/core:core; 33s processwrapper-sandbox ... (3 actions running)
+[65 / 70] Checking the theorem of @rattle//library/core:core; 35s processwrapper-sandbox ... (3 actions, 2 running)
+[66 / 70] Checking the theorem of @rattle//library/core:core; 36s processwrapper-sandbox ... (2 actions running)
+[66 / 70] Checking the theorem of @rattle//library/core:core; 46s processwrapper-sandbox ... (2 actions running)
+[66 / 70] Checking the theorem of @rattle//library/core:core; 76s processwrapper-sandbox ... (2 actions running)
+[67 / 70] Checking the theorem of @rattle//library/std:std; 81s processwrapper-sandbox ... (2 actions, 1 running)
+[67 / 70] Checking the theorem of @rattle//library/std:std; 83s processwrapper-sandbox ... (2 actions running)
+[68 / 70] Checking the theorem of @rattle//library/std:std; 92s processwrapper-sandbox
+[68 / 70] Checking the theorem of @rattle//library/std:std; 102s processwrapper-sandbox
+[69 / 70] [Prepa] Checking the typing of @rattle//library/std:std
+[69 / 70] Checking the typing of @rattle//library/std:std; 1s processwrapper-sandbox
+INFO: Found 1 target...
+Target //:sift up-to-date:
+  bazel-bin/external/rattle+/library/core/core.rtb
+  bazel-bin/external/rattle+/library/os/os.rtb
+  bazel-bin/external/rattle+/library/access/access.rtb
+  bazel-bin/external/rattle+/library/global/global.rtb
+  bazel-bin/external/rattle+/library/alloc/alloc.rtb
+  bazel-bin/external/rattle+/library/heap/heap.rtb
+  bazel-bin/external/rattle+/library/std/std.rtb
+  bazel-bin/sift.rtb
+  bazel-bin/external/rattle+/library/core/core.rts
+  bazel-bin/external/rattle+/library/os/os.rts
+  bazel-bin/external/rattle+/library/access/access.rts
+  bazel-bin/external/rattle+/library/global/global.rts
+  bazel-bin/external/rattle+/library/alloc/alloc.rts
+  bazel-bin/external/rattle+/library/heap/heap.rts
+  bazel-bin/external/rattle+/library/std/std.rts
+  bazel-bin/sift.rts
+  bazel-bin/external/rattle+/library/core/core.rtg
+  bazel-bin/external/rattle+/library/os/os.rtg
+  bazel-bin/external/rattle+/library/access/access.rtg
+  bazel-bin/external/rattle+/library/global/global.rtg
+  bazel-bin/external/rattle+/library/alloc/alloc.rtg
+  bazel-bin/external/rattle+/library/heap/heap.rtg
+  bazel-bin/external/rattle+/library/std/std.rtg
+  bazel-bin/sift.rtg
+  bazel-bin/external/rattle+/library/core/core.rto
+  bazel-bin/external/rattle+/library/os/os.rto
+  bazel-bin/external/rattle+/library/access/access.rto
+  bazel-bin/external/rattle+/library/global/global.rto
+  bazel-bin/external/rattle+/library/alloc/alloc.rto
+  bazel-bin/external/rattle+/library/heap/heap.rto
+  bazel-bin/external/rattle+/library/std/std.rto
+  bazel-bin/sift.rto
+  bazel-bin/sift.rti
+  bazel-bin/sift.rtc
+  bazel-bin/external/rattle+/library/core/core.tests.theorem
+  bazel-bin/external/rattle+/library/core/core.typing
+  bazel-bin/external/rattle+/library/os/os.tests.theorem
+  bazel-bin/external/rattle+/library/os/os.typing
+  bazel-bin/external/rattle+/library/access/access.tests.theorem
+  bazel-bin/external/rattle+/library/access/access.typing
+  bazel-bin/external/rattle+/library/global/global.tests.theorem
+  bazel-bin/external/rattle+/library/global/global.typing
+  bazel-bin/external/rattle+/library/alloc/alloc.tests.theorem
+  bazel-bin/external/rattle+/library/alloc/alloc.typing
+  bazel-bin/external/rattle+/library/heap/heap.tests.theorem
+  bazel-bin/external/rattle+/library/heap/heap.typing
+  bazel-bin/external/rattle+/library/std/std.tests.theorem
+  bazel-bin/external/rattle+/library/std/std.typing
+  bazel-bin/sift.tests.theorem
+  bazel-bin/sift.typing
+INFO: Elapsed time: 194.163s, Critical Path: 176.00s
+INFO: 70 processes: 8 internal, 62 processwrapper-sandbox.
+INFO: Build completed successfully, 70 total actions
+
+real	3m14.233s
+user	0m0.170s
+sys	0m0.091s

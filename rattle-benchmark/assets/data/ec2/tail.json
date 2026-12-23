@@ -1,0 +1,434 @@
+{
+  "meta": {
+    "date": "2026-12-22T23:14:00",
+    "go": "go version go1.27.5 linux/amd64",
+    "workload": "POST /post, 65550 byte JSON body, open loop 1000 rps, c=64",
+    "load_before": [
+      4.27,
+      5.25,
+      6.91
+    ],
+    "duration_s": 60,
+    "rounds": 3,
+    "order": "rotated every round",
+    "server_cpus": "0-3,8-11",
+    "load_cpus": "4-7,12-15",
+    "go_gc": "defaults (GOGC=100); gctrace stop-the-world = sweep termination + mark termination"
+  },
+  "runs": [
+    {
+      "requests": 60000,
+      "status_codes": {
+        "200": 60000
+      },
+      "rps": 1000.0,
+      "p50_ms": 1.69,
+      "p90_ms": 1.927,
+      "p99_ms": 2.411,
+      "p999_ms": 2.779,
+      "p9999_ms": 3.14,
+      "max_ms": 3.389,
+      "errors": {
+        "aborted due to deadline": 2
+      },
+      "cpu_s_per_1k": 1.5507,
+      "rss_mb_after": 23.86,
+      "variant": "rust-axum",
+      "round": 0,
+      "load_at_start": 2.38
+    },
+    {
+      "requests": 59998,
+      "status_codes": {
+        "200": 59998
+      },
+      "rps": 1000.0,
+      "p50_ms": 2.571,
+      "p90_ms": 3.22,
+      "p99_ms": 4.108,
+      "p999_ms": 5.031,
+      "p9999_ms": 27.276,
+      "max_ms": 33.426,
+      "errors": {
+        "aborted due to deadline": 4
+      },
+      "cpu_s_per_1k": 2.4147,
+      "rss_mb_after": 25.24,
+      "variant": "rust-cached",
+      "round": 0,
+      "load_at_start": 1.55
+    },
+    {
+      "requests": 59996,
+      "status_codes": {
+        "200": 59996
+      },
+      "rps": 1000.0,
+      "p50_ms": 5.146,
+      "p90_ms": 6.473,
+      "p99_ms": 7.456,
+      "p999_ms": 13.654,
+      "p9999_ms": 37.98,
+      "max_ms": 57.913,
+      "errors": {
+        "aborted due to deadline": 6
+      },
+      "cpu_s_per_1k": 5.2115,
+      "rss_mb_after": 48.41,
+      "gc": {
+        "cycles": 7291,
+        "stw_ms_total": 813.608,
+        "stw_ms_max": 15.5,
+        "concurrent_mark_ms_total": 7112.22
+      },
+      "variant": "go",
+      "round": 0,
+      "load_at_start": 2.15
+    },
+    {
+      "requests": 59998,
+      "status_codes": {
+        "200": 59998
+      },
+      "rps": 1000.0,
+      "p50_ms": 4.693,
+      "p90_ms": 5.707,
+      "p99_ms": 6.844,
+      "p999_ms": 7.912,
+      "p9999_ms": 11.033,
+      "max_ms": 13.501,
+      "errors": {
+        "aborted due to deadline": 5
+      },
+      "cpu_s_per_1k": 4.5413,
+      "rss_mb_after": 100.21,
+      "gc": {
+        "cycles": 1257,
+        "stw_ms_total": 176.708,
+        "stw_ms_max": 0.63,
+        "concurrent_mark_ms_total": 1390.3
+      },
+      "variant": "go-gogc",
+      "round": 0,
+      "load_at_start": 2.49
+    },
+    {
+      "requests": 60000,
+      "status_codes": {
+        "200": 60000
+      },
+      "rps": 1000.0,
+      "p50_ms": 1.429,
+      "p90_ms": 1.672,
+      "p99_ms": 2.283,
+      "p999_ms": 2.397,
+      "p9999_ms": 2.577,
+      "max_ms": 18.023,
+      "errors": {
+        "aborted due to deadline": 3
+      },
+      "cpu_s_per_1k": 1.2778,
+      "rss_mb_after": 57.08,
+      "variant": "rattle",
+      "round": 0,
+      "load_at_start": 2.42
+    },
+    {
+      "requests": 59999,
+      "status_codes": {
+        "200": 59999
+      },
+      "rps": 1000.0,
+      "p50_ms": 1.694,
+      "p90_ms": 2.083,
+      "p99_ms": 2.717,
+      "p999_ms": 2.91,
+      "p9999_ms": 3.056,
+      "max_ms": 3.674,
+      "errors": {
+        "aborted due to deadline": 4
+      },
+      "cpu_s_per_1k": 1.5527,
+      "rss_mb_after": 25.34,
+      "variant": "rattle-src-rustc",
+      "round": 0,
+      "load_at_start": 1.72
+    },
+    {
+      "requests": 59997,
+      "status_codes": {
+        "200": 59997
+      },
+      "rps": 1000.0,
+      "p50_ms": 2.365,
+      "p90_ms": 2.856,
+      "p99_ms": 3.662,
+      "p999_ms": 4.33,
+      "p9999_ms": 4.964,
+      "max_ms": 5.644,
+      "errors": {
+        "aborted due to deadline": 7
+      },
+      "cpu_s_per_1k": 2.2029,
+      "rss_mb_after": 24.44,
+      "variant": "rust-cached",
+      "round": 1,
+      "load_at_start": 1.78
+    },
+    {
+      "requests": 59995,
+      "status_codes": {
+        "200": 59995
+      },
+      "rps": 1000.0,
+      "p50_ms": 5.133,
+      "p90_ms": 6.474,
+      "p99_ms": 7.468,
+      "p999_ms": 12.076,
+      "p9999_ms": 23.319,
+      "max_ms": 30.747,
+      "errors": {
+        "aborted due to deadline": 9
+      },
+      "cpu_s_per_1k": 5.2054,
+      "rss_mb_after": 47.18,
+      "gc": {
+        "cycles": 7310,
+        "stw_ms_total": 813.537,
+        "stw_ms_max": 8.149,
+        "concurrent_mark_ms_total": 7215.91
+      },
+      "variant": "go",
+      "round": 1,
+      "load_at_start": 2.03
+    },
+    {
+      "requests": 59996,
+      "status_codes": {
+        "200": 59996
+      },
+      "rps": 1000.0,
+      "p50_ms": 4.668,
+      "p90_ms": 5.68,
+      "p99_ms": 6.801,
+      "p999_ms": 7.973,
+      "p9999_ms": 11.616,
+      "max_ms": 27.194,
+      "errors": {
+        "aborted due to deadline": 6
+      },
+      "cpu_s_per_1k": 4.5243,
+      "rss_mb_after": 101.64,
+      "gc": {
+        "cycles": 1253,
+        "stw_ms_total": 172.651,
+        "stw_ms_max": 1.139,
+        "concurrent_mark_ms_total": 1404.39
+      },
+      "variant": "go-gogc",
+      "round": 1,
+      "load_at_start": 2.34
+    },
+    {
+      "requests": 60000,
+      "status_codes": {
+        "200": 60000
+      },
+      "rps": 1000.0,
+      "p50_ms": 1.433,
+      "p90_ms": 1.673,
+      "p99_ms": 2.375,
+      "p999_ms": 2.523,
+      "p9999_ms": 2.772,
+      "max_ms": 5.627,
+      "errors": {
+        "aborted due to deadline": 2
+      },
+      "cpu_s_per_1k": 1.2952,
+      "rss_mb_after": 56.34,
+      "variant": "rattle",
+      "round": 1,
+      "load_at_start": 2.36
+    },
+    {
+      "requests": 59999,
+      "status_codes": {
+        "200": 59999
+      },
+      "rps": 1000.0,
+      "p50_ms": 1.693,
+      "p90_ms": 2.074,
+      "p99_ms": 2.65,
+      "p999_ms": 2.858,
+      "p9999_ms": 3.107,
+      "max_ms": 4.73,
+      "errors": {
+        "aborted due to deadline": 1
+      },
+      "cpu_s_per_1k": 1.5554,
+      "rss_mb_after": 25.34,
+      "variant": "rattle-src-rustc",
+      "round": 1,
+      "load_at_start": 1.7
+    },
+    {
+      "requests": 60000,
+      "status_codes": {
+        "200": 60000
+      },
+      "rps": 1000.1,
+      "p50_ms": 1.693,
+      "p90_ms": 1.938,
+      "p99_ms": 2.452,
+      "p999_ms": 2.832,
+      "p9999_ms": 3.45,
+      "max_ms": 21.137,
+      "errors": {
+        "aborted due to deadline": 5
+      },
+      "cpu_s_per_1k": 1.5595,
+      "rss_mb_after": 27.8,
+      "variant": "rust-axum",
+      "round": 1,
+      "load_at_start": 1.82
+    },
+    {
+      "requests": 59996,
+      "status_codes": {
+        "200": 59996
+      },
+      "rps": 1000.0,
+      "p50_ms": 5.172,
+      "p90_ms": 6.518,
+      "p99_ms": 7.56,
+      "p999_ms": 14.537,
+      "p9999_ms": 45.282,
+      "max_ms": 61.895,
+      "errors": {
+        "aborted due to deadline": 6
+      },
+      "cpu_s_per_1k": 5.2353,
+      "rss_mb_after": 48.41,
+      "gc": {
+        "cycles": 7297,
+        "stw_ms_total": 811.328,
+        "stw_ms_max": 0.62,
+        "concurrent_mark_ms_total": 7225.45
+      },
+      "variant": "go",
+      "round": 2,
+      "load_at_start": 1.54
+    },
+    {
+      "requests": 59996,
+      "status_codes": {
+        "200": 59996
+      },
+      "rps": 1000.0,
+      "p50_ms": 4.329,
+      "p90_ms": 5.432,
+      "p99_ms": 6.488,
+      "p999_ms": 7.404,
+      "p9999_ms": 8.92,
+      "max_ms": 21.491,
+      "errors": {
+        "aborted due to deadline": 6
+      },
+      "cpu_s_per_1k": 4.2261,
+      "rss_mb_after": 104.72,
+      "gc": {
+        "cycles": 1277,
+        "stw_ms_total": 152.531,
+        "stw_ms_max": 0.49,
+        "concurrent_mark_ms_total": 1236.8
+      },
+      "variant": "go-gogc",
+      "round": 2,
+      "load_at_start": 2.33
+    },
+    {
+      "requests": 59999,
+      "status_codes": {
+        "200": 59999
+      },
+      "rps": 1000.0,
+      "p50_ms": 1.432,
+      "p90_ms": 1.676,
+      "p99_ms": 2.361,
+      "p999_ms": 2.529,
+      "p9999_ms": 2.822,
+      "max_ms": 4.011,
+      "errors": {
+        "aborted due to deadline": 2
+      },
+      "cpu_s_per_1k": 1.2937,
+      "rss_mb_after": 56.21,
+      "variant": "rattle",
+      "round": 2,
+      "load_at_start": 2.5
+    },
+    {
+      "requests": 59998,
+      "status_codes": {
+        "200": 59998
+      },
+      "rps": 1000.0,
+      "p50_ms": 1.707,
+      "p90_ms": 2.107,
+      "p99_ms": 2.691,
+      "p999_ms": 2.916,
+      "p9999_ms": 3.118,
+      "max_ms": 22.021,
+      "errors": {
+        "aborted due to deadline": 5
+      },
+      "cpu_s_per_1k": 1.5657,
+      "rss_mb_after": 25.34,
+      "variant": "rattle-src-rustc",
+      "round": 2,
+      "load_at_start": 1.53
+    },
+    {
+      "requests": 59998,
+      "status_codes": {
+        "200": 59998
+      },
+      "rps": 1000.0,
+      "p50_ms": 1.681,
+      "p90_ms": 1.908,
+      "p99_ms": 2.417,
+      "p999_ms": 2.819,
+      "p9999_ms": 3.315,
+      "max_ms": 3.503,
+      "errors": {
+        "aborted due to deadline": 4
+      },
+      "cpu_s_per_1k": 1.5472,
+      "rss_mb_after": 25.81,
+      "variant": "rust-axum",
+      "round": 2,
+      "load_at_start": 1.77
+    },
+    {
+      "requests": 59999,
+      "status_codes": {
+        "200": 59999
+      },
+      "rps": 1000.0,
+      "p50_ms": 2.533,
+      "p90_ms": 3.291,
+      "p99_ms": 4.107,
+      "p999_ms": 4.727,
+      "p9999_ms": 5.138,
+      "max_ms": 5.479,
+      "errors": {
+        "aborted due to deadline": 5
+      },
+      "cpu_s_per_1k": 2.4214,
+      "rss_mb_after": 27.16,
+      "variant": "rust-cached",
+      "round": 2,
+      "load_at_start": 1.59
+    }
+  ]
+}

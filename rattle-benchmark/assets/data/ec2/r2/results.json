@@ -1,0 +1,474 @@
+{
+ "servers": {
+  "py-original": {
+   "rounds": 5,
+   "idle_mb": 53.23,
+   "max_rps": {
+    "get": 3333,
+    "post-json": 3048,
+    "headers": 3427,
+    "gzip": 2660,
+    "bytes": 752
+   },
+   "rps_range": {
+    "get": [
+     3313,
+     3372
+    ],
+    "post-json": [
+     3036,
+     3057
+    ],
+    "headers": [
+     3410,
+     3441
+    ],
+    "gzip": [
+     2586,
+     2684
+    ],
+    "bytes": [
+     748,
+     753
+    ]
+   },
+   "cpu_ms_per_request_get_400rps": 0.578
+  },
+  "py-tuned": {
+   "rounds": 5,
+   "idle_mb": 230.22,
+   "max_rps": {
+    "get": 16222,
+    "post-json": 14759,
+    "headers": 16616,
+    "gzip": 12993,
+    "bytes": 2739
+   },
+   "rps_range": {
+    "get": [
+     15984,
+     16330
+    ],
+    "post-json": [
+     14542,
+     14867
+    ],
+    "headers": [
+     16316,
+     16708
+    ],
+    "gzip": [
+     12909,
+     13061
+    ],
+    "bytes": [
+     2725,
+     2744
+    ]
+   },
+   "cpu_ms_per_request_get_400rps": 0.658
+  },
+  "go": {
+   "rounds": 5,
+   "idle_mb": 16.99,
+   "max_rps": {
+    "get": 81121,
+    "post-json": 57680,
+    "headers": 136700,
+    "gzip": 149865,
+    "bytes": 60435
+   },
+   "rps_range": {
+    "get": [
+     78433,
+     84286
+    ],
+    "post-json": [
+     56183,
+     59889
+    ],
+    "headers": [
+     135403,
+     140361
+    ],
+    "gzip": [
+     149851,
+     150786
+    ],
+    "bytes": [
+     60030,
+     60611
+    ]
+   },
+   "cpu_ms_per_request_get_400rps": 0.178
+  },
+  "go-gogc": {
+   "rounds": 5,
+   "idle_mb": 30.84,
+   "max_rps": {
+    "get": 200915,
+    "post-json": 149418,
+    "headers": 239573,
+    "gzip": 177098,
+    "bytes": 70374
+   },
+   "rps_range": {
+    "get": [
+     200106,
+     201879
+    ],
+    "post-json": [
+     148727,
+     150253
+    ],
+    "headers": [
+     238631,
+     240234
+    ],
+    "gzip": [
+     176799,
+     177372
+    ],
+    "bytes": [
+     70319,
+     70485
+    ]
+   },
+   "cpu_ms_per_request_get_400rps": 0.165
+  },
+  "rust-axum": {
+   "rounds": 5,
+   "idle_mb": 7.98,
+   "max_rps": {
+    "get": 328859,
+    "post-json": 256229,
+    "headers": 366049,
+    "gzip": 126736,
+    "bytes": 104166
+   },
+   "rps_range": {
+    "get": [
+     327194,
+     331243
+    ],
+    "post-json": [
+     253518,
+     258438
+    ],
+    "headers": [
+     365479,
+     370301
+    ],
+    "gzip": [
+     93265,
+     141832
+    ],
+    "bytes": [
+     103296,
+     104548
+    ]
+   },
+   "cpu_ms_per_request_get_400rps": 0.092
+  },
+  "rust-axum-mi": {
+   "rounds": 5,
+   "idle_mb": 10.76,
+   "max_rps": {
+    "get": 343035,
+    "post-json": 275582,
+    "headers": 369503,
+    "gzip": 184503,
+    "bytes": 103830
+   },
+   "rps_range": {
+    "get": [
+     340521,
+     343604
+    ],
+    "post-json": [
+     274096,
+     276664
+    ],
+    "headers": [
+     366924,
+     371781
+    ],
+    "gzip": [
+     184145,
+     186257
+    ],
+    "bytes": [
+     103273,
+     104024
+    ]
+   },
+   "cpu_ms_per_request_get_400rps": 0.093
+  },
+  "rattle": {
+   "rounds": 5,
+   "idle_mb": 2.6,
+   "max_rps": {
+    "get": 537484,
+    "post-json": 455328,
+    "headers": 572425,
+    "gzip": 284962,
+    "bytes": 87875
+   },
+   "rps_range": {
+    "get": [
+     533715,
+     539439
+    ],
+    "post-json": [
+     451585,
+     456428
+    ],
+    "headers": [
+     567694,
+     574676
+    ],
+    "gzip": [
+     281293,
+     286035
+    ],
+    "bytes": [
+     87724,
+     87949
+    ]
+   },
+   "cpu_ms_per_request_get_400rps": 0.067
+  },
+  "rattle-src-rustc": {
+   "rounds": 5,
+   "idle_mb": 2.79,
+   "max_rps": {
+    "get": 493337,
+    "post-json": 396830,
+    "headers": 527852,
+    "gzip": 257089,
+    "bytes": 89593
+   },
+   "rps_range": {
+    "get": [
+     487819,
+     495773
+    ],
+    "post-json": [
+     391249,
+     400802
+    ],
+    "headers": [
+     523713,
+     529658
+    ],
+    "gzip": [
+     256770,
+     260044
+    ],
+    "bytes": [
+     88169,
+     89747
+    ]
+   },
+   "cpu_ms_per_request_get_400rps": 0.07
+  },
+  "rattle-src-rustc-mi": {
+   "rounds": 5,
+   "idle_mb": 3.89,
+   "max_rps": {
+    "get": 542129,
+    "post-json": 454359,
+    "headers": 570024,
+    "gzip": 272127,
+    "bytes": 90146
+   },
+   "rps_range": {
+    "get": [
+     538514,
+     545514
+    ],
+    "post-json": [
+     450716,
+     458726
+    ],
+    "headers": [
+     568402,
+     575886
+    ],
+    "gzip": [
+     271948,
+     273576
+    ],
+    "bytes": [
+     89076,
+     90203
+    ]
+   },
+   "cpu_ms_per_request_get_400rps": 0.072
+  }
+ },
+ "tail_64k_1000rps": {
+  "go": {
+   "rounds": 3,
+   "p50_ms": 4.07,
+   "p99_ms": 6.03,
+   "p999_ms": 7.05
+  },
+  "go-gogc": {
+   "rounds": 3,
+   "p50_ms": 3.68,
+   "p99_ms": 5.76,
+   "p999_ms": 6.46
+  },
+  "rust-axum": {
+   "rounds": 3,
+   "p50_ms": 1.46,
+   "p99_ms": 2.12,
+   "p999_ms": 2.41
+  },
+  "rattle": {
+   "rounds": 3,
+   "p50_ms": 1.27,
+   "p99_ms": 2.03,
+   "p999_ms": 2.17
+  },
+  "rattle-src-rustc": {
+   "rounds": 3,
+   "p50_ms": 1.47,
+   "p99_ms": 2.32,
+   "p999_ms": 2.45
+  },
+  "rattle-src-rustc-mi": {
+   "rounds": 3,
+   "p50_ms": 1.22,
+   "p99_ms": 1.93,
+   "p999_ms": 2.06
+  }
+ },
+ "build_medians_s": {
+  "rattle|dev|clean": 0.0687,
+  "rattle|release|clean": 0.7116,
+  "rustc-same|dev|clean": 1.4725,
+  "rustc-same|dev-noinc|clean": 1.1226,
+  "rustc-same|dev-bare|clean": 0.8821,
+  "rustc-same|release|clean": 2.0301,
+  "rustc-same|release-lto|clean": 10.2203,
+  "rattle-session|dev|edit-main": 0.0034,
+  "rattle|dev|edit-main": 0.0676,
+  "rattle|release|edit-main": 0.7152,
+  "rustc-same|dev|edit-main": 0.2289,
+  "rattle-session|dev|edit-server": 0.0174,
+  "rattle|dev|edit-server": 0.0674,
+  "rattle|release|edit-server": 0.7131,
+  "rustc-same|dev|edit-server": 0.2427,
+  "rust-axum|dev|clean": 11.1214,
+  "rust-axum|dev|edit-main": 0.8075,
+  "rust-axum|release|clean": 32.0591,
+  "rust-axum|release|edit-main": 18.8358,
+  "go|default|clean": 5.441,
+  "go|default|edit-main": 0.5043
+ },
+ "proofs": [
+  {
+   "round": 1,
+   "kind": "good",
+   "exit": 0,
+   "seconds": 2.115673309
+  },
+  {
+   "round": 1,
+   "kind": "skip",
+   "exit": 1,
+   "seconds": 1.967967901
+  },
+  {
+   "round": 1,
+   "kind": "lessequal",
+   "exit": 1,
+   "seconds": 2.346361365
+  },
+  {
+   "round": 2,
+   "kind": "good",
+   "exit": 0,
+   "seconds": 1.964990474
+  },
+  {
+   "round": 2,
+   "kind": "skip",
+   "exit": 1,
+   "seconds": 1.931172329
+  },
+  {
+   "round": 2,
+   "kind": "lessequal",
+   "exit": 1,
+   "seconds": 2.297633111
+  },
+  {
+   "round": 3,
+   "kind": "good",
+   "exit": 0,
+   "seconds": 1.889884744
+  },
+  {
+   "round": 3,
+   "kind": "skip",
+   "exit": 1,
+   "seconds": 1.869131965
+  },
+  {
+   "round": 3,
+   "kind": "lessequal",
+   "exit": 1,
+   "seconds": 2.337556306
+  }
+ ],
+ "ratios": {
+  "rattle_vs_py-original_get": 161.261,
+  "rattle_vs_py-original_post-json": 149.386,
+  "rattle_vs_py-original_headers": 167.034,
+  "rattle_vs_py-original_gzip": 107.129,
+  "rattle_vs_py-original_bytes": 116.855,
+  "rattle_vs_py-tuned_get": 33.133,
+  "rattle_vs_py-tuned_post-json": 30.851,
+  "rattle_vs_py-tuned_headers": 34.45,
+  "rattle_vs_py-tuned_gzip": 21.932,
+  "rattle_vs_py-tuned_bytes": 32.083,
+  "rattle_vs_go_get": 6.626,
+  "rattle_vs_go_post-json": 7.894,
+  "rattle_vs_go_headers": 4.187,
+  "rattle_vs_go_gzip": 1.901,
+  "rattle_vs_go_bytes": 1.454,
+  "rattle_vs_go-gogc_get": 2.675,
+  "rattle_vs_go-gogc_post-json": 3.047,
+  "rattle_vs_go-gogc_headers": 2.389,
+  "rattle_vs_go-gogc_gzip": 1.609,
+  "rattle_vs_go-gogc_bytes": 1.249,
+  "rattle_vs_rust-axum_get": 1.634,
+  "rattle_vs_rust-axum_post-json": 1.777,
+  "rattle_vs_rust-axum_headers": 1.564,
+  "rattle_vs_rust-axum_gzip": 2.248,
+  "rattle_vs_rust-axum_bytes": 0.844,
+  "rattle_vs_rust-axum-mi_get": 1.567,
+  "rattle_vs_rust-axum-mi_post-json": 1.652,
+  "rattle_vs_rust-axum-mi_headers": 1.549,
+  "rattle_vs_rust-axum-mi_gzip": 1.544,
+  "rattle_vs_rust-axum-mi_bytes": 0.846,
+  "rattle_vs_rattle-src-rustc_get": 1.089,
+  "rattle_vs_rattle-src-rustc_post-json": 1.147,
+  "rattle_vs_rattle-src-rustc_headers": 1.084,
+  "rattle_vs_rattle-src-rustc_gzip": 1.108,
+  "rattle_vs_rattle-src-rustc_bytes": 0.981,
+  "rattle_vs_rattle-src-rustc-mi_get": 0.991,
+  "rattle_vs_rattle-src-rustc-mi_post-json": 1.002,
+  "rattle_vs_rattle-src-rustc-mi_headers": 1.004,
+  "rattle_vs_rattle-src-rustc-mi_gzip": 1.047,
+  "rattle_vs_rattle-src-rustc-mi_bytes": 0.975,
+  "rattle_src_rustc_vs_axum_get": 1.5,
+  "rattle_src_rustc_vs_axum_post-json": 1.549,
+  "rattle_src_rustc_vs_axum_headers": 1.442,
+  "rattle_src_rustc_vs_axum_gzip": 2.029,
+  "rattle_src_rustc_vs_axum_bytes": 0.86
+ }
+}

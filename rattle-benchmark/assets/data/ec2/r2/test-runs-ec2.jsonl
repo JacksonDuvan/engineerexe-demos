@@ -1,0 +1,9 @@
+{"label": "ec2-go", "time": "2026-12-22T17:46:54", "tests_run": 122, "passed": 122, "pass_rate": 1.0, "skipped_local_only": 8, "failed": []}
+{"label": "ec2-rust-cached", "time": "2026-12-22T17:46:54", "tests_run": 122, "passed": 122, "pass_rate": 1.0, "skipped_local_only": 8, "failed": []}
+{"label": "ec2-py-original", "time": "2026-12-22T17:46:54", "tests_run": 122, "passed": 122, "pass_rate": 1.0, "skipped_local_only": 8, "failed": []}
+{"label": "ec2-rust-axum", "time": "2026-12-22T17:46:54", "tests_run": 122, "passed": 122, "pass_rate": 1.0, "skipped_local_only": 8, "failed": []}
+{"label": "ec2-rattle", "time": "2026-12-22T20:47:59", "tests_run": 122, "passed": 122, "pass_rate": 1.0, "skipped_local_only": 8, "failed": []}
+{"label": "ec2-rattle-2", "time": "2026-12-22T20:50:26", "tests_run": 122, "passed": 122, "pass_rate": 1.0, "skipped_local_only": 8, "failed": []}
+{"label": "ec2-rattle-src-rustc", "time": "2026-12-22T20:54:01", "tests_run": 122, "passed": 122, "pass_rate": 1.0, "skipped_local_only": 8, "failed": []}
+{"label": "ec2-rattle-src-rustc-1.100.1", "time": "2026-12-23T13:08:34", "tests_run": 122, "passed": 122, "pass_rate": 1.0, "skipped_local_only": 8, "failed": []}
+{"label": "ec2-rust-axum-1.100.1", "time": "2026-12-23T13:08:35", "tests_run": 122, "passed": 122, "pass_rate": 1.0, "skipped_local_only": 8, "failed": []}

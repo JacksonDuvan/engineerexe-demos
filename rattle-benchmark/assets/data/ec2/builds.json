@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-22T21:03:09",
+  "cpus": 16,
+  "seconds": {
+    "rattle|dev|clean": [
+      0.0697,
+      0.0648,
+      0.0657,
+      0.0656,
+      0.0657
+    ],
+    "rattle|release|clean": [
+      0.6951,
+      0.6989,
+      0.6918,
+      0.7,
+      0.6988
+    ],
+    "rustc-same|dev|clean": [
+      1.3993,
+      1.4297,
+      1.4602,
+      1.4277,
+      1.4329
+    ],
+    "rustc-same|release|clean": [
+      1.989,
+      1.9632,
+      1.9964,
+      1.9677,
+      1.9886
+    ],
+    "rustc-same|release-lto|clean": [
+      11.1772,
+      11.2813,
+      11.2782,
+      11.1218,
+      11.1566
+    ],
+    "rattle-session|dev|edit-main": [
+      0.0034,
+      0.0036,
+      0.0031,
+      0.0033,
+      0.0033
+    ],
+    "rattle|dev|edit-main": [
+      0.0668,
+      0.0662,
+      0.0647,
+      0.0644,
+      0.0667
+    ],
+    "rattle|release|edit-main": [
+      0.6938,
+      0.696,
+      0.697,
+      0.6938,
+      0.696
+    ],
+    "rustc-same|dev|edit-main": [
+      0.261,
+      0.2535,
+      0.2445,
+      0.2499,
+      0.251
+    ],
+    "rattle-session|dev|edit-server": [
+      0.0172,
+      0.0168,
+      0.0176,
+      0.0168,
+      0.017
+    ],
+    "rattle|dev|edit-server": [
+      0.0655,
+      0.0644,
+      0.0662,
+      0.0649,
+      0.0659
+    ],
+    "rattle|release|edit-server": [
+      0.6962,
+      0.6958,
+      0.6926,
+      0.6936,
+      0.6963
+    ],
+    "rustc-same|dev|edit-server": [
+      0.2506,
+      0.26,
+      0.2551,
+      0.2544,
+      0.252
+    ],
+    "rust-axum|dev|clean": [
+      11.0387,
+      11.0193,
+      11.0202
+    ],
+    "rust-axum|dev|edit-main": [
+      0.9491,
+      0.8399,
+      0.8173
+    ],
+    "rust-axum|release|clean": [
+      34.5481,
+      34.8917,
+      34.3548
+    ],
+    "rust-axum|release|edit-main": [
+      20.1078,
+      20.2796,
+      19.9714
+    ],
+    "go|default|clean": [
+      5.6749,
+      5.1828,
+      5.2028
+    ],
+    "go|default|edit-main": [
+      0.4879,
+      0.4778,
+      0.4819
+    ]
+  },
+  "medians": {
+    "rattle|dev|clean": 0.0657,
+    "rattle|release|clean": 0.6988,
+    "rustc-same|dev|clean": 1.4297,
+    "rustc-same|release|clean": 1.9886,
+    "rustc-same|release-lto|clean": 11.1772,
+    "rattle-session|dev|edit-main": 0.0033,
+    "rattle|dev|edit-main": 0.0662,
+    "rattle|release|edit-main": 0.696,
+    "rustc-same|dev|edit-main": 0.251,
+    "rattle-session|dev|edit-server": 0.017,
+    "rattle|dev|edit-server": 0.0655,
+    "rattle|release|edit-server": 0.6958,
+    "rustc-same|dev|edit-server": 0.2544,
+    "rust-axum|dev|clean": 11.0202,
+    "rust-axum|dev|edit-main": 0.8399,
+    "rust-axum|release|clean": 34.5481,
+    "rust-axum|release|edit-main": 20.1078,
+    "go|default|clean": 5.2028,
+    "go|default|edit-main": 0.4819
+  },
+  "binary_bytes": {
+    "rattle-dev": 1114960,
+    "rattle-release": 1201392,
+    "rustc-dev": 11299384,
+    "rustc-release": 4849592,
+    "rustc-release-lto": 2935448,
+    "go-bin": 12640758,
+    "rust-axum-release": 7812840
+  }
+}

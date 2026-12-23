@@ -1,0 +1,466 @@
+{
+  "summary": {
+    "label": "go-v0",
+    "note": "",
+    "time": "2026-12-21T08:38:25",
+    "corpus": "corpus.jsonl",
+    "corpus_sha256": "457ceccb101f12d2",
+    "judge_sha256": "ee00c6aa20111561",
+    "requests": 505,
+    "matched": 431,
+    "match_rate": 0.8535,
+    "fingerprints": 18,
+    "families_fully_matched": 34,
+    "families": 46,
+    "judge_seconds": 10.26
+  },
+  "fingerprints": {
+    "get|body|$.url|value": {
+      "count": 23,
+      "examples": [
+        {
+          "id": 1,
+          "method": "GET",
+          "path": "/get?a=1&ID=hola&ID=a%20b&a=caf%C3%A9"
+        },
+        {
+          "id": 2,
+          "method": "GET",
+          "path": "/get?a=a%20b&a=emoji%F0%9F%98%80&name=hola"
+        },
+        {
+          "id": 4,
+          "method": "GET",
+          "path": "/get?ID=&a=a%20b&a=emoji%F0%9F%98%80&b=x%26y"
+        }
+      ]
+    },
+    "anything|body|$.url|value": {
+      "count": 16,
+      "examples": [
+        {
+          "id": 153,
+          "method": "GET",
+          "path": "/anything/x?q=emoji%F0%9F%98%80"
+        },
+        {
+          "id": 158,
+          "method": "POST",
+          "path": "/anything/%C3%B1?b=%C3%B1and%C3%BA"
+        },
+        {
+          "id": 160,
+          "method": "POST",
+          "path": "/anything/%C3%B1?q=%3Cb%3E"
+        }
+      ]
+    },
+    "post|body|$.url|value": {
+      "count": 7,
+      "examples": [
+        {
+          "id": 75,
+          "method": "POST",
+          "path": "/post?x=caf%C3%A9&ID=plus%2Bsign"
+        },
+        {
+          "id": 78,
+          "method": "POST",
+          "path": "/post?ID=emoji%F0%9F%98%80&name=emoji%F0%9F%98%80"
+        },
+        {
+          "id": 81,
+          "method": "POST",
+          "path": "/post?a=emoji%F0%9F%98%80"
+        }
+      ]
+    },
+    "patch|body|$.url|value": {
+      "count": 6,
+      "examples": [
+        {
+          "id": 114,
+          "method": "PATCH",
+          "path": "/patch?a=%2541&ID=caf%C3%A9"
+        },
+        {
+          "id": 118,
+          "method": "PATCH",
+          "path": "/patch?q=1&b=%3Cb%3E"
+        },
+        {
+          "id": 119,
+          "method": "PATCH",
+          "path": "/patch?q=caf%C3%A9"
+        }
+      ]
+    },
+    "delete|body|$.url|value": {
+      "count": 6,
+      "examples": [
+        {
+          "id": 134,
+          "method": "DELETE",
+          "path": "/delete?a=caf%C3%A9&a=x%26y"
+        },
+        {
+          "id": 135,
+          "method": "DELETE",
+          "path": "/delete?b=%3Cb%3E"
+        },
+        {
+          "id": 143,
+          "method": "DELETE",
+          "path": "/delete?a=%3Cb%3E"
+        }
+      ]
+    },
+    "put|body|$.url|value": {
+      "count": 5,
+      "examples": [
+        {
+          "id": 96,
+          "method": "PUT",
+          "path": "/put?q=emoji%F0%9F%98%80&b=x%26y"
+        },
+        {
+          "id": 98,
+          "method": "PUT",
+          "path": "/put?name=a%20b&name=caf%C3%A9"
+        },
+        {
+          "id": 101,
+          "method": "PUT",
+          "path": "/put?a=ni%C3%B1o"
+        }
+      ]
+    },
+    "status|header|proxy-authenticate|extra": {
+      "count": 3,
+      "examples": [
+        {
+          "id": 295,
+          "method": "GET",
+          "path": "/status/407"
+        },
+        {
+          "id": 296,
+          "method": "GET",
+          "path": "/status/407?body=1"
+        },
+        {
+          "id": 297,
+          "method": "GET",
+          "path": "/status/407?body=true"
+        }
+      ]
+    },
+    "stream|body|$|bytes": {
+      "count": 2,
+      "examples": [
+        {
+          "id": 260,
+          "method": "GET",
+          "path": "/stream/3?a=1",
+          "first_diff": 78,
+          "len_a": 534,
+          "len_b": 534
+        },
+        {
+          "id": 261,
+          "method": "GET",
+          "path": "/stream/10?a=1",
+          "first_diff": 79,
+          "len_a": 1790,
+          "len_b": 1790
+        }
+      ]
+    },
+    "user-agent|body|$.user-agent|value": {
+      "count": 1,
+      "examples": [
+        {
+          "id": 69,
+          "method": "GET",
+          "path": "/user-agent"
+        }
+      ]
+    },
+    "stream|body|$|json-bytes": {
+      "count": 1,
+      "examples": [
+        {
+          "id": 259,
+          "method": "GET",
+          "path": "/stream/1?a=1"
+        }
+      ]
+    },
+    "response-headers|header|x-unicode|value": {
+      "count": 1,
+      "examples": [
+        {
+          "id": 339,
+          "method": "GET",
+          "path": "/response-headers?X-Unicode=%C3%B1"
+        }
+      ]
+    },
+    "delay|status|200|got-400": {
+      "count": 1,
+      "examples": [
+        {
+          "id": 404,
+          "method": "POST",
+          "path": "/delay/inf"
+        }
+      ]
+    },
+    "delay|header|server-timing|missing": {
+      "count": 1,
+      "examples": [
+        {
+          "id": 404,
+          "method": "POST",
+          "path": "/delay/inf"
+        }
+      ]
+    },
+    "delay|body|$.args|missing-key": {
+      "count": 1,
+      "examples": [
+        {
+          "id": 404,
+          "method": "POST",
+          "path": "/delay/inf"
+        }
+      ]
+    },
+    "docs|body|$.info.termsOfService|extra-key": {
+      "count": 1,
+      "examples": [
+        {
+          "id": 503,
+          "method": "GET",
+          "path": "/spec.json"
+        }
+      ]
+    },
+    "docs|header|cache-control|missing": {
+      "count": 1,
+      "examples": [
+        {
+          "id": 504,
+          "method": "GET",
+          "path": "/flasgger_static/swagger-ui.css"
+        }
+      ]
+    },
+    "docs|header|content-disposition|missing": {
+      "count": 1,
+      "examples": [
+        {
+          "id": 504,
+          "method": "GET",
+          "path": "/flasgger_static/swagger-ui.css"
+        }
+      ]
+    },
+    "docs|header|etag|missing": {
+      "count": 1,
+      "examples": [
+        {
+          "id": 504,
+          "method": "GET",
+          "path": "/flasgger_static/swagger-ui.css"
+        }
+      ]
+    }
+  },
+  "families": {
+    "absolute-redirect": {
+      "ok": 3,
+      "total": 3
+    },
+    "anything": {
+      "ok": 29,
+      "total": 45
+    },
+    "base64": {
+      "ok": 6,
+      "total": 6
+    },
+    "basic-auth": {
+      "ok": 6,
+      "total": 6
+    },
+    "bearer": {
+      "ok": 5,
+      "total": 5
+    },
+    "brotli": {
+      "ok": 4,
+      "total": 4
+    },
+    "bytes": {
+      "ok": 6,
+      "total": 6
+    },
+    "cache": {
+      "ok": 3,
+      "total": 3
+    },
+    "cache-n": {
+      "ok": 3,
+      "total": 3
+    },
+    "cookies": {
+      "ok": 4,
+      "total": 4
+    },
+    "cookies-delete": {
+      "ok": 8,
+      "total": 8
+    },
+    "cookies-set": {
+      "ok": 11,
+      "total": 11
+    },
+    "deflate": {
+      "ok": 4,
+      "total": 4
+    },
+    "delay": {
+      "ok": 6,
+      "total": 7
+    },
+    "delete": {
+      "ok": 13,
+      "total": 19
+    },
+    "digest-auth": {
+      "ok": 20,
+      "total": 20
+    },
+    "docs": {
+      "ok": 1,
+      "total": 3
+    },
+    "drip": {
+      "ok": 6,
+      "total": 6
+    },
+    "dump": {
+      "ok": 5,
+      "total": 5
+    },
+    "etag": {
+      "ok": 7,
+      "total": 7
+    },
+    "formats": {
+      "ok": 24,
+      "total": 24
+    },
+    "get": {
+      "ok": 22,
+      "total": 45
+    },
+    "gzip": {
+      "ok": 4,
+      "total": 4
+    },
+    "head": {
+      "ok": 3,
+      "total": 3
+    },
+    "headers": {
+      "ok": 8,
+      "total": 8
+    },
+    "hidden-basic-auth": {
+      "ok": 2,
+      "total": 2
+    },
+    "image": {
+      "ok": 9,
+      "total": 9
+    },
+    "ip": {
+      "ok": 8,
+      "total": 8
+    },
+    "links": {
+      "ok": 5,
+      "total": 5
+    },
+    "method": {
+      "ok": 2,
+      "total": 2
+    },
+    "not-found": {
+      "ok": 5,
+      "total": 5
+    },
+    "options": {
+      "ok": 3,
+      "total": 3
+    },
+    "patch": {
+      "ok": 13,
+      "total": 19
+    },
+    "post": {
+      "ok": 12,
+      "total": 19
+    },
+    "put": {
+      "ok": 14,
+      "total": 19
+    },
+    "range": {
+      "ok": 9,
+      "total": 9
+    },
+    "redirect": {
+      "ok": 7,
+      "total": 7
+    },
+    "redirect-to": {
+      "ok": 28,
+      "total": 28
+    },
+    "relative-redirect": {
+      "ok": 3,
+      "total": 3
+    },
+    "response-headers": {
+      "ok": 16,
+      "total": 17
+    },
+    "status": {
+      "ok": 60,
+      "total": 63
+    },
+    "stream": {
+      "ok": 1,
+      "total": 4
+    },
+    "stream-bytes": {
+      "ok": 6,
+      "total": 6
+    },
+    "user-agent": {
+      "ok": 8,
+      "total": 9
+    },
+    "uuid": {
+      "ok": 5,
+      "total": 5
+    },
+    "zstd": {
+      "ok": 4,
+      "total": 4
+    }
+  }
+}
