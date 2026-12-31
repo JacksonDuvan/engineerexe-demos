@@ -1,0 +1,481 @@
+/// The commands: each one reads its arguments, changes the database, logs the change and replies.
+namespace mini_redis
+
+@derive(Copy)
+enum Command {
+    Ping
+    Set
+    Get
+    Del
+    Exists
+    Incr
+    IncrBy
+    Expire
+    PExpireAt
+    Ttl
+    Persist
+    LPush
+    RPush
+    LPop
+    RPop
+    LRange
+    LLen
+    DbSize
+    FlushAll
+}
+
+/// A command's name in lower case and how many arguments it takes, counting the name.
+struct CommandSpec { command: Command, name: str, min_args: u64, max_args: u64 = std.u64.MAX }
+
+const COMMANDS: [CommandSpec; 19] = [
+    CommandSpec { command: .Get, name: "get", min_args: 2, max_args: 2 },
+    CommandSpec { command: .Set, name: "set", min_args: 3 },
+    CommandSpec { command: .Incr, name: "incr", min_args: 2, max_args: 2 },
+    CommandSpec { command: .LPush, name: "lpush", min_args: 3 },
+    CommandSpec { command: .RPush, name: "rpush", min_args: 3 },
+    CommandSpec { command: .LPop, name: "lpop", min_args: 2, max_args: 3 },
+    CommandSpec { command: .RPop, name: "rpop", min_args: 2, max_args: 3 },
+    CommandSpec { command: .LRange, name: "lrange", min_args: 4, max_args: 4 },
+    CommandSpec { command: .LLen, name: "llen", min_args: 2, max_args: 2 },
+    CommandSpec { command: .Del, name: "del", min_args: 2 },
+    CommandSpec { command: .Exists, name: "exists", min_args: 2 },
+    CommandSpec { command: .IncrBy, name: "incrby", min_args: 3, max_args: 3 },
+    CommandSpec { command: .Expire, name: "expire", min_args: 3 },
+    CommandSpec { command: .PExpireAt, name: "pexpireat", min_args: 3 },
+    CommandSpec { command: .Ttl, name: "ttl", min_args: 2, max_args: 2 },
+    CommandSpec { command: .Persist, name: "persist", min_args: 2, max_args: 2 },
+    CommandSpec { command: .Ping, name: "ping", min_args: 1, max_args: 2 },
+    CommandSpec { command: .DbSize, name: "dbsize", min_args: 1, max_args: 1 },
+    CommandSpec { command: .FlushAll, name: "flushall", min_args: 1 },
+]
+
+/// Why a command was refused. A command fails before it changes or replies anything.
+enum CommandError {
+    WrongType
+    Syntax
+    NotInteger
+    NotPositive
+    Overflow
+    InvalidExpiry
+    UnsupportedOption(Vec<u8>)
+}
+
+@derive(Copy, Eq)
+enum End { Front, Back }
+
+/// Runs one command and appends its reply to `out`.
+pub fn Database.execute(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) {
+    let name = req.arg(0)
+    for spec in COMMANDS {
+        if std.bytes.eq_ignore_ascii_case(name, 0, name.len(), spec.name) {
+            if req.len() < spec.min_args || req.len() > spec.max_args {
+                resp.push_error(mut out, "ERR wrong number of arguments for '${spec.name}' command")
+                return
+            }
+            try {
+                db.dispatch(spec.command, req, mut out)?
+            } catch {
+                err => push_command_error(mut out, err, spec.name),
+            }
+            return
+        }
+    }
+    push_unknown_command(mut out, req)
+}
+
+fn Database.dispatch(mut db: Database, command: Command, req: resp.Request, mut out: std.bytes.Bytes) fails { CommandError } {
+    match command {
+        .Ping => ping(req, mut out),
+        .Set => db.set(req, mut out)?,
+        .Get => db.get(req, mut out)?,
+        .Del => db.del(req, mut out),
+        .Exists => db.exists(req, mut out),
+        .Incr => db.increment(req, 1, mut out)?,
+        .IncrBy => db.increment(req, integer_arg(req, 2)?, mut out)?,
+        .Expire => db.expire(req, mut out)?,
+        .PExpireAt => db.pexpireat(req, mut out)?,
+        .Ttl => db.ttl(req, mut out),
+        .Persist => db.persist(req, mut out),
+        .LPush => db.push(req, .Front, mut out)?,
+        .RPush => db.push(req, .Back, mut out)?,
+        .LPop => db.pop(req, .Front, mut out)?,
+        .RPop => db.pop(req, .Back, mut out)?,
+        .LRange => db.lrange(req, mut out)?,
+        .LLen => db.llen(req, mut out)?,
+        .DbSize => resp.push_integer(mut out, db.entries.len().to_i64()),
+        .FlushAll => db.flush_all(req, mut out)?,
+    }
+}
+
+fn push_command_error(mut out: std.bytes.Bytes, err: CommandError, name: str) {
+    match err {
+        .WrongType => resp.push_error(mut out, "WRONGTYPE Operation against a key holding the wrong kind of value"),
+        .Syntax => resp.push_error(mut out, "ERR syntax error"),
+        .NotInteger => resp.push_error(mut out, "ERR value is not an integer or out of range"),
+        .NotPositive => resp.push_error(mut out, "ERR value is out of range, must be positive"),
+        .Overflow => resp.push_error(mut out, "ERR increment or decrement would overflow"),
+        .InvalidExpiry => resp.push_error(mut out, "ERR invalid expire time in '$name' command"),
+        .UnsupportedOption(option) => {
+            let message = std.bytes.Bytes.new()
+            message.push_str("ERR Unsupported option ")
+            message.push_bytes(c_string(option, option.len()))
+            resp.push_error(mut out, message)
+        },
+    }
+}
+
+/// Redis quotes the name and the first arguments, and stops at about 128 bytes of them.
+fn push_unknown_command(mut out: std.bytes.Bytes, req: resp.Request) {
+    let message = std.bytes.Bytes.new()
+    message.push_str("ERR unknown command '")
+    message.push_bytes(c_string(req.arg(0), 128))
+    message.push_str("', with args beginning with: ")
+    let args_start = message.len()
+    for i in 1..req.len() {
+        let used = message.len() - args_start
+        if used >= 128 { break }
+        message.push_byte('\'')
+        message.push_bytes(c_string(req.arg(i), 128 - used))
+        message.push_str("' ")
+    }
+    resp.push_error(mut out, message)
+}
+
+/// What C's `%.*s` prints: at most `max` bytes, up to the first NUL.
+fn c_string(bytes: [u8], max: u64) -> [u8] {
+    bytes[..std.bytes.find_byte(bytes, 0, std.num.min(bytes.len(), max), 0)]
+}
+
+fn integer_arg(req: resp.Request, i: u64) -> i64 fails { CommandError } {
+    let .Some(n) = resp.parse_integer(req.arg(i)) else { fail .NotInteger }
+    n
+}
+
+fn is_option(arg: [u8], name: str) -> bool {
+    std.bytes.eq_ignore_ascii_case(arg, 0, arg.len(), name)
+}
+
+fn ping(req: resp.Request, mut out: std.bytes.Bytes) {
+    if req.len() == 1 {
+        out.push_str("+PONG\r\n")
+    } else {
+        resp.push_bulk(mut out, req.arg(1))
+    }
+}
+
+@derive(Copy, Eq)
+enum Condition { Always, IfMissing, IfPresent }
+
+/// The unit of a `SET` expiry option.
+@derive(Copy, Eq)
+enum ExpiryUnit { Seconds, Millis, UnixMillis }
+
+@derive(Copy)
+struct SetOptions { condition: Condition, expires_at: Option<i64> }
+
+fn expiry_unit(arg: [u8]) -> Option<ExpiryUnit> {
+    if is_option(arg, "EX") {
+        .Some(.Seconds)
+    } else if is_option(arg, "PX") {
+        .Some(.Millis)
+    } else if is_option(arg, "PXAT") {
+        .Some(.UnixMillis)
+    } else {
+        .None
+    }
+}
+
+/// Reads what follows `SET key value`. Bad syntax anywhere is reported before a bad expiry time.
+fn parse_set_options(req: resp.Request, now: i64) -> SetOptions fails { CommandError } {
+    let condition: Condition = .Always
+    let expiry: Option<(ExpiryUnit, u64)> = .None
+    let i: u64 = 3
+    while i < req.len() {
+        let arg = req.arg(i)
+        if is_option(arg, "NX") && condition != .IfPresent {
+            condition = .IfMissing
+        } else if is_option(arg, "XX") && condition != .IfMissing {
+            condition = .IfPresent
+        } else if expiry_unit(arg) is .Some(unit) && i + 1 < req.len() {
+            if expiry is .Some(seen) && seen.0 != unit { fail .Syntax }
+            i += 1
+            expiry = .Some((unit, i))
+        } else {
+            fail .Syntax
+        }
+        i += 1
+    }
+    let expires_at: Option<i64> = .None
+    if expiry is .Some(found) {
+        expires_at = .Some(expiry_time(found.0, integer_arg(req, found.1)?, now)?)
+    }
+    SetOptions { condition, expires_at }
+}
+
+fn expiry_time(unit: ExpiryUnit, amount: i64, now: i64) -> i64 fails { CommandError } {
+    if amount <= 0 { fail .InvalidExpiry }
+    match unit {
+        .UnixMillis => amount,
+        .Millis => after(now, amount)?,
+        .Seconds => after(now, seconds_to_millis(amount)?)?,
+    }
+}
+
+fn seconds_to_millis(seconds: i64) -> i64 fails { CommandError } {
+    if seconds > std.i64.MAX / 1000 || seconds < std.i64.MIN / 1000 { fail .InvalidExpiry }
+    seconds * 1000
+}
+
+fn after(now: i64, millis: i64) -> i64 fails { CommandError } {
+    if millis > std.i64.MAX - now { fail .InvalidExpiry }
+    now + millis
+}
+
+fn Database.set(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) fails { CommandError } {
+    let options = parse_set_options(req, db.now)?
+    let key = req.arg(1)
+    let found = db.find(key)
+    if (options.condition == .IfMissing && found.is_some()) || (options.condition == .IfPresent && found.is_none()) {
+        resp.push_null(mut out)
+        return
+    }
+    let entry = Entry { value: .Text(req.arg(2).to_vec()), expires_at: options.expires_at }
+    match found {
+        .Some(i) => {
+            let entries = db.entries.values_view_mut()
+            entries[i] = move entry
+        },
+        .None => db.entries.insert(key.to_vec(), move entry),
+    }
+    db.log_set(key, req.arg(2), options.expires_at)
+    resp.push_ok(mut out)
+}
+
+fn Database.get(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) fails { CommandError } {
+    let .Some(i) = db.find(req.arg(1)) else {
+        resp.push_null(mut out)
+        return
+    }
+    match db.entry(i).value {
+        .Text(bytes) => resp.push_bulk(mut out, bytes),
+        .List(_) => fail .WrongType,
+    }
+}
+
+fn Database.del(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) {
+    let deleted: i64 = 0
+    for i in 1..req.len() {
+        if db.find(req.arg(i)) is .Some(_) {
+            db.remove(req.arg(i))
+            deleted += 1
+        }
+    }
+    if deleted > 0 { db.log_request(req) }
+    resp.push_integer(mut out, deleted)
+}
+
+fn Database.exists(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) {
+    let count: i64 = 0
+    for i in 1..req.len() {
+        if db.find(req.arg(i)) is .Some(_) { count += 1 }
+    }
+    resp.push_integer(mut out, count)
+}
+
+fn Database.increment(mut db: Database, req: resp.Request, delta: i64, mut out: std.bytes.Bytes) fails { CommandError } {
+    let key = req.arg(1)
+    let found = db.find(key)
+    let current: i64 = match found {
+        .Some(i) => match db.entry(i).value {
+            .Text(bytes) => match resp.parse_integer(bytes) {
+                .Some(n) => n,
+                .None => fail .NotInteger,
+            },
+            .List(_) => fail .WrongType,
+        },
+        .None => 0,
+    }
+    let sum = current.checked_add(delta) catch { std.Overflow {} => fail .Overflow }
+    let digits: Vec<u8> = []
+    digits.push_i64(sum)
+    match found {
+        .Some(i) => {
+            let entries = db.entries.values_view_mut()
+            entries[i].value = .Text(move digits)
+        },
+        .None => db.entries.insert(key.to_vec(), Entry { value: .Text(move digits) }),
+    }
+    db.log_request(req)
+    resp.push_integer(mut out, sum)
+}
+
+/// `EXPIRE`'s NX, XX, GT and LT are out of scope, so any option is refused.
+fn refuse_expiry_options(req: resp.Request) fails { CommandError } {
+    if req.len() > 3 { fail .UnsupportedOption(req.arg(3).to_vec()) }
+}
+
+fn Database.expire(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) fails { CommandError } {
+    refuse_expiry_options(req)?
+    let at = after(db.now, seconds_to_millis(integer_arg(req, 2)?)?)?
+    db.expire_at(req.arg(1), at, mut out)
+}
+
+fn Database.pexpireat(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) fails { CommandError } {
+    refuse_expiry_options(req)?
+    db.expire_at(req.arg(1), integer_arg(req, 2)?, mut out)
+}
+
+/// Sets when `key` expires; a time that has already come deletes it now.
+fn Database.expire_at(mut db: Database, key: [u8], at: i64, mut out: std.bytes.Bytes) {
+    let .Some(i) = db.find(key) else {
+        resp.push_integer(mut out, 0)
+        return
+    }
+    if at <= db.now {
+        db.delete(key)
+    } else {
+        db.set_expiry(i, .Some(at))
+        db.log_expiry(key, at)
+    }
+    resp.push_integer(mut out, 1)
+}
+
+fn Database.ttl(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) {
+    let seconds: i64 = match db.find(req.arg(1)) {
+        .None => -2,
+        .Some(i) => match db.entry(i).expires_at {
+            .None => -1,
+            .Some(at) => (at - db.now + 500) / 1000,
+        },
+    }
+    resp.push_integer(mut out, seconds)
+}
+
+fn Database.persist(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) {
+    if db.find(req.arg(1)) is .Some(i) && db.entry(i).expires_at.is_some() {
+        db.set_expiry(i, .None)
+        db.log_request(req)
+        resp.push_integer(mut out, 1)
+    } else {
+        resp.push_integer(mut out, 0)
+    }
+}
+
+fn Database.push(mut db: Database, req: resp.Request, end: End, mut out: std.bytes.Bytes) fails { CommandError } {
+    let key = req.arg(1)
+    let i = match db.find(key) {
+        .Some(i) => i,
+        .None => db.entries.put(key.to_vec(), Entry { value: .List(std.VecDeque.new()) }),
+    }
+    let entries = db.entries.values_view_mut()
+    let len = push_items(mut entries[i], req, end)?
+    db.log_request(req)
+    resp.push_integer(mut out, len.to_i64())
+}
+
+/// Pushes the arguments after the key, and returns the new length of the list.
+fn push_items(mut entry: Entry, req: resp.Request, end: End) -> u64 fails { CommandError } {
+    if entry.value is .Text(_) { fail .WrongType }
+    // An enum's payload can't be changed in place: take the list out and put it back.
+    match move std.mem.replace(mut entry.value, .Text([])) {
+        .List(items) => {
+            for i in 2..req.len() {
+                match end {
+                    .Front => items.push_front(req.arg(i).to_vec()),
+                    .Back => items.push_back(req.arg(i).to_vec()),
+                }
+            }
+            let len = items.len()
+            entry.value = .List(move items)
+            len
+        },
+        .Text(_) => 0,
+    }
+}
+
+fn Database.pop(mut db: Database, req: resp.Request, end: End, mut out: std.bytes.Bytes) fails { CommandError } {
+    let count: Option<u64> = .None
+    if req.len() == 3 {
+        let .Some(n) = resp.parse_integer(req.arg(2)) else { fail .NotPositive }
+        if n < 0 { fail .NotPositive }
+        count = .Some(n.to_u64())
+    }
+    let key = req.arg(1)
+    let .Some(i) = db.find(key) else {
+        if count.is_some() { resp.push_null_array(mut out) } else { resp.push_null(mut out) }
+        return
+    }
+    let entries = db.entries.values_view_mut()
+    let left = pop_items(mut entries[i], end, count, mut out)?
+    if count == .Some(0) { return }
+    if left == 0 { db.remove(key) }
+    db.log_request(req)
+}
+
+/// Pops up to `count` items into the reply (one, not as an array, without a count), and returns
+/// how many are left.
+fn pop_items(mut entry: Entry, end: End, count: Option<u64>, mut out: std.bytes.Bytes) -> u64 fails { CommandError } {
+    if entry.value is .Text(_) { fail .WrongType }
+    match move std.mem.replace(mut entry.value, .Text([])) {
+        .List(items) => {
+            let n = std.num.min(count ?? 1, items.len())
+            if count.is_some() { resp.push_array_header(mut out, n) }
+            for _ in 0..n {
+                let item = match end {
+                    .Front => items.pop_front(),
+                    .Back => items.pop_back(),
+                }
+                if item is .Some(bytes) { resp.push_bulk(mut out, bytes) }
+            }
+            let left = items.len()
+            entry.value = .List(move items)
+            left
+        },
+        .Text(_) => 0,
+    }
+}
+
+fn Database.lrange(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) fails { CommandError } {
+    let start = integer_arg(req, 2)?
+    let stop = integer_arg(req, 3)?
+    let .Some(i) = db.find(req.arg(1)) else {
+        resp.push_array_header(mut out, 0)
+        return
+    }
+    match db.entry(i).value {
+        .List(items) => {
+            let len = items.len().to_i64()
+            let from = std.num.max(if start < 0 { start + len } else { start }, 0)
+            let last = std.num.min(if stop < 0 { stop + len } else { stop }, len - 1)
+            if from > last {
+                resp.push_array_header(mut out, 0)
+                return
+            }
+            resp.push_array_header(mut out, (last - from + 1).to_u64())
+            for k in from.to_u64()..=last.to_u64() {
+                if items.get(k) is .Some(item) { resp.push_bulk(mut out, item.view_of()) }
+            }
+        },
+        .Text(_) => fail .WrongType,
+    }
+}
+
+fn Database.llen(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) fails { CommandError } {
+    let len: u64 = match db.find(req.arg(1)) {
+        .None => 0,
+        .Some(i) => match db.entry(i).value {
+            .List(items) => items.len(),
+            .Text(_) => fail .WrongType,
+        },
+    }
+    resp.push_integer(mut out, len.to_i64())
+}
+
+fn Database.flush_all(mut db: Database, req: resp.Request, mut out: std.bytes.Bytes) fails { CommandError } {
+    if req.len() > 1 { fail .Syntax }
+    if !db.entries.is_empty() {
+        db.entries = Map.new()
+        db.log_request(req)
+    }
+    resp.push_ok(mut out)
+}

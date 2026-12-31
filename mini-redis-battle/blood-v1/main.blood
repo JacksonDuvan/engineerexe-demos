@@ -1,0 +1,42 @@
+/// A small Redis: RESP2, strings, lists, expiry and an append-only file, on one thread.
+///
+/// Environment: `BIND` (default 127.0.0.1:7001), `AOF` (a path; no file is kept without it) and
+/// `FSYNC` (always, everysec or no; default everysec).
+namespace mini_redis
+
+/// A setting the server can't start with.
+struct BadSetting { name: str, value: str }
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs, std.sys.Net, std.sys.Poll, std.sys.Clock } {
+    try {
+        serve()?
+        0
+    } catch {
+        BadSetting { name, value } => report("bad $name: $value"),
+        CorruptJournal { at } => report("the append-only file is corrupt at byte $at"),
+        std.sys.IoError { kind, path } => report("$kind $path"),
+    }
+}
+
+fn report(problem: str) -> u8 needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("mini-redis: $problem")
+    1
+}
+
+fn serve() needs { std.sys.Env, std.sys.Stdio, std.sys.Fs, std.sys.Net, std.sys.Poll, std.sys.Clock } fails { BadSetting, CorruptJournal, std.sys.IoError } {
+    let bind = std.sys.Env.var_non_empty("BIND") ?? "127.0.0.1:7001"
+    let addr = std.sys.SocketAddr.parse(bind) catch {
+        std.Malformed { .. } => fail BadSetting { name: "BIND", value: bind },
+    }
+    let fsync = std.sys.Env.var_non_empty("FSYNC") ?? "everysec"
+    let .Some(policy) = FsyncPolicy.parse(fsync) else { fail BadSetting { name: "FSYNC", value: fsync } }
+    let db = Database {}
+    let journal: Option<Journal> = .None
+    if std.sys.Env.var_non_empty("AOF") is .Some(path) {
+        journal = .Some(Journal.open(path, policy, mut db)?)
+        db.logging = true
+    }
+    let server = Server.open(addr, move db, move journal)?
+    std.sys.Stdio.write_out("ready\n")?
+    server.run()?
+}

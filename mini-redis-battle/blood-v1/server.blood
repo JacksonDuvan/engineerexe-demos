@@ -1,0 +1,263 @@
+/// The event loop: one thread, one level-triggered epoll queue, non-blocking sockets.
+///
+/// Each turn reads and runs what the ready clients sent, appends the changes to the append-only
+/// file, and only then sends the replies.
+namespace mini_redis
+
+/// The listener's token. Client tokens are descriptors, which are below `2^31`.
+const LISTENER: u64 = std.u64.MAX
+
+const READ_SIZE: u64 = 65536
+
+/// A client whose unfinished command grows past this is disconnected, as in Redis.
+const MAX_INPUT: u64 = 1073741824
+
+/// An emptied buffer larger than this is freed, so that one huge command doesn't pin its memory.
+const KEEP_CAPACITY: u64 = 1048576
+
+/// One client. Clients live in a table indexed by descriptor; a free slot has `open: false`.
+struct Conn {
+    open: bool = false
+    input: std.bytes.Bytes = std.bytes.Bytes.new()
+    parser: resp.Parser = resp.Parser {}
+    output: std.bytes.Bytes = std.bytes.Bytes.new()
+    /// How many bytes of `output` were already sent.
+    sent: u64 = 0
+    /// Nothing more is read; the connection closes once `output` is sent.
+    closing: bool = false
+    /// Whether this client is in the list to flush at the end of the turn.
+    queued: bool = false
+    watching: Watching = .Readable
+}
+
+/// What the epoll queue reports about a client.
+@derive(Copy, Eq)
+enum Watching { Readable, Writable, Both }
+
+pub struct Server {
+    listener: i32
+    poll: std.sys.Poller
+    conns: Vec<Conn> = []
+    /// Clients to flush at the end of this turn.
+    queue: Vec<i32> = []
+    db: Database
+    journal: Option<Journal>
+}
+
+/// What one socket call did.
+@derive(Copy)
+enum Transfer {
+    Moved(u64)
+    Blocked
+    Failed
+}
+
+fn transfer_of(err: std.sys.IoError) -> Transfer { if err.kind is .WouldBlock { .Blocked } else { .Failed } }
+
+/// Opens the listening socket and its queue.
+pub fn Server.open(addr: std.sys.SocketAddr, move db: Database, move journal: Option<Journal>) -> Server needs { std.sys.Net, std.sys.Poll } fails { std.sys.IoError } {
+    let listener = std.sys.Net.listen(addr, std.sys.ListenOptions { backlog: 1024 })?
+    let set = try std.sys.Net.set_nonblocking(listener, true)
+    let raw = std.os.into_raw(move listener)
+    set?
+    let poll = std.sys.Poll.open()?
+    std.sys.Poll.register(mut poll, raw, std.sys.Token { raw: LISTENER }, std.sys.Interest.of(.Readable))?
+    Server { listener: raw, poll: move poll, db: move db, journal: move journal }
+}
+
+/// Serves until the queue or the append-only file fails.
+pub fn Server.run(mut s: Server) needs { std.sys.Net, std.sys.Poll, std.sys.Fs, std.sys.Clock } fails { std.sys.IoError } {
+    let events: Vec<std.sys.PollEvent> = []
+    loop {
+        let timeout = s.time_to_sync()
+        let _ = std.sys.Poll.wait(mut s.poll, mut events, timeout)?
+        s.db.now = std.sys.Clock.wall().ns / 1000000
+        for event in events {
+            if event.token.raw == LISTENER {
+                s.accept_all()
+            } else {
+                s.on_event(event.token.raw.to_i32(), event)
+            }
+        }
+        s.persist_turn()?
+        s.flush_queued()
+    }
+}
+
+fn Server.time_to_sync(s: Server) -> Option<u64> needs { std.sys.Clock } {
+    match s.journal {
+        .Some(journal) if journal.unsynced_since.is_some() => journal.time_to_sync(std.sys.Clock.now()),
+        _ => .None,
+    }
+}
+
+/// Appends this turn's changes to the file. A failure stops the server: it must not confirm a
+/// change that it could not save.
+fn Server.persist_turn(mut s: Server) needs { std.sys.Fs, std.sys.Clock } fails { std.sys.IoError } {
+    let .Some(journal) = s.journal else { return }
+    let now_ns = std.sys.Clock.now()
+    if !s.db.log.is_empty() {
+        journal.append(s.db.log, now_ns)?
+        if s.db.log.cap() > KEEP_CAPACITY { s.db.log = std.bytes.Bytes.new() } else { s.db.log.clear() }
+    }
+    journal.sync_if_due(now_ns)?
+    s.journal = .Some(journal)
+}
+
+/// Accepts every waiting client. Any failure ends the round; the queue reports the rest again.
+fn Server.accept_all(mut s: Server) needs { std.sys.Net, std.sys.Poll } {
+    while accept_one(s.listener) is .Some(fd) {
+        let token = std.sys.Token { raw: fd.to_u64() }
+        let watched = try std.sys.Poll.register(mut s.poll, fd, token, std.sys.Interest.of(.Readable))
+        if watched.is_err() {
+            close_fd(fd)
+            continue
+        }
+        let slot = fd.to_u64()
+        if s.conns.len() <= slot { s.conns.reserve(slot + 1 - s.conns.len()) }
+        while s.conns.len() <= slot { s.conns.push(Conn {}) }
+        s.conns[slot] = Conn { open: true }
+    }
+}
+
+fn accept_one(listener: i32) -> Option<i32> needs { std.sys.Net } {
+    let l = std.os.from_raw(listener)
+    // Accepted sockets are non-blocking and have TCP_NODELAY set.
+    let accepted: Option<i32> = try {
+        .Some(std.os.into_raw(std.sys.Net.accept_nonblocking(l)?))
+    } catch {
+        std.sys.IoError { .. } => .None,
+    }
+    let _ = std.os.into_raw(move l)
+    accepted
+}
+
+fn close_fd(fd: i32) needs { std.sys.Net } { std.sys.Net.close_quiet(std.os.from_raw(fd)) }
+
+fn Server.on_event(mut s: Server, fd: i32, event: std.sys.PollEvent) needs { std.sys.Net, std.sys.Poll } {
+    let i = fd.to_u64()
+    if !s.conns[i].open { return }
+    if event.readable && !s.conns[i].closing {
+        match receive(fd, mut s.conns[i].input) {
+            // The client sends nothing more, but may still read the replies it is owed.
+            .Moved(0) => s.conns[i].closing = true,
+            .Moved(_) => run_commands(mut s.conns[i], mut s.db),
+            .Blocked => {},
+            .Failed => {
+                s.close(fd)
+                return
+            },
+        }
+    }
+    let conn = s.conns[i]
+    let unsent = conn.output.len() > conn.sent
+    let blocked = conn.watching != .Readable && !event.writable && !event.error
+    if (unsent && !blocked || conn.closing) && !conn.queued {
+        s.conns[i].queued = true
+        s.queue.push(fd)
+    }
+}
+
+/// Runs every complete command in the input buffer.
+fn run_commands(mut c: Conn, mut db: Database) {
+    loop {
+        match c.parser.next(c.input) {
+            .Complete => db.execute(resp.Request { data: c.input, args: c.parser.args }, mut c.output),
+            .Incomplete => break,
+            .Malformed(err) => {
+                resp.push_protocol_error(mut c.output, err)
+                c.closing = true
+                return
+            },
+        }
+    }
+    let done = c.parser.consumed()
+    c.input.consume(done)
+    c.parser.rebase(done)
+    if c.input.is_empty() && c.input.cap() > KEEP_CAPACITY { c.input = std.bytes.Bytes.new() }
+    if c.input.len() > MAX_INPUT { c.closing = true }
+}
+
+fn Server.flush_queued(mut s: Server) needs { std.sys.Net, std.sys.Poll } {
+    for i in 0..s.queue.len() {
+        let fd = s.queue[i]
+        s.flush(fd)
+    }
+    s.queue.clear()
+}
+
+/// Sends what the socket takes, and waits for it to be writable if something is left.
+fn Server.flush(mut s: Server, fd: i32) needs { std.sys.Net, std.sys.Poll } {
+    let i = fd.to_u64()
+    s.conns[i].queued = false
+    if !send_output(fd, mut s.conns[i]) {
+        s.close(fd)
+        return
+    }
+    let done = s.conns[i].output.is_empty()
+    if done && s.conns[i].closing {
+        s.close(fd)
+        return
+    }
+    let want: Watching = if done { .Readable } else if s.conns[i].closing { .Writable } else { .Both }
+    if want == s.conns[i].watching { return }
+    s.conns[i].watching = want
+    let interest = match want {
+        .Readable => std.sys.Interest.of(.Readable),
+        .Writable => std.sys.Interest.of(.Writable),
+        .Both => std.sys.Interest.of(.Readable).with(.Writable),
+    }
+    let watched = try std.sys.Poll.modify(mut s.poll, fd, std.sys.Token { raw: i }, interest)
+    if watched.is_err() { s.close(fd) }
+}
+
+/// Sends until the output is empty or the socket is full. Returns whether the socket still works.
+fn send_output(fd: i32, mut c: Conn) -> bool needs { std.sys.Net } {
+    while c.sent < c.output.len() {
+        match send(fd, c.output, c.sent) {
+            .Moved(n) => c.sent += n,
+            .Blocked => {
+                // Drop the sent part once it is most of the buffer, so each byte moves at most once.
+                if c.sent > c.output.len() / 2 {
+                    c.output.consume(c.sent)
+                    c.sent = 0
+                }
+                return true
+            },
+            .Failed => return false,
+        }
+    }
+    c.sent = 0
+    if c.output.cap() > KEEP_CAPACITY { c.output = std.bytes.Bytes.new() } else { c.output.clear() }
+    true
+}
+
+fn receive(fd: i32, mut into: std.bytes.Bytes) -> Transfer needs { std.sys.Net } {
+    let socket = std.os.from_raw(fd)
+    let got: Transfer = try {
+        .Moved(std.sys.Net.recv_upto(socket, mut into, READ_SIZE)?)
+    } catch {
+        err => transfer_of(err),
+    }
+    let _ = std.os.into_raw(move socket)
+    got
+}
+
+fn send(fd: i32, bytes: std.bytes.Bytes, from: u64) -> Transfer needs { std.sys.Net } {
+    let socket = std.os.from_raw(fd)
+    let put: Transfer = try {
+        .Moved(std.sys.Net.send_from(socket, bytes, from)?)
+    } catch {
+        err => transfer_of(err),
+    }
+    let _ = std.os.into_raw(move socket)
+    put
+}
+
+/// Closes the client and frees its buffers.
+fn Server.close(mut s: Server, fd: i32) needs { std.sys.Net, std.sys.Poll } {
+    // Closing the descriptor also removes it from the queue, so a failure here changes nothing.
+    std.sys.Poll.deregister(mut s.poll, fd) ?? ()
+    close_fd(fd)
+    s.conns[fd.to_u64()] = Conn {}
+}

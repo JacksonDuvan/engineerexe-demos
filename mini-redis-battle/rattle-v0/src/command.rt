@@ -1,0 +1,256 @@
+//! What a request asks for. Like `resp`, this does no input or output.
+
+use crate::integer;
+use crate::resp::Args;
+
+/// The longest name of a command. A longer one is unknown.
+const MAX_NAME: usize = 9;
+
+#[derive(Clone, Copy)]
+pub enum Command<'a> {
+    Ping { message: Option<&'a [u8]> },
+    Set { key: &'a [u8], value: &'a [u8], condition: Condition, expiry: Option<Expiry> },
+    Get { key: &'a [u8] },
+    Delete { keys: Args<'a> },
+    Exists { keys: Args<'a> },
+    Increment { key: &'a [u8], amount: i64 },
+    Expire { key: &'a [u8], expiry: Expiry },
+    TimeToLive { key: &'a [u8] },
+    Persist { key: &'a [u8] },
+    Push { key: &'a [u8], values: Args<'a>, end: End },
+    Pop { key: &'a [u8], count: Option<usize>, end: End },
+    Range { key: &'a [u8], first: i64, last: i64 },
+    Length { key: &'a [u8] },
+    CountKeys,
+    Flush,
+}
+
+/// Whether a `SET` needs its key to be there or not.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Condition {
+    Always,
+    IfAbsent,
+    IfPresent,
+}
+
+/// An end of a list.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum End {
+    Front,
+    Back,
+}
+
+/// When a key expires, in milliseconds.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Expiry {
+    /// Since the command runs.
+    After(i64),
+    /// Since 1970.
+    At(i64),
+}
+
+/// Why a command was refused.
+#[derive(Clone, Copy)]
+pub enum CommandError<'a> {
+    Unknown { request: Args<'a> },
+    WrongArity { command: &'static str },
+    UnsupportedOption { option: &'a [u8] },
+    Syntax,
+    NotAnInteger,
+    NotPositive,
+    InvalidExpiry { command: &'static str },
+    WrongType,
+    Overflow,
+}
+
+/// `request` has at least one argument.
+pub fn parse<'a>(request: Args<'a>) -> Result<Command<'a>, CommandError<'a>> {
+    let name = request.at(0);
+    let mut lowercase = [0u8; MAX_NAME];
+    if name.len() > MAX_NAME {
+        return Err(CommandError::Unknown { request });
+    }
+    let lowercase = &mut lowercase[..name.len()];
+    lowercase.copy_from_slice(name);
+    lowercase.make_ascii_lowercase();
+
+    let count = request.len();
+    match &*lowercase {
+        b"get" => {
+            check_arity(count == 2, "get")?;
+            Ok(Command::Get { key: request.at(1) })
+        }
+        b"set" => {
+            check_arity(count >= 3, "set")?;
+            parse_set(request)
+        }
+        b"incr" => {
+            check_arity(count == 2, "incr")?;
+            Ok(Command::Increment { key: request.at(1), amount: 1 })
+        }
+        b"incrby" => {
+            check_arity(count == 3, "incrby")?;
+            Ok(Command::Increment { key: request.at(1), amount: parse_integer(request.at(2))? })
+        }
+        b"lpush" => {
+            check_arity(count >= 3, "lpush")?;
+            Ok(Command::Push { key: request.at(1), values: request.skip(2), end: End::Front })
+        }
+        b"rpush" => {
+            check_arity(count >= 3, "rpush")?;
+            Ok(Command::Push { key: request.at(1), values: request.skip(2), end: End::Back })
+        }
+        b"lpop" => {
+            check_arity(count == 2 || count == 3, "lpop")?;
+            Ok(Command::Pop { key: request.at(1), count: parse_count(request)?, end: End::Front })
+        }
+        b"rpop" => {
+            check_arity(count == 2 || count == 3, "rpop")?;
+            Ok(Command::Pop { key: request.at(1), count: parse_count(request)?, end: End::Back })
+        }
+        b"lrange" => {
+            check_arity(count == 4, "lrange")?;
+            let (first, last) = (parse_integer(request.at(2))?, parse_integer(request.at(3))?);
+            Ok(Command::Range { key: request.at(1), first, last })
+        }
+        b"llen" => {
+            check_arity(count == 2, "llen")?;
+            Ok(Command::Length { key: request.at(1) })
+        }
+        b"del" => {
+            check_arity(count >= 2, "del")?;
+            Ok(Command::Delete { keys: request.skip(1) })
+        }
+        b"exists" => {
+            check_arity(count >= 2, "exists")?;
+            Ok(Command::Exists { keys: request.skip(1) })
+        }
+        b"expire" => {
+            check_arity(count >= 3, "expire")?;
+            check_no_options(request)?;
+            let millis = seconds_to_millis(parse_integer(request.at(2))?, "expire")?;
+            Ok(Command::Expire { key: request.at(1), expiry: Expiry::After(millis) })
+        }
+        b"pexpireat" => {
+            check_arity(count >= 3, "pexpireat")?;
+            check_no_options(request)?;
+            Ok(Command::Expire { key: request.at(1), expiry: Expiry::At(parse_integer(request.at(2))?) })
+        }
+        b"ttl" => {
+            check_arity(count == 2, "ttl")?;
+            Ok(Command::TimeToLive { key: request.at(1) })
+        }
+        b"persist" => {
+            check_arity(count == 2, "persist")?;
+            Ok(Command::Persist { key: request.at(1) })
+        }
+        b"ping" => {
+            check_arity(count <= 2, "ping")?;
+            Ok(Command::Ping { message: if count == 2 { Some(request.at(1)) } else { None } })
+        }
+        b"dbsize" => {
+            check_arity(count == 1, "dbsize")?;
+            Ok(Command::CountKeys)
+        }
+        b"flushall" => {
+            if count == 1 { Ok(Command::Flush) } else { Err(CommandError::Syntax) }
+        }
+        _ => Err(CommandError::Unknown { request }),
+    }
+}
+
+fn check_arity<'a>(is_right: bool, command: &'static str) -> Result<(), CommandError<'a>> {
+    if is_right { Ok(()) } else { Err(CommandError::WrongArity { command }) }
+}
+
+/// `EXPIRE` and `PEXPIREAT` have options in Redis, which aren't supported here.
+fn check_no_options<'a>(request: Args<'a>) -> Result<(), CommandError<'a>> {
+    if request.len() == 3 {
+        Ok(())
+    } else {
+        Err(CommandError::UnsupportedOption { option: request.at(3) })
+    }
+}
+
+fn parse_integer<'a>(text: &[u8]) -> Result<i64, CommandError<'a>> {
+    integer::parse(text).ok_or(CommandError::NotAnInteger)
+}
+
+/// The optional count of `LPOP` and `RPOP`.
+fn parse_count<'a>(request: Args<'a>) -> Result<Option<usize>, CommandError<'a>> {
+    if request.len() < 3 {
+        return Ok(None);
+    }
+    match integer::parse(request.at(2)) {
+        Some(count) if count >= 0 => Ok(Some(count as usize)),
+        _ => Err(CommandError::NotPositive),
+    }
+}
+
+fn seconds_to_millis<'a>(seconds: i64, command: &'static str) -> Result<i64, CommandError<'a>> {
+    seconds.checked_mul(1000).ok_or(CommandError::InvalidExpiry { command })
+}
+
+/// How a `SET` gives its expiry time.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Unit {
+    Seconds,
+    Millis,
+    UnixMillis,
+}
+
+/// Like Redis, it lets an option repeat, and reads the last time only once all options are known to be valid.
+fn parse_set<'a>(request: Args<'a>) -> Result<Command<'a>, CommandError<'a>> {
+    let mut condition = Condition::Always;
+    let mut time: Option<(Unit, &'a [u8])> = None;
+
+    let mut index = 3;
+    while index < request.len() {
+        let option = request.at(index);
+        index += 1;
+        if option.eq_ignore_ascii_case(b"nx") && condition != Condition::IfPresent {
+            condition = Condition::IfAbsent;
+        } else if option.eq_ignore_ascii_case(b"xx") && condition != Condition::IfAbsent {
+            condition = Condition::IfPresent;
+        } else {
+            let unit = parse_unit(option).ok_or(CommandError::Syntax)?;
+            let is_only_unit = time.is_none_or(|(earlier, _)| earlier == unit);
+            if !is_only_unit || index == request.len() {
+                return Err(CommandError::Syntax);
+            }
+            time = Some((unit, request.at(index)));
+            index += 1;
+        }
+    }
+
+    let expiry = match time {
+        Some((unit, text)) => Some(parse_set_expiry(unit, text)?),
+        None => None,
+    };
+    Ok(Command::Set { key: request.at(1), value: request.at(2), condition, expiry })
+}
+
+fn parse_unit(option: &[u8]) -> Option<Unit> {
+    if option.eq_ignore_ascii_case(b"ex") {
+        Some(Unit::Seconds)
+    } else if option.eq_ignore_ascii_case(b"px") {
+        Some(Unit::Millis)
+    } else if option.eq_ignore_ascii_case(b"pxat") {
+        Some(Unit::UnixMillis)
+    } else {
+        None
+    }
+}
+
+/// Unlike `EXPIRE`, `SET` refuses a time that isn't positive.
+fn parse_set_expiry<'a>(unit: Unit, text: &[u8]) -> Result<Expiry, CommandError<'a>> {
+    let time = parse_integer(text)?;
+    if time <= 0 {
+        return Err(CommandError::InvalidExpiry { command: "set" });
+    }
+    Ok(match unit {
+        Unit::Seconds => Expiry::After(seconds_to_millis(time, "set")?),
+        Unit::Millis => Expiry::After(time),
+        Unit::UnixMillis => Expiry::At(time),
+    })
+}

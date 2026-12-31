@@ -1,0 +1,122 @@
+//! The append-only file.
+
+use std::fs::{File, OpenOptions};
+use std::io::{self, Read, Write};
+use std::time::{Duration, Instant};
+
+use crate::command;
+use crate::log::Log;
+use crate::resp::Requests;
+use crate::store::{REPLAY_TIME, Store};
+
+const SYNC_INTERVAL: Duration = Duration::from_secs(1);
+
+const CHUNK_SIZE: usize = 1024 * 1024;
+
+/// When to ask the disk to keep what was written.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum SyncPolicy {
+    Always,
+    EverySecond,
+    Never,
+}
+
+#[derive(Drop)]
+pub struct Journal {
+    file: File,
+    policy: SyncPolicy,
+    last_sync: Instant,
+    /// Whether the file has data that `EverySecond` still has to sync.
+    is_unsynced: bool,
+}
+
+impl Journal {
+    /// Opens or makes the file, and runs its commands on `store`.
+    #[unconfined]
+    pub fn open(path: &str, policy: SyncPolicy, store: &mut Store) -> io::Result<Journal> {
+        let mut file = OpenOptions::new().read(true).append(true).create(true).open(path)?;
+        let (whole, total) = replay(&mut file, store)?;
+        if whole < total {
+            file.set_len(whole)?;
+        }
+        Ok(Journal { file, policy, last_sync: Instant::now(), is_unsynced: false })
+    }
+
+    /// Writes a turn's commands and empties the log.
+    #[unconfined]
+    pub fn commit(&mut self, log: &mut Log) -> io::Result<()> {
+        if log.as_slice().is_empty() {
+            return Ok(());
+        }
+        self.file.write_all(log.as_slice())?;
+        log.clear();
+        match self.policy {
+            SyncPolicy::Always => self.file.sync_data()?,
+            SyncPolicy::EverySecond => self.is_unsynced = true,
+            SyncPolicy::Never => {}
+        }
+        Ok(())
+    }
+
+    /// Syncs if there is new data and the last sync was at least a second ago.
+    #[unconfined]
+    pub fn sync_if_due(&mut self) -> io::Result<()> {
+        if self.is_unsynced && self.last_sync.elapsed() >= SYNC_INTERVAL {
+            self.file.sync_data()?;
+            self.last_sync = Instant::now();
+            self.is_unsynced = false;
+        }
+        Ok(())
+    }
+
+    /// How long the server may sleep before `sync_if_due` has work to do.
+    #[unconfined]
+    pub fn millis_until_sync(&self) -> Option<u32> {
+        if !self.is_unsynced {
+            return None;
+        }
+        let left = SYNC_INTERVAL.saturating_sub(self.last_sync.elapsed());
+        // Rounded up, so that the server doesn't wake just before the time.
+        Some(left.as_millis() as u32 + 1)
+    }
+}
+
+/// Gives the size of the file's whole commands, and of all that it has.
+#[unconfined]
+fn replay(file: &mut File, store: &mut Store) -> io::Result<(u64, u64)> {
+    let mut requests = Requests::new();
+    let mut chunk = vec![0; CHUNK_SIZE];
+    let mut total = 0;
+    // What the commands change is in the file already, and nobody waits for their replies.
+    let mut log = Log::new(false);
+    let mut replies = Vec::new();
+    loop {
+        let count = file.read(chunk.as_mut_slice())?;
+        if count == 0 {
+            return Ok((total - requests.pending() as u64, total));
+        }
+        total += count as u64;
+        requests.feed(&chunk[..count]);
+        loop {
+            let request = match requests.next() {
+                Ok(Some(request)) => request,
+                Ok(None) => break,
+                Err(_) => return Err(corrupt()),
+            };
+            if request.is_empty() {
+                continue;
+            }
+            let Ok(command) = command::parse(request) else {
+                return Err(corrupt());
+            };
+            if store.execute(command, REPLAY_TIME, &mut replies, &mut log).is_err() {
+                return Err(corrupt());
+            }
+            replies.clear();
+        }
+    }
+}
+
+fn corrupt() -> io::Error {
+    io::Error::new(io::ErrorKind::InvalidData, "the append-only file has an invalid command")
+}

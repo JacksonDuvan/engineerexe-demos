@@ -1,0 +1,147 @@
+=== checked: exit 0, 182.978347489 s
+Starting local Bazel server (9.3.1) and connecting to it...
+Target //checked:checked up-to-date:
+  bazel-bin/external/rattle+/library/core/core.rtb
+  bazel-bin/external/rattle+/library/os/os.rtb
+  bazel-bin/external/rattle+/library/access/access.rtb
+  bazel-bin/external/rattle+/library/global/global.rtb
+  bazel-bin/external/rattle+/library/alloc/alloc.rtb
+  bazel-bin/external/rattle+/library/heap/heap.rtb
+  bazel-bin/external/rattle+/library/std/std.rtb
+  bazel-bin/checked/checked.rtb
+  bazel-bin/external/rattle+/library/core/core.rts
+  bazel-bin/external/rattle+/library/os/os.rts
+  bazel-bin/external/rattle+/library/access/access.rts
+  bazel-bin/external/rattle+/library/global/global.rts
+  bazel-bin/external/rattle+/library/alloc/alloc.rts
+  bazel-bin/external/rattle+/library/heap/heap.rts
+  bazel-bin/external/rattle+/library/std/std.rts
+  bazel-bin/checked/checked.rts
+  bazel-bin/external/rattle+/library/core/core.rtg
+  bazel-bin/external/rattle+/library/os/os.rtg
+  bazel-bin/external/rattle+/library/access/access.rtg
+  bazel-bin/external/rattle+/library/global/global.rtg
+  bazel-bin/external/rattle+/library/alloc/alloc.rtg
+  bazel-bin/external/rattle+/library/heap/heap.rtg
+  bazel-bin/external/rattle+/library/std/std.rtg
+  bazel-bin/checked/checked.rtg
+  bazel-bin/external/rattle+/library/core/core.rto
+  bazel-bin/external/rattle+/library/os/os.rto
+  bazel-bin/external/rattle+/library/access/access.rto
+  bazel-bin/external/rattle+/library/global/global.rto
+  bazel-bin/external/rattle+/library/alloc/alloc.rto
+  bazel-bin/external/rattle+/library/heap/heap.rto
+  bazel-bin/external/rattle+/library/std/std.rto
+  bazel-bin/checked/checked.rto
+  bazel-bin/checked/checked.rti
+  bazel-bin/checked/checked.rtc
+  bazel-bin/external/rattle+/library/core/core.tests.theorem
+  bazel-bin/external/rattle+/library/core/core.typing
+  bazel-bin/external/rattle+/library/os/os.tests.theorem
+  bazel-bin/external/rattle+/library/os/os.typing
+  bazel-bin/external/rattle+/library/access/access.tests.theorem
+  bazel-bin/external/rattle+/library/access/access.typing
+  bazel-bin/external/rattle+/library/global/global.tests.theorem
+  bazel-bin/external/rattle+/library/global/global.typing
+  bazel-bin/external/rattle+/library/alloc/alloc.tests.theorem
+  bazel-bin/external/rattle+/library/alloc/alloc.typing
+  bazel-bin/external/rattle+/library/heap/heap.tests.theorem
+  bazel-bin/external/rattle+/library/heap/heap.typing
+  bazel-bin/external/rattle+/library/std/std.tests.theorem
+  bazel-bin/external/rattle+/library/std/std.typing
+  bazel-bin/checked/checked.tests.theorem
+  bazel-bin/checked/checked.typing
+=== plus: exit 1, 2.368894204 s
+ERROR: ~/proof-lab/plus/BUILD.bazel:2:15: Checking the theorem of //plus:plus failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //plus:plus) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name plus --output bazel-out/k8-fastbuild/bin/plus/plus.theorem --threads 12 --logic-hashes ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `add` has goals that its tactic doesn't prove
+ --> plus/src/lib.rt:3:1
+  |
+3 | pub fn add(old: i64, amount: i64) -> i64 {
+  | ^
+      this-call : ThisCall
+      args : { old : ℤ; amount : ℤ; }
+      ranges : { old : InRange (int_sort i64) args.old; amount : InRange (int_sort i64) args.amount; }
+    goal overflow_add-result, line 4 : InRange (int_sort i64) (args.old +ℤ args.amount)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ (Prim.Native.Nat.◌+◌ 0 (RattleIntegers.Integer.negative_part (RattleIntegers.Integer.◌+ℤ◌ known.args.old known.args.amount))) (Prim.Native.Nat.◌+◌ (RattleIntegers.Integer.positive_part (RattleIntegers.Integer.◌+ℤ◌ known.args.old known.args.amount)) 9223372036854775808)`
+      -- at `RattleIntegers.Integer.negative_part (RattleIntegers.Integer.◌+ℤ◌ known.args.old known.args.amount)` = `9223372036854775809`
+      -- `RattleIntegers.Integer.positive_part (RattleIntegers.Integer.◌+ℤ◌ known.args.old known.args.amount)` = `0`, `known.args.old` = `RattleIntegers.Integer.negsuc 9223372036854775807`
+      -- `known.args.amount` = `RattleIntegers.Integer.negsuc 0`, `RattleIntegers.Integer.◌+ℤ◌ known.args.old known.args.amount` = `RattleIntegers.Integer.negsuc 9223372036854775808`
+      -- `RattleIntegers.Integer.negative_part known.args.old` = `9223372036854775808`, `RattleIntegers.Integer.negative_part known.args.amount` = `1`, `RattleIntegers.Integer.positive_part known.args.old` = `0`, `RattleIntegers.Integer.positive_part known.args.amount` = `0`
+      -- long terms are shown computed here, as a hole's goal is
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.plus.crate.needs use add-overflow_add-result-goal
+      pub add-overflow_add-result {𝓁} : add-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      add-overflow_add-result known = grind_qf
+
+found 1 error
+Target //plus:plus failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+ERROR: Build did NOT complete successfully
+=== integer: exit 1, 2.579877386 s
+ERROR: ~/proof-lab/integer/BUILD.bazel:2:15: Checking the theorem of //integer:integer failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //integer:integer) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name integer --output bazel-out/k8-fastbuild/bin/integer/integer.theorem --threads 12 --logic-hashes ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `parse` has goals that its tactic doesn't prove
+ --> integer/src/lib.rt:7:1
+  |
+7 | pub fn parse(text: &[u8]) -> Option<i64> {
+  | ^
+    given loop-digit : parse-loop-digit → Type κ
+      -- parse-loop-digit is { this-call : ThisCall; args : { text : slice-RefSlice-Value ℕ; }; text : slice-RefSlice-Value ℕ; is_negative : Bool; digits : slice-RefSlice-Value ℕ; rest : slice-RefSlice-Value ℕ; magnitude : ℕ; magnitude-initial : ℕ; digit-iterator : slice-iter-Iter-Value ℕ; digit-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { text : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { text-length : (2 * (length args.text.now)) < (address_space target); text-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.text.now; }
+      split_first : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.text, result = split_first.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) → (split_first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) this-field-0) → BothFacts (this-field-0.0.now < (2 ^ 8)) (BothFacts ((2 * (length this-field-0.1.now)) < (address_space target)) (EachItem ℕ (λ item. item < (2 ^ 8)) this-field-0.1.now)); }; }
+      after-match-split_first : { value-field-0 : Bool; value-field-1 : slice-RefSlice-Value ℕ; branch :
+      | inl way
+        in-Some : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some.field-0; }
+        ranges-value-field-0-field-0 : { value : in-Some.field-0.0.now < (2 ^ 8); }
+        if-split_first-eq45 : { is : in-Some.field-0.0.now ≡ 45; }
+        ranges-rest : { rest-length : (2 * (length in-Some.field-0.1.now)) < (address_space target); rest-items : EachItem ℕ (λ item. item < (2 ^ 8)) in-Some.field-0.1.now; }
+        value-field-0-is : after-match-split_first.value-field-0 ≡ true
+        value-field-1-is : after-match-split_first.value-field-1 ≡ in-Some.field-0.1
+      | inr way
+        not-in-Some : { branch :
+        | inl way
+          in-None : { is : split_first.result ≡ option-Option-make-None (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); }
+        | inr way
+          in-Some : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some.field-0; }
+          ranges-value-field-0-field-0 : { value : in-Some.field-0.0.now < (2 ^ 8); }
+          if-split_first-eq45 : { is : ¬ (in-Some.field-0.0.now ≡ 45); }
+        }
+        value-field-0-is : after-match-split_first.value-field-0 ≡ false
+        value-field-1-is : after-match-split_first.value-field-1 ≡ args.text
+      }
+      ranges-digits : { digits-length : (2 * (length after-match-split_first.value-field-1.now)) < (address_space target); digits-items : EachItem ℕ (λ item. item < (2 ^ 8)) after-match-split_first.value-field-1.now; }
+      split_first-first : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = after-match-split_first.value-field-1, result = split_first-first.result; }; range-variants; }
+      in_ok-first : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first-first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in_ok-first.field-0; }
+      ranges-value-field-0 : { value-field-0 : in_ok-first.field-0.0.now < (2 ^ 8); value-field-1-length : (2 * (length in_ok-first.field-0.1.now)) < (address_space target); value-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) in_ok-first.field-0.1.now; }
+      if-first-eq48 : { is : ¬ (in_ok-first.field-0.0.now ≡ 48); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = after-match-split_first.value-field-1, result = len.result; }; range : len.result < (address_space target); }
+      if-len-gt19 : { is : len.result ≤ 19; }
+      into_iter : { result : slice-iter-Iter-Value ℕ; ensures : { value : ⟦into_iter_gives self result⟧ where self = after-match-split_first.value-field-1, result = into_iter.result; }; }
+      loop-digit : { magnitude : ℕ; digit-iterator : slice-iter-Iter-Value ℕ; invariant : ⊤; }
+      ranges-loop-digit : { magnitude : loop-digit.magnitude < (2 ^ 64); }
+      borrow-next : { new : slice-iter-Iter-Value ℕ; }
+      next : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-digit.digit-iterator; new = borrow-next.new; }, result = next.result; }; range-variants; }
+      in-Some-next : { field-0 : RefValue ℕ; is : next.result ≡ option-Option-make-Some (RefValue ℕ) in-Some-next.field-0; }
+      ranges-digit : { digit : in-Some-next.field-0.now < (2 ^ 8); }
+      if-digit-lt48 : { is : 48 ≤ in-Some-next.field-0.now; }
+      if-digit-gt57 : { is : in-Some-next.field-0.now ≤ 57; }
+    goal overflow_mul-magnitude, line 25 : (loop-digit.magnitude * 10) < (2 ^ 64)
+    goal overflow_add-magnitude, line 25 : ((loop-digit.magnitude * 10) + (in-Some-next.field-0.now - 48)) < (2 ^ 64)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.integer.crate.given use parse-given

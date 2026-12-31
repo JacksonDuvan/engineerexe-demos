@@ -1,0 +1,145 @@
+//! One client.
+
+use std::io::{self, ErrorKind, Read, Write};
+use std::net::TcpStream;
+
+use crate::command;
+use crate::epoll::{READABLE, WRITABLE};
+use crate::log::Log;
+use crate::reply;
+use crate::resp::{Args, Requests};
+use crate::store::Store;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum State {
+    Open,
+    /// It gets the replies that are left, but nothing more is read.
+    Closing,
+    /// It is gone.
+    Broken,
+}
+
+pub struct Connection {
+    stream: TcpStream,
+    requests: Requests,
+    replies: Vec<u8>,
+    /// How many bytes of `replies` have been sent.
+    sent: usize,
+    state: State,
+    /// The events that epoll watches for.
+    pub interest: u32,
+}
+
+impl Drop for Connection {
+    #[unconfined]
+    fn drop(&mut self);
+}
+
+impl Connection {
+    pub fn new(stream: TcpStream) -> Connection {
+        Connection {
+            stream,
+            requests: Requests::new(),
+            replies: Vec::new(),
+            sent: 0,
+            state: State::Open,
+            interest: READABLE,
+        }
+    }
+
+    /// Reads once, and runs each command that is whole by now. The replies wait for `flush`.
+    #[unconfined]
+    pub fn receive(&mut self, buffer: &mut [u8], store: &mut Store, now: i64, log: &mut Log) {
+        if self.state != State::Open {
+            return;
+        }
+        match self.stream.read(buffer) {
+            Ok(0) => self.state = State::Closing,
+            Ok(count) => {
+                self.requests.feed(&buffer[..count]);
+                self.run(store, now, log);
+            }
+            Err(error) => {
+                if !is_temporary(&error) {
+                    self.state = State::Broken;
+                }
+            }
+        }
+    }
+
+    fn run(&mut self, store: &mut Store, now: i64, log: &mut Log) {
+        loop {
+            match self.requests.next() {
+                Ok(Some(request)) => {
+                    if !request.is_empty() {
+                        answer(request, store, now, &mut self.replies, log);
+                    }
+                }
+                Ok(None) => return,
+                Err(error) => {
+                    reply::protocol_error(&mut self.replies, error);
+                    self.state = State::Closing;
+                    return;
+                }
+            }
+        }
+    }
+
+    /// Sends what the socket takes now.
+    #[unconfined]
+    pub fn flush(&mut self) {
+        while self.state != State::Broken && self.sent < self.replies.len() {
+            match self.stream.write(&self.replies[self.sent..]) {
+                Ok(count) => self.sent += count,
+                Err(error) => {
+                    if error.kind() == ErrorKind::WouldBlock {
+                        break;
+                    }
+                    if error.kind() != ErrorKind::Interrupted {
+                        self.state = State::Broken;
+                    }
+                }
+            }
+        }
+
+        if self.sent == self.replies.len() {
+            reply::clear_buffer(&mut self.replies);
+            self.sent = 0;
+        } else if self.sent > self.replies.len() / 2 {
+            // Moving the smaller half keeps the cost of this in proportion to what was sent.
+            self.replies.copy_within(self.sent.., 0);
+            self.replies.truncate(self.replies.len() - self.sent);
+            self.sent = 0;
+        }
+    }
+
+    /// Whether nothing is left to do, so that the connection can be closed.
+    pub fn is_done(&self) -> bool {
+        match self.state {
+            State::Open => false,
+            State::Closing => self.replies.is_empty(),
+            State::Broken => true,
+        }
+    }
+
+    /// The events that it needs now.
+    pub fn wanted_interest(&self) -> u32 {
+        let reading = if self.state == State::Open { READABLE } else { 0 };
+        let writing = if self.replies.is_empty() { 0 } else { WRITABLE };
+        reading | writing
+    }
+}
+
+fn answer(request: Args<'_>, store: &mut Store, now: i64, replies: &mut Vec<u8>, log: &mut Log) {
+    let result = match command::parse(request) {
+        Ok(command) => store.execute(command, now, replies, log),
+        Err(error) => Err(error),
+    };
+    if let Err(error) = result {
+        reply::command_error(replies, error);
+    }
+}
+
+fn is_temporary(error: &io::Error) -> bool {
+    error.kind() == ErrorKind::WouldBlock || error.kind() == ErrorKind::Interrupted
+}

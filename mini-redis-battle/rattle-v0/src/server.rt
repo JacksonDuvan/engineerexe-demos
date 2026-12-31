@@ -1,0 +1,175 @@
+//! The event loop. In each turn it runs the commands of every client that is ready, then writes them to the
+//! append-only file, and only then sends their replies.
+
+use std::io::{self, ErrorKind, Write};
+use std::net::{TcpListener, TcpStream};
+use std::os::fd::AsRawFd;
+use std::os::linux;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use crate::connection::Connection;
+use crate::epoll::{Epoll, READABLE};
+use crate::journal::Journal;
+use crate::log::Log;
+use crate::store::Store;
+
+/// How many connections may wait to be accepted. The library's own choice is 128.
+const BACKLOG: u32 = 1024;
+
+/// The most that one client is read in a turn.
+const READ_SIZE: usize = 64 * 1024;
+
+pub struct Server {
+    epoll: Epoll,
+    listener: TcpListener,
+    /// Whether epoll watches the listener. It doesn't while there is no room for more connections.
+    is_accepting: bool,
+    /// Indexed by file descriptor.
+    connections: Vec<Option<Connection>>,
+    store: Store,
+    log: Log,
+    journal: Option<Journal>,
+    read_buffer: Vec<u8>,
+}
+
+impl Drop for Server {
+    #[unconfined]
+    fn drop(&mut self);
+}
+
+impl Server {
+    #[unconfined]
+    pub fn new(address: &str, store: Store, journal: Option<Journal>) -> io::Result<Server> {
+        let listener = TcpListener::bind(address)?;
+        listener.set_nonblocking(true)?;
+        // Listening again only changes the backlog.
+        if linux::listen(listener.as_raw_fd() as u32, BACKLOG) < 0 {
+            return Err(io::Error::new(ErrorKind::Other, "can't listen"));
+        }
+        let epoll = Epoll::new()?;
+        epoll.add(listener.as_raw_fd() as u32, READABLE)?;
+        Ok(Server {
+            epoll,
+            listener,
+            is_accepting: true,
+            connections: Vec::new(),
+            store,
+            log: Log::new(journal.is_some()),
+            journal,
+            read_buffer: vec![0; READ_SIZE],
+        })
+    }
+
+    /// Serves until the append-only file or epoll fails.
+    #[unconfined]
+    pub fn run(&mut self) -> io::Result<()> {
+        println!("ready");
+        io::stdout().flush()?;
+        loop {
+            self.turn()?;
+        }
+    }
+
+    #[unconfined]
+    fn turn(&mut self) -> io::Result<()> {
+        let timeout = match &self.journal {
+            Some(journal) => journal.millis_until_sync(),
+            None => None,
+        };
+        let count = self.epoll.wait(timeout)?;
+        let now = unix_millis();
+        let listener = self.listener.as_raw_fd() as u32;
+
+        for index in 0..count {
+            let descriptor = self.epoll.event(index);
+            if descriptor == listener {
+                self.accept_all()?;
+            } else if let Some(Some(connection)) = self.connections.get_mut(descriptor as usize) {
+                connection.receive(self.read_buffer.as_mut_slice(), &mut self.store, now, &mut self.log);
+            }
+        }
+        if let Some(journal) = &mut self.journal {
+            journal.commit(&mut self.log)?;
+        }
+        for index in 0..count {
+            let descriptor = self.epoll.event(index);
+            if descriptor != listener {
+                self.finish_turn(descriptor)?;
+            }
+        }
+        if let Some(journal) = &mut self.journal {
+            journal.sync_if_due()?;
+        }
+        Ok(())
+    }
+
+    #[unconfined]
+    fn accept_all(&mut self) -> io::Result<()> {
+        loop {
+            match self.listener.accept() {
+                // A client that is gone already is no reason to stop.
+                Ok((stream, _)) => if self.add(stream).is_err() {},
+                Err(error) => match error.kind() {
+                    ErrorKind::WouldBlock => return Ok(()),
+                    ErrorKind::ConnectionAborted | ErrorKind::Interrupted => {}
+                    _ => {
+                        // There are too many open files, so wait until a client leaves.
+                        self.is_accepting = false;
+                        return self.epoll.modify(self.listener.as_raw_fd() as u32, 0);
+                    }
+                },
+            }
+        }
+    }
+
+    #[unconfined]
+    fn add(&mut self, stream: TcpStream) -> io::Result<()> {
+        stream.set_nonblocking(true)?;
+        stream.set_nodelay(true)?;
+        let descriptor = stream.as_raw_fd() as u32;
+        self.epoll.add(descriptor, READABLE)?;
+
+        let index = descriptor as usize;
+        while self.connections.len() <= index {
+            self.connections.push(None);
+        }
+        self.connections[index] = Some(Connection::new(stream));
+        Ok(())
+    }
+
+    /// Sends a client's replies, and closes it or updates what epoll watches for.
+    #[unconfined]
+    fn finish_turn(&mut self, descriptor: u32) -> io::Result<()> {
+        let Some(slot) = self.connections.get_mut(descriptor as usize) else {
+            return Ok(());
+        };
+        let Some(connection) = slot else {
+            return Ok(());
+        };
+        connection.flush();
+        if connection.is_done() {
+            // Closing the socket also takes it out of epoll.
+            *slot = None;
+            if !self.is_accepting {
+                self.is_accepting = true;
+                self.epoll.modify(self.listener.as_raw_fd() as u32, READABLE)?;
+            }
+            return Ok(());
+        }
+
+        let wanted = connection.wanted_interest();
+        if wanted != connection.interest {
+            self.epoll.modify(descriptor, wanted)?;
+            connection.interest = wanted;
+        }
+        Ok(())
+    }
+}
+
+#[unconfined]
+fn unix_millis() -> i64 {
+    match SystemTime::now().duration_since(UNIX_EPOCH) {
+        Ok(elapsed) => elapsed.as_millis() as i64,
+        Err(_) => 0,
+    }
+}

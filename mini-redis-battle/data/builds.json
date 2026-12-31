@@ -1,0 +1,277 @@
+{
+ "cpus": 16,
+ "rows": [
+  {
+   "round": 0,
+   "language": "rust",
+   "mode": "dev",
+   "clean_s": 1.146,
+   "edit_s": 0.132,
+   "binary_bytes": 6050752
+  },
+  {
+   "round": 0,
+   "language": "rust",
+   "mode": "release",
+   "clean_s": 1.169,
+   "edit_s": 0.462,
+   "binary_bytes": 566048
+  },
+  {
+   "round": 0,
+   "language": "blood",
+   "mode": "dev",
+   "clean_s": 0.966,
+   "edit_s": 0.573,
+   "binary_bytes": 1909120
+  },
+  {
+   "round": 0,
+   "language": "blood",
+   "mode": "release",
+   "clean_s": 1.287,
+   "edit_s": 0.635,
+   "binary_bytes": 620960
+  },
+  {
+   "round": 0,
+   "language": "rattle",
+   "mode": "dev",
+   "clean_s": 0.031,
+   "edit_s": 0.028,
+   "binary_bytes": 327896
+  },
+  {
+   "round": 0,
+   "language": "rattle",
+   "mode": "release",
+   "clean_s": 0.278,
+   "edit_s": 0.266,
+   "binary_bytes": 295616
+  },
+  {
+   "round": 1,
+   "language": "blood",
+   "mode": "dev",
+   "clean_s": 1.013,
+   "edit_s": 0.414,
+   "binary_bytes": 1909120
+  },
+  {
+   "round": 1,
+   "language": "blood",
+   "mode": "release",
+   "clean_s": 1.379,
+   "edit_s": 0.676,
+   "binary_bytes": 620960
+  },
+  {
+   "round": 1,
+   "language": "rattle",
+   "mode": "dev",
+   "clean_s": 0.033,
+   "edit_s": 0.031,
+   "binary_bytes": 327896
+  },
+  {
+   "round": 1,
+   "language": "rattle",
+   "mode": "release",
+   "clean_s": 0.296,
+   "edit_s": 0.263,
+   "binary_bytes": 295616
+  },
+  {
+   "round": 1,
+   "language": "rust",
+   "mode": "dev",
+   "clean_s": 1.103,
+   "edit_s": 0.137,
+   "binary_bytes": 6050784
+  },
+  {
+   "round": 1,
+   "language": "rust",
+   "mode": "release",
+   "clean_s": 1.144,
+   "edit_s": 0.442,
+   "binary_bytes": 566040
+  },
+  {
+   "round": 2,
+   "language": "rattle",
+   "mode": "dev",
+   "clean_s": 0.03,
+   "edit_s": 0.028,
+   "binary_bytes": 327896
+  },
+  {
+   "round": 2,
+   "language": "rattle",
+   "mode": "release",
+   "clean_s": 0.274,
+   "edit_s": 0.278,
+   "binary_bytes": 295616
+  },
+  {
+   "round": 2,
+   "language": "rust",
+   "mode": "dev",
+   "clean_s": 1.087,
+   "edit_s": 0.122,
+   "binary_bytes": 6050784
+  },
+  {
+   "round": 2,
+   "language": "rust",
+   "mode": "release",
+   "clean_s": 1.136,
+   "edit_s": 0.437,
+   "binary_bytes": 566048
+  },
+  {
+   "round": 2,
+   "language": "blood",
+   "mode": "dev",
+   "clean_s": 0.921,
+   "edit_s": 0.364,
+   "binary_bytes": 1909120
+  },
+  {
+   "round": 2,
+   "language": "blood",
+   "mode": "release",
+   "clean_s": 1.207,
+   "edit_s": 0.616,
+   "binary_bytes": 620960
+  },
+  {
+   "round": 3,
+   "language": "rust",
+   "mode": "dev",
+   "clean_s": 1.079,
+   "edit_s": 0.122,
+   "binary_bytes": 6050784
+  },
+  {
+   "round": 3,
+   "language": "rust",
+   "mode": "release",
+   "clean_s": 1.136,
+   "edit_s": 0.438,
+   "binary_bytes": 566040
+  },
+  {
+   "round": 3,
+   "language": "blood",
+   "mode": "dev",
+   "clean_s": 0.938,
+   "edit_s": 0.369,
+   "binary_bytes": 1909120
+  },
+  {
+   "round": 3,
+   "language": "blood",
+   "mode": "release",
+   "clean_s": 1.182,
+   "edit_s": 0.622,
+   "binary_bytes": 620960
+  },
+  {
+   "round": 3,
+   "language": "rattle",
+   "mode": "dev",
+   "clean_s": 0.029,
+   "edit_s": 0.029,
+   "binary_bytes": 327896
+  },
+  {
+   "round": 3,
+   "language": "rattle",
+   "mode": "release",
+   "clean_s": 0.274,
+   "edit_s": 0.27,
+   "binary_bytes": 295616
+  },
+  {
+   "round": 4,
+   "language": "blood",
+   "mode": "dev",
+   "clean_s": 0.96,
+   "edit_s": 0.373,
+   "binary_bytes": 1909120
+  },
+  {
+   "round": 4,
+   "language": "blood",
+   "mode": "release",
+   "clean_s": 1.235,
+   "edit_s": 0.632,
+   "binary_bytes": 620960
+  },
+  {
+   "round": 4,
+   "language": "rattle",
+   "mode": "dev",
+   "clean_s": 0.03,
+   "edit_s": 0.032,
+   "binary_bytes": 327896
+  },
+  {
+   "round": 4,
+   "language": "rattle",
+   "mode": "release",
+   "clean_s": 0.268,
+   "edit_s": 0.288,
+   "binary_bytes": 295616
+  },
+  {
+   "round": 4,
+   "language": "rust",
+   "mode": "dev",
+   "clean_s": 1.14,
+   "edit_s": 0.128,
+   "binary_bytes": 6050784
+  },
+  {
+   "round": 4,
+   "language": "rust",
+   "mode": "release",
+   "clean_s": 1.194,
+   "edit_s": 0.46,
+   "binary_bytes": 566032
+  }
+ ],
+ "medians": {
+  "rust dev": {
+   "clean_s": 1.103,
+   "edit_s": 0.128,
+   "binary_bytes": 6050784
+  },
+  "rust release": {
+   "clean_s": 1.144,
+   "edit_s": 0.442,
+   "binary_bytes": 566040
+  },
+  "blood dev": {
+   "clean_s": 0.96,
+   "edit_s": 0.373,
+   "binary_bytes": 1909120
+  },
+  "blood release": {
+   "clean_s": 1.235,
+   "edit_s": 0.632,
+   "binary_bytes": 620960
+  },
+  "rattle dev": {
+   "clean_s": 0.03,
+   "edit_s": 0.029,
+   "binary_bytes": 327896
+  },
+  "rattle release": {
+   "clean_s": 0.274,
+   "edit_s": 0.27,
+   "binary_bytes": 295616
+  }
+ }
+}

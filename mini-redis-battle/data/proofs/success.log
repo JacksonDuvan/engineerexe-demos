@@ -1,0 +1,26 @@
+=== checked
+INFO: Analyzed target //checked:checked (0 packages loaded, 0 targets configured).
+INFO: Found 1 target...
+Target //checked:checked up-to-date:
+INFO: Elapsed time: 1.608s, Critical Path: 1.47s
+INFO: 7 processes: 2 action cache hit, 1 internal, 6 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions
+exit 0, 1.621074861 s
+=== integer
+25:        magnitude = magnitude * 10 + (digit - b'0') as u64;
+INFO: Analyzed target //integer:integer (0 packages loaded, 0 targets configured).
+INFO: Found 1 target...
+Target //integer:integer up-to-date:
+INFO: Elapsed time: 2.047s, Critical Path: 1.88s
+INFO: 7 processes: 2 action cache hit, 1 internal, 6 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions
+exit 0, 2.058849265 s
+=== wrong
+25:        magnitude = magnitude * 9 + (digit - b'0') as u64;
+INFO: Analyzed target //wrong:wrong (0 packages loaded, 0 targets configured).
+INFO: Found 1 target...
+Target //wrong:wrong up-to-date:
+INFO: Elapsed time: 1.978s, Critical Path: 1.82s
+INFO: 7 processes: 2 action cache hit, 1 internal, 6 processwrapper-sandbox.
+INFO: Build completed successfully, 7 total actions
+exit 0, 1.989627253 s

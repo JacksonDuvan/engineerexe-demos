@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.integer.crate.needs use parse-loop-digit-init-goal
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌^◌, ◌≤◌, ◌<◌, length
+
+pub ruleset default_tactic = (auto)
+
+ten_grows : (k i : ℕ) → 10 ^ i ≤ 10 ^ (k + i)
+ten_grows zero i = grind
+ten_grows (suc k) i = grind (ten_grows k i)
+
+ten_mono : (i j : ℕ) → i ≤ j → 10 ^ i ≤ 10 ^ j
+ten_mono i j le = grind (ten_grows (j - i) i)
+
+pub parse-loop-digit-init {𝓁} : parse-loop-digit-init-goal {𝓁}
+parse-loop-digit-init known = grind (ten_mono (length known.after-match-split_first.value-field-1.now) 19)

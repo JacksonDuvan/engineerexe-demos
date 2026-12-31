@@ -1,0 +1,5 @@
+#![targets("x86_64-linux")]
+
+pub fn add(old: i64, amount: i64) -> Option<i64> {
+    old.checked_add(amount)
+}

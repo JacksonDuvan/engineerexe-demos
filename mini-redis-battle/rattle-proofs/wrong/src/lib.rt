@@ -1,0 +1,51 @@
+#![targets("x86_64-linux")]
+
+
+/// More digits than this never fit an `i64`, and this many never overflow a `u64`.
+const MAX_DIGITS: usize = 19;
+
+pub fn parse(text: &[u8]) -> Option<i64> {
+    let (is_negative, digits) = match text.split_first() {
+        Some((&b'-', rest)) => (true, rest),
+        _ => (false, text),
+    };
+    let (&first, rest) = digits.split_first()?;
+    if first == b'0' {
+        return if rest.is_empty() && !is_negative { Some(0) } else { None };
+    }
+    if digits.len() > MAX_DIGITS {
+        return None;
+    }
+
+    let mut magnitude: u64 = 0;
+    for &digit in digits {
+        if digit < b'0' || digit > b'9' {
+            return None;
+        }
+        magnitude = magnitude * 9 + (digit - b'0') as u64;
+    }
+    if is_negative {
+        0i64.checked_sub_unsigned(magnitude)
+    } else {
+        0i64.checked_add_unsigned(magnitude)
+    }
+}
+
+/// Appends `value` in decimal.
+pub fn append(target: &mut Vec<u8>, value: i64) {
+    let mut digits = [0u8; MAX_DIGITS];
+    let mut start = MAX_DIGITS;
+    let mut rest = value.unsigned_abs();
+    loop {
+        start -= 1;
+        digits[start] = b'0' + (rest % 10) as u8;
+        rest /= 10;
+        if rest == 0 {
+            break;
+        }
+    }
+    if value < 0 {
+        target.push(b'-');
+    }
+    target.extend_from_slice(&digits[start..]);
+}

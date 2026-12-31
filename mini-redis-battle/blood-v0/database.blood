@@ -1,0 +1,95 @@
+/// The keyspace, and the log of the changes made to it.
+namespace mini_redis
+
+pub enum Value {
+    Text(Vec<u8>)
+    List(std.VecDeque<Vec<u8>>)
+}
+
+pub struct Entry {
+    value: Value
+    /// Unix milliseconds; the key is still there at this instant and gone after it.
+    expires_at: Option<i64> = .None
+}
+
+pub struct Database {
+    entries: Map<Vec<u8>, Entry> = Map.new()
+    /// The time that commands see, in Unix milliseconds. It is `0` while the append-only file
+    /// is replayed: keys must not expire then, because the file says when each one was deleted.
+    now: i64 = 0
+    /// Commands not yet in the append-only file. It stays empty when `logging` is off.
+    log: std.bytes.Bytes = std.bytes.Bytes.new()
+    logging: bool = false
+}
+
+/// The entry index of `key`. An expired key is deleted and reported as missing.
+pub fn Database.find(mut db: Database, key: [u8]) -> Option<u64> {
+    let .Some(i) = db.entries.index_of_slice_opt(key) else { return .None }
+    if db.entries.values_view()[i].expires_at is .Some(at) && db.now > at {
+        db.delete(key)
+        return .None
+    }
+    .Some(i)
+}
+
+pub fn Database.entry(db: Database, i: u64) -> view Entry from { db } {
+    let entries = db.entries.values_view()
+    entries[i]
+}
+
+/// Deletes `key` and logs a `DEL`.
+pub fn Database.delete(mut db: Database, key: [u8]) {
+    db.remove(key)
+    if db.logging {
+        db.log_header("DEL", 2)
+        resp.push_bulk(mut db.log, key)
+    }
+}
+
+/// Deletes `key` without logging it.
+pub fn Database.remove(mut db: Database, key: [u8]) {
+    let _ = db.entries.remove(key.to_vec())
+}
+
+pub fn Database.set_expiry(mut db: Database, i: u64, at: Option<i64>) {
+    let entries = db.entries.values_view_mut()
+    entries[i].expires_at = at
+}
+
+/// Logs a command exactly as the client sent it.
+pub fn Database.log_request(mut db: Database, req: resp.Request) {
+    if !db.logging { return }
+    resp.push_array_header(mut db.log, req.len())
+    for i in 0..req.len() {
+        resp.push_bulk(mut db.log, req.arg(i))
+    }
+}
+
+pub fn Database.log_set(mut db: Database, key: [u8], value: [u8], expires_at: Option<i64>) {
+    if !db.logging { return }
+    db.log_header("SET", if expires_at is .Some(_) { 5 } else { 3 })
+    resp.push_bulk(mut db.log, key)
+    resp.push_bulk(mut db.log, value)
+    if expires_at is .Some(at) {
+        resp.push_bulk(mut db.log, "PXAT")
+        db.log_integer(at)
+    }
+}
+
+pub fn Database.log_expiry(mut db: Database, key: [u8], at: i64) {
+    if !db.logging { return }
+    db.log_header("PEXPIREAT", 3)
+    resp.push_bulk(mut db.log, key)
+    db.log_integer(at)
+}
+
+fn Database.log_header(mut db: Database, name: str, len: u64) {
+    resp.push_array_header(mut db.log, len)
+    resp.push_bulk(mut db.log, name)
+}
+
+fn Database.log_integer(mut db: Database, n: i64) {
+    let text = ""
+    text.push_i64(n)
+    resp.push_bulk(mut db.log, text)
+}

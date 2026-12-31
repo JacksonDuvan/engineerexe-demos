@@ -1,0 +1,5 @@
+Package {
+    name: "mini_redis"
+    version: "0.1.0"
+    entry: "mini_redis.main"
+}

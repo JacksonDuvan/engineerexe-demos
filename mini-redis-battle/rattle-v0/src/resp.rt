@@ -1,0 +1,233 @@
+//! Reading requests: RESP arrays of bulk strings, from a client or from the append-only file.
+//!
+//! Nothing here does input or output. The caller feeds in bytes as they arrive, split anywhere.
+
+use crate::integer;
+
+/// The longest line that may hold a count, as in Redis.
+const MAX_LINE: usize = 64 * 1024;
+
+/// The most arguments in a request, as in Redis.
+const MAX_ARGS: i64 = i32::MAX as i64;
+
+/// The longest bulk string, as in Redis.
+const MAX_BULK: i64 = 512 * 1024 * 1024;
+
+/// An idle buffer that is larger than this is given back.
+const MAX_IDLE_CAPACITY: usize = 1024 * 1024;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ProtocolError {
+    /// The request starts with this byte, and not with `*`.
+    ExpectedArray(u8),
+    /// The argument starts with this byte, and not with `$`.
+    ExpectedBulk(u8),
+    InvalidArrayLength,
+    InvalidBulkLength,
+    ArrayLineTooLong,
+    BulkLineTooLong,
+    ExpectedLineEnd,
+}
+
+/// Where an argument lies, counted from the start of its request.
+#[derive(Clone, Copy)]
+struct Span {
+    start: usize,
+    end: usize,
+}
+
+/// The arguments of one request. The first is the command's name.
+#[derive(Clone, Copy)]
+pub struct Args<'a> {
+    request: &'a [u8],
+    spans: &'a [Span],
+}
+
+impl<'a> Args<'a> {
+    pub fn len(self) -> usize {
+        self.spans.len()
+    }
+
+    pub fn is_empty(self) -> bool {
+        self.spans.is_empty()
+    }
+
+    /// `index` has to be less than `len`.
+    pub fn at(self, index: usize) -> &'a [u8] {
+        let span = self.spans[index];
+        &self.request[span.start..span.end]
+    }
+
+    /// All but the first `count`, which has to be at most `len`.
+    pub fn skip(self, count: usize) -> Args<'a> {
+        Args { request: self.request, spans: &self.spans[count..] }
+    }
+}
+
+#[derive(Clone, Copy)]
+enum Progress {
+    Partial,
+    Complete,
+}
+
+/// Parses one request. It remembers what it has read, so that a request that arrives in many pieces
+/// isn't parsed from its start each time.
+#[derive(Drop)]
+struct RequestParser {
+    /// How many bytes of the request have been parsed.
+    position: usize,
+    /// How many arguments are still to come, once the array's length is known.
+    missing: Option<usize>,
+    spans: Vec<Span>,
+}
+
+impl RequestParser {
+    fn new() -> RequestParser {
+        RequestParser { position: 0, missing: None, spans: Vec::new() }
+    }
+
+    fn reset(&mut self) {
+        self.position = 0;
+        self.missing = None;
+        self.spans.clear();
+    }
+
+    /// `input` starts where the request does, and only ever grows between two calls.
+    fn advance(&mut self, input: &[u8]) -> Result<Progress, ProtocolError> {
+        let mut missing = match self.missing {
+            Some(missing) => missing,
+            None => {
+                let Some(&kind) = input.first() else {
+                    return Ok(Progress::Partial);
+                };
+                if kind != b'*' {
+                    return Err(ProtocolError::ExpectedArray(kind));
+                }
+                let Some(line) = read_line(input, 1, ProtocolError::ArrayLineTooLong)? else {
+                    return Ok(Progress::Partial);
+                };
+                self.position = line.next;
+                match integer::parse(line.text) {
+                    Some(count) if count > MAX_ARGS => return Err(ProtocolError::InvalidArrayLength),
+                    // Redis skips an empty request, and one with a negative length.
+                    Some(count) => if count > 0 { count as usize } else { 0 },
+                    None => return Err(ProtocolError::InvalidArrayLength),
+                }
+            }
+        };
+
+        while missing > 0 {
+            self.missing = Some(missing);
+            let Some(&kind) = input.get(self.position) else {
+                return Ok(Progress::Partial);
+            };
+            if kind != b'$' {
+                return Err(ProtocolError::ExpectedBulk(kind));
+            }
+            let Some(line) = read_line(input, self.position + 1, ProtocolError::BulkLineTooLong)? else {
+                return Ok(Progress::Partial);
+            };
+            let size = match integer::parse(line.text) {
+                Some(size) if size >= 0 && size <= MAX_BULK => size as usize,
+                _ => return Err(ProtocolError::InvalidBulkLength),
+            };
+
+            let end = line.next + size;
+            let Some(&[first, second]) = input.get(end..end + 2) else {
+                return Ok(Progress::Partial);
+            };
+            if first != b'\r' || second != b'\n' {
+                return Err(ProtocolError::ExpectedLineEnd);
+            }
+            self.spans.push(Span { start: line.next, end });
+            self.position = end + 2;
+            missing -= 1;
+        }
+        self.missing = Some(0);
+        Ok(Progress::Complete)
+    }
+}
+
+#[derive(Clone, Copy)]
+struct Line<'a> {
+    text: &'a [u8],
+    /// Where the next line starts.
+    next: usize,
+}
+
+/// The line that starts at `start`, or `None` if its end hasn't arrived.
+fn read_line(
+    input: &[u8],
+    start: usize,
+    too_long: ProtocolError,
+) -> Result<Option<Line<'_>>, ProtocolError> {
+    let mut end = start;
+    while end < input.len() && input[end] != b'\r' {
+        end += 1;
+    }
+    if end == input.len() && end - start > MAX_LINE {
+        return Err(too_long);
+    }
+    match input.get(end + 1) {
+        None => Ok(None),
+        Some(&b'\n') => Ok(Some(Line { text: &input[start..end], next: end + 2 })),
+        Some(_) => Err(ProtocolError::ExpectedLineEnd),
+    }
+}
+
+/// The bytes that one source has sent, and the requests in them.
+#[derive(Drop)]
+pub struct Requests {
+    bytes: Vec<u8>,
+    /// Where the current request starts.
+    start: usize,
+    parser: RequestParser,
+    /// Whether `next` has given out the current request.
+    is_taken: bool,
+}
+
+impl Requests {
+    pub fn new() -> Requests {
+        Requests { bytes: Vec::new(), start: 0, parser: RequestParser::new(), is_taken: false }
+    }
+
+    pub fn feed(&mut self, bytes: &[u8]) {
+        self.bytes.extend_from_slice(bytes);
+    }
+
+    /// The next whole request, or `None` until more bytes arrive. After an error there is no way to find
+    /// where the next request starts, so the source has to be given up.
+    pub fn next(&mut self) -> Result<Option<Args<'_>>, ProtocolError> {
+        if self.is_taken {
+            self.start += self.parser.position;
+            self.parser.reset();
+            self.is_taken = false;
+        }
+        match self.parser.advance(&self.bytes[self.start..])? {
+            Progress::Partial => {
+                self.discard_parsed();
+                Ok(None)
+            }
+            Progress::Complete => {
+                self.is_taken = true;
+                Ok(Some(Args { request: &self.bytes[self.start..], spans: self.parser.spans.as_slice() }))
+            }
+        }
+    }
+
+    /// How many bytes belong to a request that isn't whole yet, once `next` has given `None`.
+    pub fn pending(&self) -> usize {
+        self.bytes.len() - self.start
+    }
+
+    fn discard_parsed(&mut self) {
+        let pending = self.pending();
+        if pending == 0 && self.bytes.capacity() > MAX_IDLE_CAPACITY {
+            self.bytes = Vec::new();
+        } else if self.start > 0 {
+            self.bytes.copy_within(self.start.., 0);
+            self.bytes.truncate(pending);
+        }
+        self.start = 0;
+    }
+}

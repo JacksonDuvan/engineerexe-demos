@@ -1,0 +1,63 @@
+//! A small in-memory database that speaks the Redis protocol and keeps an append-only file.
+
+#![targets("x86_64-linux")]
+
+mod command;
+mod connection;
+mod epoll;
+mod integer;
+mod journal;
+mod log;
+mod reply;
+mod resp;
+mod server;
+mod store;
+
+use std::env;
+use std::io;
+use std::process;
+
+use journal::{Journal, SyncPolicy};
+use server::Server;
+use store::Store;
+
+const DEFAULT_ADDRESS: &str = "127.0.0.1:7001";
+
+#[unconfined]
+fn main() {
+    if let Err(error) = serve() {
+        eprintln!("mini-redis: {error}");
+        process::exit(1);
+    }
+}
+
+#[unconfined]
+fn serve() -> io::Result<()> {
+    let address = variable("BIND").unwrap_or(String::from(DEFAULT_ADDRESS));
+    let policy = sync_policy()?;
+    let mut store = Store::new();
+    let journal = match variable("AOF") {
+        Some(path) => Some(Journal::open(&path, policy, &mut store)?),
+        None => None,
+    };
+    let mut server = Server::new(&address, store, journal)?;
+    server.run()
+}
+
+fn sync_policy() -> io::Result<SyncPolicy> {
+    let Some(name) = variable("FSYNC") else {
+        return Ok(SyncPolicy::EverySecond);
+    };
+    match name.as_str() {
+        "always" => Ok(SyncPolicy::Always),
+        "everysec" => Ok(SyncPolicy::EverySecond),
+        "no" => Ok(SyncPolicy::Never),
+        _ => Err(io::Error::new(io::ErrorKind::InvalidInput, "FSYNC has to be always, everysec or no")),
+    }
+}
+
+/// An environment variable's value, unless it is empty.
+fn variable(name: &str) -> Option<String> {
+    let value = env::var(name).ok()?;
+    if value.is_empty() { None } else { Some(value) }
+}

@@ -1,0 +1,16 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.wrong.crate.given use parse-given, append-given
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use ℕ, ◌+◌, ◌*◌, ◌^◌, ◌≤◌, ◌<◌, length
+
+abbrev pub parse {𝓁} : parse-given {𝓁, _}
+parse = record {
+  loop-digit = λ now. (suc now.magnitude) * 10 ^ (length now.digit-iterator) ≤ 10 ^ 19;
+}
+
+abbrev pub append {𝓁} : append-given {𝓁, _}
+append = record {
+  loop-rest = λ now. (now.rest < 10 ^ now.start) × (1 ≤ now.start) × (now.start ≤ 19);
+}

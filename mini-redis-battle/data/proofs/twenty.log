@@ -1,0 +1,48 @@
+INFO: Analyzed target //twenty:twenty (1 packages loaded, 5 targets configured).
+ERROR: ~/proof-demo/twenty/BUILD.bazel:2:15: Checking the theorem of //twenty:twenty failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //twenty:twenty) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name twenty --output bazel-out/k8-fastbuild/bin/twenty/twenty.theorem --threads 12 --logic-hashes ... (remaining 111 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> twenty/proofs/Lib.antt:19:31
+   |
+19 | parse-loop-digit-init known = grind (ten_mono (length known.after-match-split_first.value-field-1.now) 19)
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `2 ^ this_target.target.are_powers.0`, `2 ^ this_target.target.are_powers.1`, `length_in {𝓁} ℕ known.in_ok-first.field-0.1.now`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `1 * 10 ^ length known.into_iter.result ≤ 10000000000000000000`
+      at `10 ^ length known.into_iter.result` = `100000000000000000000`, `length known.into_iter.result` = `20`, `known.into_iter.result` = `known.in_ok-first.field-0.0.now ∷ known.in_ok-first.field-0.1.now`
+      `known.len.result` = `20`, `known.after-match-split_first.value-field-1.now` = `known.in_ok-first.field-0.0.now ∷ known.in_ok-first.field-0.1.now`, `known.target.pointer_size` = `bits64`
+      `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` = `18446744073709551616`, `length known.after-match-split_first.value-field-1.now` = `20`, `known.split_first-first.result` = `some known.in_ok-first.field-0`, `length_in {𝓁} ℕ known.in_ok-first.field-0.1.now` = `19`, `2 ^ usize_bits` = `18446744073709551616`, and 5 more terms
+      the first search took no instance of `known.ranges-value-field-0.value-field-1-items`, `known.ranges-digits.digits-items`, `known.ranges.text-items` (if the goal needs one, list it with its arguments)
+      long terms are shown computed here, as a hole's goal is
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from RattleGenerated.Prelude use usize_bits, ◌∷◌; from RattleLanguage.Target use bits64, word_bytes; from RattleTyping.Ranges use length_in; from std.Option use some)
+
+error: `append` has goals that its tactic doesn't prove
+  --> twenty/src/lib.rt:35:1
+   |
+35 | pub fn append(target: &mut Vec<u8>, value: i64) {
+   | ^
+    given loop-rest : append-loop-rest → Type κ
+      -- append-loop-rest is { this-call : ThisCall; args : { target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); value : ℤ; }; target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); value : ℤ; digits : List ℕ; digits-initial : List ℕ; start : ℕ; start-initial : ℕ; rest : ℕ; rest-initial : ℕ; }
+      this-call : ThisCall
+      args : { target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); value : ℤ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { target-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.target.old; value : InRange (int_sort i64) args.value; }
+      unsigned_abs-rest : { result : ℕ; ensures : { value : ⟦result ≡ specs.int.magnitude self⟧ where self = args.value, result = unsigned_abs-rest.result; }; range : unsigned_abs-rest.result < (2 ^ 64); }
+    goal loop-rest-init, line 39 : append.loop-rest { this-call = this-call; args = args; target = args.target; value = args.value; digits = replicate 20 0; start = 20; rest = unsigned_abs-rest.result; digits-initial = replicate 20 0; start-initial = 20; rest-initial = unsigned_abs-rest.result; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.twenty.crate.needs use append-loop-rest-init-goal
+      pub append-loop-rest-init {𝓁} : append-loop-rest-init-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      append-loop-rest-init known = grind_qf
+
+found 2 errors
+Target //twenty:twenty failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.180s, Critical Path: 2.00s
+INFO: 8 processes: 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

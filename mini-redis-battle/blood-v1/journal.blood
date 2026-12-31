@@ -1,0 +1,99 @@
+/// The append-only file: replaying it at start, and appending to it on every turn of the loop.
+namespace mini_redis
+
+const SECOND_NS: u64 = 1000000000
+
+/// How many bytes of the file are read at a time during replay.
+const REPLAY_CHUNK: u64 = 1048576
+
+@derive(Copy, Eq)
+pub enum FsyncPolicy { Always, EverySecond, Never }
+
+pub fn FsyncPolicy.parse(name: str) -> Option<FsyncPolicy> {
+    match name {
+        "always" => .Some(.Always),
+        "everysec" => .Some(.EverySecond),
+        "no" => .Some(.Never),
+        _ => .None,
+    }
+}
+
+/// The file holds something that is not a command this server wrote.
+@derive(Copy)
+pub struct CorruptJournal { at: u64 }
+
+@derive(Copy)
+pub struct Journal {
+    /// Held raw because `std.os.Fd` is linear and this value is copied out of an `Option`.
+    fd: i32
+    policy: FsyncPolicy
+    /// When the oldest write not yet synced was made, on the monotonic clock.
+    unsynced_since: Option<u64> = .None
+}
+
+/// Replays the file at `path` into `db`, creating it if needed, and opens it for appending.
+pub fn Journal.open(path: str, policy: FsyncPolicy, mut db: Database) -> Journal needs { std.sys.Fs } fails { std.sys.IoError, CorruptJournal } {
+    let file = std.sys.Fs.open(path, .ReadWriteCreate)?
+    defer std.sys.Fs.close_quiet(move file)
+    let valid = replay(file, mut db)?
+    if valid < std.sys.Fs.size(file)? {
+        std.sys.Fs.truncate(file, valid)?
+    }
+    Journal { fd: std.os.into_raw(std.sys.Fs.open(path, .Append)?), policy }
+}
+
+/// Runs every complete command of `file` and returns the offset where the last one ends.
+fn replay(file: std.os.Fd, mut db: Database) -> u64 needs { std.sys.Fs } fails { std.sys.IoError, CorruptJournal } {
+    let input = std.bytes.Bytes.new()
+    let reply = std.bytes.Bytes.new()
+    let parser = resp.Parser {}
+    let dropped: u64 = 0
+    while std.sys.Fs.read_some_max(file, mut input, REPLAY_CHUNK)? > 0 {
+        loop {
+            match parser.next(input) {
+                .Complete => {
+                    reply.clear()
+                    db.execute(resp.Request { data: input, args: parser.args }, mut reply)
+                    if reply.byte(0) == '-' { fail CorruptJournal { at: dropped + parser.start } }
+                },
+                .Incomplete => break,
+                .Malformed(_) => fail CorruptJournal { at: dropped + parser.start },
+            }
+        }
+        let done = parser.consumed()
+        input.consume(done)
+        parser.rebase(done)
+        dropped += done
+    }
+    dropped
+}
+
+/// Appends the commands of one turn with one write, and syncs them now if the policy says so.
+pub fn Journal.append(mut j: Journal, commands: [u8], now_ns: u64) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let file = std.os.from_raw(j.fd)
+    let written = try std.sys.Fs.write_all(file, commands)
+    let _ = std.os.into_raw(move file)
+    written?
+    if j.unsynced_since is .None && j.policy != .Never { j.unsynced_since = .Some(now_ns) }
+    if j.policy == .Always { j.sync()? }
+}
+
+/// Syncs the file if its oldest unsynced write is a second old.
+pub fn Journal.sync_if_due(mut j: Journal, now_ns: u64) needs { std.sys.Fs } fails { std.sys.IoError } {
+    if j.unsynced_since is .Some(since) && now_ns - since >= SECOND_NS { j.sync()? }
+}
+
+/// How long the loop may sleep before a sync is due.
+pub fn Journal.time_to_sync(j: Journal, now_ns: u64) -> Option<u64> {
+    let .Some(since) = j.unsynced_since else { return .None }
+    .Some(SECOND_NS - std.num.min(now_ns - since, SECOND_NS))
+}
+
+fn Journal.sync(mut j: Journal) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let file = std.os.from_raw(j.fd)
+    // `Ordered` is fdatasync on Linux.
+    let synced = try std.sys.Fs.sync(file, .Ordered)
+    let _ = std.os.into_raw(move file)
+    synced?
+    j.unsynced_since = .None
+}

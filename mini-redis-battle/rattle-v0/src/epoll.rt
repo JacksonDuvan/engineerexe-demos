@@ -1,0 +1,83 @@
+//! Linux's level-triggered readiness, with a file descriptor as each event's token.
+
+use std::io;
+use std::os::linux;
+
+pub const READABLE: u32 = 0x001;
+pub const WRITABLE: u32 = 0x004;
+
+const EPOLL_CLOEXEC: u32 = 0o2000000;
+const EPOLL_CTL_ADD: u32 = 1;
+const EPOLL_CTL_MOD: u32 = 3;
+
+/// The size of a `struct epoll_event` on x86-64: a `u32` of flags and a `u64` for the token.
+const EVENT_SIZE: usize = 12;
+
+/// The most events that one wait gives.
+const MAX_EVENTS: usize = 1024;
+
+#[derive(Drop)]
+pub struct Epoll {
+    descriptor: u32,
+    buffer: Vec<u8>,
+}
+
+impl Epoll {
+    #[unconfined]
+    pub fn new() -> io::Result<Epoll> {
+        let descriptor = check(linux::epoll_create1(EPOLL_CLOEXEC))? as u32;
+        Ok(Epoll { descriptor, buffer: vec![0; MAX_EVENTS * EVENT_SIZE] })
+    }
+
+    #[unconfined]
+    pub fn add(&self, descriptor: u32, interest: u32) -> io::Result<()> {
+        let event = encode(descriptor, interest);
+        check(linux::epoll_ctl_add(self.descriptor, EPOLL_CTL_ADD, descriptor, Some(&event)))?;
+        Ok(())
+    }
+
+    #[unconfined]
+    pub fn modify(&self, descriptor: u32, interest: u32) -> io::Result<()> {
+        let event = encode(descriptor, interest);
+        check(linux::epoll_ctl_mod(self.descriptor, EPOLL_CTL_MOD, descriptor, Some(&event)))?;
+        Ok(())
+    }
+
+    /// Waits for events, and gives their number. `None` waits forever.
+    #[unconfined]
+    pub fn wait(&mut self, timeout_millis: Option<u32>) -> io::Result<usize> {
+        let timeout = timeout_millis.unwrap_or(u32::MAX);
+        let answer =
+            linux::epoll_wait(self.descriptor, self.buffer.as_mut_slice(), MAX_EVENTS as u32, timeout);
+        match check(answer) {
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => Ok(0),
+            result => result,
+        }
+    }
+
+    /// The descriptor of an event of the last wait. `index` has to be less than what that gave.
+    pub fn event(&self, index: usize) -> u32 {
+        let token = index * EVENT_SIZE + 4;
+        u32::from_le_bytes([
+            self.buffer[token],
+            self.buffer[token + 1],
+            self.buffer[token + 2],
+            self.buffer[token + 3],
+        ])
+    }
+}
+
+fn encode(descriptor: u32, interest: u32) -> [u8; EVENT_SIZE] {
+    let [a, b, c, d] = interest.to_le_bytes();
+    let [e, f, g, h] = descriptor.to_le_bytes();
+    [a, b, c, d, e, f, g, h, 0, 0, 0, 0]
+}
+
+/// Linux gives an error as a small negative number.
+fn check(answer: isize) -> io::Result<usize> {
+    if answer < 0 {
+        Err(io::Error::from_raw_os_error(-answer as i32))
+    } else {
+        Ok(answer as usize)
+    }
+}

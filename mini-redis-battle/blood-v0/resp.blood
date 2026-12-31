@@ -1,0 +1,195 @@
+/// The RESP2 wire format: an incremental request parser and the reply encoders.
+namespace mini_redis.resp
+
+/// The longest `*<count>` or `$<length>` header line, as in Redis.
+const MAX_HEADER: u64 = 65536
+
+/// The longest bulk string, as in Redis (`proto-max-bulk-len`).
+const MAX_BULK: i64 = 536870912
+
+/// The most arguments one command may announce.
+const MAX_ARGS: i64 = 2147483647
+
+/// One complete command: argument spans inside the buffer that received it.
+@derive(Copy)
+pub struct Request { data: [u8], args: [std.bytes.Span] }
+
+pub fn Request.len(r: Request) -> u64 { r.args.len() }
+
+pub fn Request.arg(r: Request, i: u64) -> [u8] {
+    let from = r.args[i].off.to_u64()
+    r.data[from..from + r.args[i].len.to_u64()]
+}
+
+pub enum ProtocolError {
+    CountTooLong
+    BadCount
+    LengthTooLong
+    BadLength
+    Unexpected { want: str, got: u8 }
+}
+
+pub enum Parsed {
+    Complete
+    Incomplete
+    Malformed(ProtocolError)
+}
+
+/// Reads commands from a growing buffer. It remembers how far it got, so a command that arrives in
+/// many pieces is never scanned again from its first byte.
+pub struct Parser {
+    /// Offset of the first byte of the current command.
+    start: u64 = 0
+    /// Offset of the first byte not read yet.
+    pos: u64 = 0
+    /// Arguments of the current command still to read; `0` between commands.
+    args_left: u64 = 0
+    /// Length of the argument at `pos`, once its header has been read.
+    bulk_len: Option<u64> = .None
+    args: Vec<std.bytes.Span> = []
+}
+
+@derive(Copy)
+enum Header {
+    Number(i64)
+    Invalid
+    Incomplete
+    TooLong
+}
+
+/// Reads the number of the header line at `pos` and moves `pos` past it.
+fn read_header(data: [u8], mut pos: u64) -> Header {
+    let end = std.bytes.find_byte(data, pos, data.len(), '\r')
+    if end == data.len() {
+        return if end - pos > MAX_HEADER { .TooLong } else { .Incomplete }
+    }
+    if end + 1 == data.len() { return .Incomplete }
+    let .Some(n) = parse_integer(data[pos + 1..end]) else { return .Invalid }
+    pos = end + 2
+    .Number(n)
+}
+
+/// Reads the next command. After `Complete`, `args` holds its arguments until the next call.
+pub fn Parser.next(mut p: Parser, data: [u8]) -> Parsed {
+    while p.args_left == 0 {
+        p.start = p.pos
+        p.args.clear()
+        if p.pos == data.len() { return .Incomplete }
+        if data[p.pos] != '*' {
+            return .Malformed(.Unexpected { want: "*", got: data[p.pos] })
+        }
+        match read_header(data, mut p.pos) {
+            .Number(n) if n > MAX_ARGS => return .Malformed(.BadCount),
+            // An empty or null array is skipped without a reply.
+            .Number(n) => p.args_left = std.num.max(n, 0).to_u64(),
+            .Invalid => return .Malformed(.BadCount),
+            .Incomplete => return .Incomplete,
+            .TooLong => return .Malformed(.CountTooLong),
+        }
+    }
+    while p.args_left > 0 {
+        if p.bulk_len is .None {
+            if p.pos == data.len() { return .Incomplete }
+            if data[p.pos] != '$' {
+                return .Malformed(.Unexpected { want: "$", got: data[p.pos] })
+            }
+            match read_header(data, mut p.pos) {
+                .Number(n) if n < 0 || n > MAX_BULK => return .Malformed(.BadLength),
+                .Number(n) => p.bulk_len = .Some(n.to_u64()),
+                .Invalid => return .Malformed(.BadLength),
+                .Incomplete => return .Incomplete,
+                .TooLong => return .Malformed(.LengthTooLong),
+            }
+        }
+        let len = p.bulk_len ?? 0
+        // Like Redis, skip the two bytes that end a bulk string without checking them.
+        if data.len() - p.pos < len + 2 { return .Incomplete }
+        p.args.push(std.bytes.Span { off: p.pos.to_u32(), len: len.to_u32() })
+        p.pos += len + 2
+        p.bulk_len = .None
+        p.args_left -= 1
+    }
+    .Complete
+}
+
+/// How many leading bytes of the buffer are finished with.
+pub fn Parser.consumed(p: Parser) -> u64 { if p.args_left == 0 { p.pos } else { p.start } }
+
+/// Adjusts the saved offsets after `count` leading bytes were dropped from the buffer.
+pub fn Parser.rebase(mut p: Parser, count: u64) {
+    if count == 0 { return }
+    p.pos -= count
+    p.start = 0
+    if p.args_left == 0 {
+        p.args.clear()
+    } else {
+        for span in mut p.args {
+            span.off -= count.to_u32()
+        }
+    }
+}
+
+/// A decimal integer in the one form Redis accepts: no `+`, spaces, leading zeros or `-0`.
+pub fn parse_integer(text: [u8]) -> Option<i64> {
+    if text.len() == 0 || text[0] == '+' { return .None }
+    let first = if text[0] == '-' { 1u64 } else { 0u64 }
+    if text.len() > 1 && first < text.len() && text[first] == '0' { return .None }
+    try {
+        .Some(std.num.parse_i64_bytes(text)?)
+    } catch {
+        std.Malformed { .. } => .None,
+        std.Overflow {} => .None,
+    }
+}
+
+pub fn push_ok(mut out: std.bytes.Bytes) { out.push_str("+OK\r\n") }
+
+pub fn push_null(mut out: std.bytes.Bytes) { out.push_str("$-1\r\n") }
+
+pub fn push_null_array(mut out: std.bytes.Bytes) { out.push_str("*-1\r\n") }
+
+pub fn push_integer(mut out: std.bytes.Bytes, n: i64) {
+    out.push_byte(':')
+    out.push_i64(n)
+    out.push_str("\r\n")
+}
+
+pub fn push_array_header(mut out: std.bytes.Bytes, len: u64) {
+    out.push_byte('*')
+    out.push_u64(len)
+    out.push_str("\r\n")
+}
+
+pub fn push_bulk(mut out: std.bytes.Bytes, bytes: [u8]) {
+    out.push_byte('$')
+    out.push_u64(bytes.len())
+    out.push_str("\r\n")
+    out.push_bytes(bytes)
+    out.push_str("\r\n")
+}
+
+/// Appends an error line. The message may hold client bytes, so its line breaks become spaces.
+pub fn push_error(mut out: std.bytes.Bytes, message: [u8]) {
+    out.push_byte('-')
+    for b in message {
+        out.push_byte(if b == '\r' || b == '\n' { ' ' } else { b })
+    }
+    out.push_str("\r\n")
+}
+
+pub fn push_protocol_error(mut out: std.bytes.Bytes, err: ProtocolError) {
+    let message = std.bytes.Bytes.new()
+    message.push_str("ERR Protocol error: ")
+    match err {
+        .CountTooLong => message.push_str("too big mbulk count string"),
+        .BadCount => message.push_str("invalid multibulk length"),
+        .LengthTooLong => message.push_str("too big bulk count string"),
+        .BadLength => message.push_str("invalid bulk length"),
+        .Unexpected { want, got } => {
+            message.push_str("expected '$want', got '")
+            message.push_byte(got)
+            message.push_byte('\'')
+        },
+    }
+    push_error(mut out, message)
+}

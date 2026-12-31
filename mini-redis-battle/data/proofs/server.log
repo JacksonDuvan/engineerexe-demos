@@ -1,0 +1,1227 @@
+INFO: Analyzed target //server:server (1 packages loaded, 14 targets configured).
+ERROR: ~/proof-demo/server/BUILD.bazel:2:14: Checking the theorem of //server:server failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //server:server) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name server --output bazel-out/k8-fastbuild/bin/server/server.theorem --threads 12 --logic-hashes ... (remaining 111 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `command-parse_set` has goals that its tactic doesn't prove
+   --> server/src/command.rt:203:1
+    |
+203 | fn parse_set<'a>(request: Args<'a>) -> Result<Command<'a>, CommandError<'a>> {
+    | ^
+    -- the contract of `command-parse_set-closure-1-FnOnce-call_once`, from its body:
+      this-call : ThisCall
+      args : { self : command-parse_set-closure-1-Value (RefValue command-Unit-Value); parameter-1 : TupleOf (cons (TupleOf (cons command-Unit-Value (cons (slice-RefSlice-Value ℕ) nil))) nil); }
+      requires : ⟦pre self arguments⟧ where self = args.self, arguments = args.parameter-1
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { parameter-1-field-0-field-1-length : (2 * (length args.parameter-1.1.now)) < (address_space target); parameter-1-field-0-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.parameter-1.1.now; }
+      eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = args.parameter-1.0; }, other = { now = args.self.unit.now; }, result = eq.result; }; }
+    returns, line 217 : eq.result
+    -- the goals of `command-parse_set`:
+    given loop-index : command-parse_set-loop-index → Type κ
+      -- command-parse_set-loop-index is { this-call : ThisCall; args : { request : resp-Args-Value; }; request : resp-Args-Value; condition : command-Condition-Value; condition-initial : command-Condition-Value; time : option-Option-Value (TupleOf (cons command-Unit-Value (cons (slice-RefSlice-Value ℕ) nil))); time-initial : option-Option-Value (TupleOf (cons command-Unit-Value (cons (slice-RefSlice-Value ℕ) nil))); index : ℕ; index-initial : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { request : resp-Args-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { request-request-length : (2 * (length args.request.request.now)) < (address_space target); request-request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.request.now; request-spans-length : (length args.request.spans.now) < (address_space target); request-spans-items-start : EachItem resp-Span-Value (λ item. item.start < (address_space target)) args.request.spans.now; request-spans-items-end : EachItem resp-Span-Value (λ item. item.end < (address_space target)) args.request.spans.now; }
+      loop-index : { condition : command-Condition-Value; time : option-Option-Value (TupleOf (cons command-Unit-Value (cons (slice-RefSlice-Value ℕ) nil))); index : ℕ; invariant : ⊤; }
+      ranges-loop-index : { time-variants : { Some : (this-field-0 : TupleOf (cons command-Unit-Value (cons (slice-RefSlice-Value ℕ) nil))) → (loop-index.time ≡ option-Option-make-Some (TupleOf (cons command-Unit-Value (cons (slice-RefSlice-Value ℕ) nil))) this-field-0) → BothFacts ((2 * (length this-field-0.1.now)) < (address_space target)) (EachItem ℕ (λ item. item < (2 ^ 8)) this-field-0.1.now); }; index : loop-index.index < (address_space target); }
+      len : { result : ℕ; range : len.result < (address_space target); }
+      loop-index-test : { is : loop-index.index < len.result; }
+      at-option : { result : slice-RefSlice-Value ℕ; range-length : (2 * (length at-option.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) at-option.result.now; }
+      index : { result : ℕ; is : index.result ≡ loop-index.index + 1; range : index.result < (address_space target); }
+      eq_ignore_ascii_case : { result : Bool; ensures : { value : ⟦result ≡ true ↔ specs.str.SameButCase self.now other.now⟧ where self = at-option.result, other = { now = (&command-parse_set-string-0).now; }, result = eq_ignore_ascii_case.result; }; }
+      not-then-eq_ignore_ascii_case : { branch :
+      | inl way
+        if-eq_ignore_ascii_case : { is : eq_ignore_ascii_case.result ≡ false; }
+      | inr way
+        if-eq_ignore_ascii_case : { is : eq_ignore_ascii_case.result ≡ true; }
+        eq : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = loop-index.condition; }, other = { now = command-Condition-make-IfPresent; }, result = eq.result; }; }
+        if-not-eq : { is : eq.result ≡ true; }
+      }
+      eq_ignore_ascii_case-else-eq_ignore_ascii_case : { result : Bool; ensures : { value : ⟦result ≡ true ↔ specs.str.SameButCase self.now other.now⟧ where self = at-option.result, other = { now = (&command-parse_set-string-1).now; }, result = eq_ignore_ascii_case-else-eq_ignore_ascii_case.result; }; }
+      not-then-eq_ignore_ascii_case-else-eq_ignore_ascii_case : { branch :
+      | inl way
+        if-eq_ignore_ascii_case-else-eq_ignore_ascii_case : { is : eq_ignore_ascii_case-else-eq_ignore_ascii_case.result ≡ false; }
+      | inr way
+        if-eq_ignore_ascii_case-else-eq_ignore_ascii_case : { is : eq_ignore_ascii_case-else-eq_ignore_ascii_case.result ≡ true; }
+        eq-then-eq_ignore_ascii_case : { result : Bool; ensures : { value : ⟦result ≡ eq self.now other.now⟧ where self = { now = loop-index.condition; }, other = { now = command-Condition-make-IfAbsent; }, result = eq-then-eq_ignore_ascii_case.result; }; }
+        if-not-eq-then-eq_ignore_ascii_case : { is : eq-then-eq_ignore_ascii_case.result ≡ true; }
+      }
+      parse_unit : { result : option-Option-Value command-Unit-Value; }
+      ok_or-unit : { result : result-Result-Value command-Unit-Value command-CommandError-Value; ensures : { value : ⟦result ≡ elim self [ Some value ↦ Ok value | None ↦ Err error ]⟧ where self = parse_unit.result, error = command-CommandError-make-Syntax, result = ok_or-unit.result; }; }
+      in_ok-unit : { field-0 : command-Unit-Value; is : ok_or-unit.result ≡ result-Result-make-Ok command-Unit-Value command-CommandError-Value in_ok-unit.field-0; }
+      is_none_or-is_only_unit : { result : Bool; ensures : { value : ⟦elim self [ | Some value ↦ F-FnOnce.post f value result | None ↦ (result ≡ true) × F-Drop.dropped f ]⟧ where self = loop-index.time, f = { unit = { now = in_ok-unit.field-0; }; }, result = is_none_or-is_only_unit.result; }; }
+      if-not-is_only_unit : { is : is_none_or-is_only_unit.result ≡ true; }
+      len-else-not-is_only_unit : { result : ℕ; range : len-else-not-is_only_unit.result < (address_space target); }
+      if-index-len : { is : ¬ (index.result ≡ len-else-not-is_only_unit.result); }
+      at : { result : slice-RefSlice-Value ℕ; range-length; range-items; }
+    goal overflow_add-index-else-eq_ignore_ascii_case, line 222 : (index.result + 1) < (address_space target)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use command-parse_set-given
+      abbrev pub command-parse_set {𝓁} : command-parse_set-given {𝓁, _}
+      command-parse_set = record { loop-index = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use command-parse_set-overflow_add-index-else-eq_ignore_ascii_case-goal
+      pub command-parse_set-overflow_add-index-else-eq_ignore_ascii_case {𝓁} : command-parse_set-overflow_add-index-else-eq_ignore_ascii_case-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      command-parse_set-overflow_add-index-else-eq_ignore_ascii_case known = grind_qf
+
+error: `epoll-impl-Epoll-new` has goals that its tactic doesn't prove
+  --> server/src/epoll.rt:27:5
+   |
+27 |     pub fn new() -> io::Result<Epoll> {
+   |     ^
+      this-call : ThisCall
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      epoll_create1 : { result : ℤ; ensures : { value : ⟦specs.linux.Made (specs.linux.request "epoll_create1" [ number_1 ] []) [] result⟧ where number_1 = 524288, result = epoll_create1.result; }; range : InRange (sort_of target ty_isize) epoll_create1.result; }
+      check : { result : result-Result-Value ℕ io-error-Error-Value; range-variants : { Ok : (this-field-0 : ℕ) → (check.result ≡ result-Result-make-Ok ℕ io-error-Error-Value this-field-0) → this-field-0 < (address_space target); }; }
+      in_ok-check : { field-0 : ℕ; is : check.result ≡ result-Result-make-Ok ℕ io-error-Error-Value in_ok-check.field-0; }
+      ranges-value-field-0 : { value : in_ok-check.field-0 < (address_space target); }
+    goal cast-descriptor, line 28 : in_ok-check.field-0 < (2 ^ 32)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use epoll-impl-Epoll-new-cast-descriptor-goal
+      pub epoll-impl-Epoll-new-cast-descriptor {𝓁} : epoll-impl-Epoll-new-cast-descriptor-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      epoll-impl-Epoll-new-cast-descriptor known = grind_qf
+
+error: `epoll-impl-Epoll-wait` has goals that its tactic doesn't prove
+  --> server/src/epoll.rt:48:5
+   |
+48 |     pub fn wait(&mut self, timeout_millis: Option<u32>) -> io::Result<usize> {
+   |     ^
+      this-call : ThisCall
+      args : { self : MutValue epoll-Epoll-Value; timeout_millis : option-Option-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-descriptor : args.self.old.descriptor < (2 ^ 32); self-buffer-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.buffer; timeout_millis-variants : { Some : (this-field-0 : ℕ) → (args.timeout_millis ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 32); }; }
+      unwrap_or-timeout : { result : ℕ; ensures : ⟦chooses : result ≡ elim self [ Some value ↦ value | None ↦ default ]; drops_unused : (value : T) → self ≡ Some value → T-Drop.dropped default⟧ where self = args.timeout_millis, default = 4294967295, result = unwrap_or-timeout.result; range : unwrap_or-timeout.result < (2 ^ 32); }
+      borrow-as_mut_slice : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      as_mut_slice : { result : slice-MutSlice-Value ℕ; ensures : ⟦before : result.old ≡ self.old; after : self.new ≡ result.new⟧ where self = { old = args.self.old.buffer; new = borrow-as_mut_slice.new; }, result = as_mut_slice.result; range-last_length : length as_mut_slice.result.new ≡ length as_mut_slice.result.old; range-length : (2 * (length as_mut_slice.result.old)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) as_mut_slice.result.old; }
+      borrow : { new : List ℕ; length : length borrow.new ≡ length as_mut_slice.result.old; }
+    goal epoll_wait-answer-requires-clause-buffer_2, line 51 : ⟦length buffer_2.old ≡ number_3 * 12⟧ where buffer_2 = { old = as_mut_slice.result.old; new = borrow.new; }, number_3 = 1024
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use epoll-impl-Epoll-wait-epoll_wait-answer-requires-clause-buffer_2-goal
+      pub epoll-impl-Epoll-wait-epoll_wait-answer-requires-clause-buffer_2 {𝓁} : epoll-impl-Epoll-wait-epoll_wait-answer-requires-clause-buffer_2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      epoll-impl-Epoll-wait-epoll_wait-answer-requires-clause-buffer_2 known = grind_qf
+
+error: `epoll-impl-Epoll-event` has goals that its tactic doesn't prove
+  --> server/src/epoll.rt:59:5
+   |
+59 |     pub fn event(&self, index: usize) -> u32 {
+   |     ^
+      this-call : ThisCall
+      args : { self : RefValue epoll-Epoll-Value; index : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-descriptor : args.self.now.descriptor < (2 ^ 32); self-buffer-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.now.buffer; index : args.index < (address_space target); }
+    goal overflow_mul-token, line 60 : (args.index * 12) < (address_space target)
+    goal overflow_add-token, line 60 : ((args.index * 12) + 4) < (address_space target)
+      token : { result : ℕ; is : token.result ≡ (args.index * 12) + 4; range : token.result < (address_space target); }
+      deref : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.self.now.buffer; }, result = deref.result; }; range-length : (2 * (length deref.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) deref.result.now; }
+    goal in_bounds-value, line 62 : token.result < (length deref.result.now)
+      element-value : { value : ℕ; is : get_elem? deref.result.now token.result ≡ Some element-value.value; }
+      ranges-value : { value : element-value.value < (2 ^ 8); }
+      deref-2 : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.self.now.buffer; }, result = deref-2.result; }; range-length; range-items; }
+    goal in_bounds-value-2, line 63 : (token.result + 1) < (length deref-2.result.now)
+      element-value-2 : { value : ℕ; is : get_elem? deref-2.result.now (token.result + 1) ≡ Some element-value-2.value; }
+      ranges-value-2 : { value : element-value-2.value < (2 ^ 8); }
+      deref-3 : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.self.now.buffer; }, result = deref-3.result; }; range-length; range-items; }
+    goal in_bounds-value-3, line 64 : (token.result + 2) < (length deref-3.result.now)
+      element-value-3 : { value : ℕ; is : get_elem? deref-3.result.now (token.result + 2) ≡ Some element-value-3.value; }
+      ranges-value-3 : { value : element-value-3.value < (2 ^ 8); }
+      deref-4 : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.self.now.buffer; }, result = deref-4.result; }; range-length; range-items; }
+    goal in_bounds-value-4, line 61 : (token.result + 3) < (length deref-4.result.now)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use epoll-impl-Epoll-event-overflow_mul-token-goal
+      pub epoll-impl-Epoll-event-overflow_mul-token {𝓁} : epoll-impl-Epoll-event-overflow_mul-token-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      epoll-impl-Epoll-event-overflow_mul-token known = grind_qf
+
+error: `epoll-check` has goals that its tactic doesn't prove
+  --> server/src/epoll.rt:77:1
+   |
+77 | fn check(answer: isize) -> io::Result<usize> {
+   | ^
+      this-call : ThisCall
+      args : { answer : ℤ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { answer : InRange (sort_of target ty_isize) args.answer; }
+      if-answer-lt0 : { is : args.answer <ℤ (pos 0); }
+    goal overflow_neg-result, line 79 : (on_one op_neg (sort_of target ty_isize) args.answer).Defined
+    goal cast-result, line 79 : InRange (int_sort i32) (neg_ℤ args.answer)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use epoll-check-overflow_neg-result-goal
+      pub epoll-check-overflow_neg-result {𝓁} : epoll-check-overflow_neg-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      epoll-check-overflow_neg-result known = grind_qf
+
+error: `integer-parse` has goals that its tactic doesn't prove
+ --> server/src/integer.rt:6:1
+  |
+6 | pub fn parse(text: &[u8]) -> Option<i64> {
+  | ^
+    given loop-digit : integer-parse-loop-digit → Type κ
+      -- integer-parse-loop-digit is { this-call : ThisCall; args : { text : slice-RefSlice-Value ℕ; }; text : slice-RefSlice-Value ℕ; is_negative : Bool; digits : slice-RefSlice-Value ℕ; rest : slice-RefSlice-Value ℕ; magnitude : ℕ; magnitude-initial : ℕ; digit-iterator : slice-iter-Iter-Value ℕ; digit-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { text : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { text-length : (2 * (length args.text.now)) < (address_space target); text-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.text.now; }
+      split_first : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = args.text, result = split_first.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) → (split_first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) this-field-0) → BothFacts (this-field-0.0.now < (2 ^ 8)) (BothFacts ((2 * (length this-field-0.1.now)) < (address_space target)) (EachItem ℕ (λ item. item < (2 ^ 8)) this-field-0.1.now)); }; }
+      after-match-split_first : { value-field-0 : Bool; value-field-1 : slice-RefSlice-Value ℕ; branch :
+      | inl way
+        in-Some : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some.field-0; }
+        ranges-value-field-0-field-0 : { value : in-Some.field-0.0.now < (2 ^ 8); }
+        if-split_first-eq45 : { is : in-Some.field-0.0.now ≡ 45; }
+        ranges-rest : { rest-length : (2 * (length in-Some.field-0.1.now)) < (address_space target); rest-items : EachItem ℕ (λ item. item < (2 ^ 8)) in-Some.field-0.1.now; }
+        value-field-0-is : after-match-split_first.value-field-0 ≡ true
+        value-field-1-is : after-match-split_first.value-field-1 ≡ in-Some.field-0.1
+      | inr way
+        not-in-Some : { branch :
+        | inl way
+          in-None : { is : split_first.result ≡ option-Option-make-None (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); }
+        | inr way
+          in-Some : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in-Some.field-0; }
+          ranges-value-field-0-field-0 : { value : in-Some.field-0.0.now < (2 ^ 8); }
+          if-split_first-eq45 : { is : ¬ (in-Some.field-0.0.now ≡ 45); }
+        }
+        value-field-0-is : after-match-split_first.value-field-0 ≡ false
+        value-field-1-is : after-match-split_first.value-field-1 ≡ args.text
+      }
+      ranges-digits : { digits-length : (2 * (length after-match-split_first.value-field-1.now)) < (address_space target); digits-items : EachItem ℕ (λ item. item < (2 ^ 8)) after-match-split_first.value-field-1.now; }
+      split_first-first : { result : option-Option-Value (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. self.now ≡ it.0.now ∷ it.1.now) result⟧ where self = after-match-split_first.value-field-1, result = split_first-first.result; }; range-variants; }
+      in_ok-first : { field-0 : TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil)); is : split_first-first.result ≡ option-Option-make-Some (TupleOf (cons (RefValue ℕ) (cons (slice-RefSlice-Value ℕ) nil))) in_ok-first.field-0; }
+      ranges-value-field-0 : { value-field-0 : in_ok-first.field-0.0.now < (2 ^ 8); value-field-1-length : (2 * (length in_ok-first.field-0.1.now)) < (address_space target); value-field-1-items : EachItem ℕ (λ item. item < (2 ^ 8)) in_ok-first.field-0.1.now; }
+      if-first-eq48 : { is : ¬ (in_ok-first.field-0.0.now ≡ 48); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = after-match-split_first.value-field-1, result = len.result; }; range : len.result < (address_space target); }
+      if-len-gt19 : { is : len.result ≤ 19; }
+      into_iter : { result : slice-iter-Iter-Value ℕ; ensures : { value : ⟦into_iter_gives self result⟧ where self = after-match-split_first.value-field-1, result = into_iter.result; }; }
+      loop-digit : { magnitude : ℕ; digit-iterator : slice-iter-Iter-Value ℕ; invariant : ⊤; }
+      ranges-loop-digit : { magnitude : loop-digit.magnitude < (2 ^ 64); }
+      borrow-next : { new : slice-iter-Iter-Value ℕ; }
+      next : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-digit.digit-iterator; new = borrow-next.new; }, result = next.result; }; range-variants; }
+      in-Some-next : { field-0 : RefValue ℕ; is : next.result ≡ option-Option-make-Some (RefValue ℕ) in-Some-next.field-0; }
+      ranges-digit : { digit : in-Some-next.field-0.now < (2 ^ 8); }
+      if-digit-lt48 : { is : 48 ≤ in-Some-next.field-0.now; }
+      if-digit-gt57 : { is : in-Some-next.field-0.now ≤ 57; }
+    goal overflow_mul-magnitude, line 24 : (loop-digit.magnitude * 10) < (2 ^ 64)
+    goal overflow_add-magnitude, line 24 : ((loop-digit.magnitude * 10) + (in-Some-next.field-0.now - 48)) < (2 ^ 64)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use integer-parse-given
+      abbrev pub integer-parse {𝓁} : integer-parse-given {𝓁, _}
+      integer-parse = record { loop-digit = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use integer-parse-overflow_mul-magnitude-goal
+      pub integer-parse-overflow_mul-magnitude {𝓁} : integer-parse-overflow_mul-magnitude-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      integer-parse-overflow_mul-magnitude known = grind_qf
+
+error: `integer-append` has goals that its tactic doesn't prove
+  --> server/src/integer.rt:34:1
+   |
+34 | pub fn append(target: &mut Vec<u8>, value: i64) {
+   | ^
+    given loop-rest : integer-append-loop-rest → Type κ
+      -- integer-append-loop-rest is { this-call : ThisCall; args : { target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); value : ℤ; }; target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); value : ℤ; digits : List ℕ; digits-initial : List ℕ; start : ℕ; start-initial : ℕ; rest : ℕ; rest-initial : ℕ; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); value : ℤ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { target-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.target.old; value : InRange (int_sort i64) args.value; }
+      unsigned_abs-rest : { result : ℕ; ensures : { value : ⟦result ≡ specs.int.magnitude self⟧ where self = args.value, result = unsigned_abs-rest.result; }; range : unsigned_abs-rest.result < (2 ^ 64); }
+      loop-rest : { digits : List ℕ; start : ℕ; rest : ℕ; invariant : ⊤; }
+      ranges-loop-rest : { digits-length : length loop-rest.digits ≡ 19; digits-items : EachItem ℕ (λ item. item < (2 ^ 8)) loop-rest.digits; start : loop-rest.start < (address_space target); rest : loop-rest.rest < (2 ^ 64); }
+    goal overflow_sub-start, line 39 : 1 ≤ loop-rest.start
+      start : { result : ℕ; is : start.result ≡ loop-rest.start - 1; range : start.result < (address_space target); }
+    goal in_bounds-digits, line 40 : start.result < 19
+      element-digits : { value : ℕ; is : get_elem? loop-rest.digits start.result ≡ Some element-digits.value; }
+      rest : { result : ℕ; is : rest.result ≡ loop-rest.rest / 10; range : rest.result < (2 ^ 64); }
+      if-rest-eq0 : { is : rest.result ≡ 0; }
+      if-value-lt0 : { target : vec-Vec-Value ℕ alloc-Global-Value; branch :
+      | inl way
+        if-value-lt0 : { is : args.value <ℤ (pos 0); }
+        borrow-push : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+        push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = args.target.old; new = borrow-push.new; }, value = 45; }; }
+        ranges-returned-target : { target-facts; }
+        target-is : if-value-lt0.target ≡ borrow-push.new
+      | inr way
+        if-value-lt0 : { is : (pos 0) ≤ℤ args.value; }
+        target-is : if-value-lt0.target ≡ args.target.old
+      }
+      ranges-if-value-lt0 : { target-facts; }
+    goal index-requires, line 49 : ⟦fits self slice⟧ where self = { start = start.result; }, slice = { now = set loop-rest.digits start.result (48 + (loop-rest.rest % 10)); }
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use integer-append-given
+      abbrev pub integer-append {𝓁} : integer-append-given {𝓁, _}
+      integer-append = record { loop-rest = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use integer-append-overflow_sub-start-goal
+      pub integer-append-overflow_sub-start {𝓁} : integer-append-overflow_sub-start-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      integer-append-overflow_sub-start known = grind_qf
+
+error: `journal-replay` has goals that its tactic doesn't prove
+  --> server/src/journal.rt:86:1
+   |
+86 | fn replay(file: &mut File, store: &mut Store) -> io::Result<(u64, u64)> {
+   | ^
+    given loop-count : (journal-replay-loop-count generics) → Type κ
+    given loop-requests : (journal-replay-loop-requests generics) → Type κ
+      -- journal-replay-loop-count generics is { this-call : ThisCall; args : { file : MutValue fs-file-File-Value; store : MutValue store-Store-Value; }; file : MutValue fs-file-File-Value; file-initial : MutValue fs-file-File-Value; store : MutValue store-Store-Value; store-initial : MutValue store-Store-Value; requests : resp-Requests-Value; requests-initial : resp-Requests-Value; chunk : vec-Vec-Value ℕ alloc-Global-Value; chunk-initial : vec-Vec-Value ℕ alloc-Global-Value; total : ℕ; total-initial : ℕ; log : log-Log-Value; log-initial : log-Log-Value; replies : vec-Vec-Value ℕ alloc-Global-Value; replies-initial : vec-Vec-Value ℕ alloc-Global-Value; target : Target; }
+      -- journal-replay-loop-requests generics is { this-call : ThisCall; args : { file : MutValue fs-file-File-Value; store : MutValue store-Store-Value; }; file : MutValue fs-file-File-Value; store : MutValue store-Store-Value; store-initial : MutValue store-Store-Value; requests : resp-Requests-Value; requests-initial : resp-Requests-Value; chunk : vec-Vec-Value ℕ alloc-Global-Value; total : ℕ; log : log-Log-Value; log-initial : log-Log-Value; replies : vec-Vec-Value ℕ alloc-Global-Value; replies-initial : vec-Vec-Value ℕ alloc-Global-Value; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { file : MutValue fs-file-File-Value; store : MutValue store-Store-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      new-requests : { result : resp-Requests-Value; range-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) new-requests.result.bytes; range-start : new-requests.result.start < (address_space target); range-parser-position : new-requests.result.parser.position < (address_space target); range-parser-missing-variants : { Some : (this-field-0 : ℕ) → (new-requests.result.parser.missing ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; range-parser-spans-facts : vec-Vec-facts resp-Span-Value alloc-Global-Value target (λ item. BothFacts (item.start < (address_space target)) (item.end < (address_space target))) (λ item. NoFact) new-requests.result.parser.spans; }
+      vec!from_zero-chunk : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = 0, len = 1048576, result = vec!from_zero-chunk.result; range-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) vec!from_zero-chunk.result; }
+      new-log : { result : log-Log-Value; range-bytes-facts; }
+      new-replies : { result : vec-Vec-Value ℕ alloc-Global-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-replies.result; }; range-facts; }
+      loop-count : { file : fs-file-File-Value; store : store-Store-Value; requests : resp-Requests-Value; chunk : vec-Vec-Value ℕ alloc-Global-Value; total : ℕ; log : log-Log-Value; replies : vec-Vec-Value ℕ alloc-Global-Value; invariant : ⊤; }
+      ranges-loop-count : { requests-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) loop-count.requests.bytes; requests-start : loop-count.requests.start < (address_space target); requests-parser-position : loop-count.requests.parser.position < (address_space target); requests-parser-missing-variants : { Some : (this-field-0 : ℕ) → (loop-count.requests.parser.missing ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; requests-parser-spans-facts : vec-Vec-facts resp-Span-Value alloc-Global-Value target (λ item. BothFacts (item.start < (address_space target)) (item.end < (address_space target))) (λ item. NoFact) loop-count.requests.parser.spans; chunk-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) loop-count.chunk; total : loop-count.total < (2 ^ 64); log-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) loop-count.log.bytes; replies-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) loop-count.replies; }
+      borrow-as_mut_slice : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      as_mut_slice : { result : slice-MutSlice-Value ℕ; ensures : ⟦before : result.old ≡ self.old; after : self.new ≡ result.new⟧ where self = { old = loop-count.chunk; new = borrow-as_mut_slice.new; }, result = as_mut_slice.result; range-last_length : length as_mut_slice.result.new ≡ length as_mut_slice.result.old; range-length : (2 * (length as_mut_slice.result.old)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) as_mut_slice.result.old; }
+      borrow : { new : List ℕ; length : length borrow.new ≡ length as_mut_slice.result.old; }
+      borrow-read : { new : fs-file-File-Value; }
+      read-count : { result : result-Result-Value ℕ io-error-Error-Value; ensures : { value : ⟦read_gives self.old buffer.old buffer.new result self.new⟧ where self = { old = loop-count.file; new = borrow-read.new; }, buffer = { old = as_mut_slice.result.old; new = borrow.new; }, result = read-count.result; }; range-variants : { Ok : (this-field-0 : ℕ) → (read-count.result ≡ result-Result-make-Ok ℕ io-error-Error-Value this-field-0) → this-field-0 < (address_space target); }; }
+      ranges-returned-value : { value-length : (2 * (length borrow.new)) < (address_space target); value-items : EachItem ℕ (λ item. item < (2 ^ 8)) borrow.new; }
+      end-value : as_mut_slice.result.new ≡ borrow.new
+      ranges-returned-chunk : { chunk-facts; }
+      in_ok-count : { field-0 : ℕ; is : read-count.result ≡ result-Result-make-Ok ℕ io-error-Error-Value in_ok-count.field-0; }
+      ranges-value-field-0 : { value : in_ok-count.field-0 < (address_space target); }
+      if-count-eq0 : { is : in_ok-count.field-0 ≡ 0; }
+      pending : { result : ℕ; range : pending.result < (address_space target); }
+    goal overflow_sub-result, line 96 : pending.result ≤ loop-count.total
+      -- no longer known: if-count-eq0, pending
+      if-count-eq0 : { is : ¬ (in_ok-count.field-0 ≡ 0); }
+    goal overflow_add-total, line 98 : (loop-count.total + in_ok-count.field-0) < (2 ^ 64)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use journal-replay-given
+      from Rattle.std.contracts use collections-vec_deque-VecDeque-read-Hidden
+      from Rattle.std.contracts use collections-hash_map-map-HashMap-read-Hidden
+      abbrev pub journal-replay {𝓁} : ⦃the-collections-vec_deque-VecDeque-read : collections-vec_deque-VecDeque-read-Hidden {𝓁}⦄ → ⦃the-collections-hash_map-map-HashMap-read : collections-hash_map-map-HashMap-read-Hidden {𝓁}⦄ → (generics : _) → journal-replay-given {𝓁, _} generics
+      journal-replay generics = record { loop-count = ..; loop-requests = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use journal-replay-overflow_sub-result-goal
+      from Rattle.std.contracts use collections-vec_deque-VecDeque-read-Hidden
+      from Rattle.std.contracts use collections-hash_map-map-HashMap-read-Hidden
+      pub journal-replay-overflow_sub-result {𝓁} : ⦃the-collections-vec_deque-VecDeque-read : collections-vec_deque-VecDeque-read-Hidden {𝓁}⦄ → ⦃the-collections-hash_map-map-HashMap-read : collections-hash_map-map-HashMap-read-Hidden {𝓁}⦄ → journal-replay-overflow_sub-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      journal-replay-overflow_sub-result generics known = grind_qf
+
+error: `log-impl-Log-record_with` has goals that its tactic doesn't prove
+  --> server/src/log.rt:29:5
+   |
+29 |     pub fn record_with(&mut self, command: &[&[u8]], rest: Args<'_>) {
+   |     ^
+    given loop-part : log-impl-Log-record_with-loop-part → Type κ
+    given loop-index : log-impl-Log-record_with-loop-index → Type κ
+      -- log-impl-Log-record_with-loop-part is { this-call : ThisCall; args : { self : MutValue log-Log-Value; command : slice-RefSlice-Value (slice-RefSlice-Value ℕ); rest : resp-Args-Value; }; self : MutValue log-Log-Value; self-initial : MutValue log-Log-Value; command : slice-RefSlice-Value (slice-RefSlice-Value ℕ); rest : resp-Args-Value; part-iterator : slice-iter-Iter-Value (slice-RefSlice-Value ℕ); part-iterator-initial : slice-iter-Iter-Value (slice-RefSlice-Value ℕ); target : Target; }
+      -- log-impl-Log-record_with-loop-index is { this-call : ThisCall; args : { self : MutValue log-Log-Value; command : slice-RefSlice-Value (slice-RefSlice-Value ℕ); rest : resp-Args-Value; }; self : MutValue log-Log-Value; self-initial : MutValue log-Log-Value; command : slice-RefSlice-Value (slice-RefSlice-Value ℕ); rest : resp-Args-Value; index : ℕ; index-initial : ℕ; index-end : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { self : MutValue log-Log-Value; command : slice-RefSlice-Value (slice-RefSlice-Value ℕ); rest : resp-Args-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.bytes; command-length : (length args.command.now) < (address_space target); command-items-length : EachItem (slice-RefSlice-Value ℕ) (λ item. (2 * (length item.now)) < (address_space target)) args.command.now; command-items-items : EachItem (slice-RefSlice-Value ℕ) (λ item. EachItem ℕ (λ item. item < (2 ^ 8)) item.now) args.command.now; rest-request-length : (2 * (length args.rest.request.now)) < (address_space target); rest-request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.rest.request.now; rest-spans-length : (length args.rest.spans.now) < (address_space target); rest-spans-items-start : EachItem resp-Span-Value (λ item. item.start < (address_space target)) args.rest.spans.now; rest-spans-items-end : EachItem resp-Span-Value (λ item. item.end < (address_space target)) args.rest.spans.now; }
+      if-not-is_on : { is : args.self.old.is_on ≡ true; }
+      borrow-array : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.command, result = len.result; }; range : len.result < (address_space target); }
+      len-2 : { result : ℕ; range : len-2.result < (address_space target); }
+    goal overflow_add-len, line 33 : (len.result + len-2.result) < (address_space target)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use log-impl-Log-record_with-given
+      abbrev pub log-impl-Log-record_with {𝓁} : log-impl-Log-record_with-given {𝓁, _}
+      log-impl-Log-record_with = record { loop-part = ..; loop-index = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use log-impl-Log-record_with-overflow_add-len-goal
+      pub log-impl-Log-record_with-overflow_add-len {𝓁} : log-impl-Log-record_with-overflow_add-len-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      log-impl-Log-record_with-overflow_add-len known = grind_qf
+
+error: `reply-count` has goals that its tactic doesn't prove
+  --> server/src/reply.rt:23:1
+   |
+23 | pub fn count(target: &mut Vec<u8>, value: usize) {
+   | ^
+      this-call : ThisCall
+      args : { target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); value : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { target-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.target.old; value : args.value < (address_space target); }
+    goal cast-value, line 24 : InRange (int_sort i64) (pos args.value)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use reply-count-cast-value-goal
+      pub reply-count-cast-value {𝓁} : reply-count-cast-value-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      reply-count-cast-value known = grind_qf
+
+error: `reply-array` has goals that its tactic doesn't prove
+  --> server/src/reply.rt:27:1
+   |
+27 | pub fn array(target: &mut Vec<u8>, len: usize) {
+   | ^
+      this-call : ThisCall
+      args : { target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); len : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { target-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.target.old; len : args.len < (address_space target); }
+    goal cast-len, line 28 : InRange (int_sort i64) (pos args.len)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use reply-array-cast-len-goal
+      pub reply-array-cast-len {𝓁} : reply-array-cast-len-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      reply-array-cast-len known = grind_qf
+
+error: `reply-unknown_command` has goals that its tactic doesn't prove
+   --> server/src/reply.rt:110:1
+    |
+110 | fn unknown_command(target: &mut Vec<u8>, request: Args<'_>) {
+    | ^
+    given loop-index : reply-unknown_command-loop-index → Type κ
+      -- reply-unknown_command-loop-index is { this-call : ThisCall; args : { target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); request : resp-Args-Value; }; target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); target-initial : MutValue (vec-Vec-Value ℕ alloc-Global-Value); request : resp-Args-Value; start : ℕ; index : ℕ; index-initial : ℕ; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { target : MutValue (vec-Vec-Value ℕ alloc-Global-Value); request : resp-Args-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { target-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.target.old; request-request-length : (2 * (length args.request.request.now)) < (address_space target); request-request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.request.request.now; request-spans-length : (length args.request.spans.now) < (address_space target); request-spans-items-start : EachItem resp-Span-Value (λ item. item.start < (address_space target)) args.request.spans.now; request-spans-items-end : EachItem resp-Span-Value (λ item. item.end < (address_space target)) args.request.spans.now; }
+      borrow-extend_from_slice : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      extend_from_slice : { result : ⊤; ensures : { value : ⟦specs.clone.Appends T-Clone.is_clone self.old other.now self.new⟧ where self = { old = args.target.old; new = borrow-extend_from_slice.new; }, other = { now = (&reply-unknown_command-string-0).now; }; }; }
+      ranges-returned-target : { target-facts; }
+      at : { result : slice-RefSlice-Value ℕ; range-length : (2 * (length at.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) at.result.now; }
+      borrow-quote : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      quote : { result : ⊤; }
+      ranges-returned-target-2 : { target-facts; }
+      borrow-extend_from_slice-2 : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      extend_from_slice-2 : { result : ⊤; ensures : { value : ⟦specs.clone.Appends T-Clone.is_clone self.old other.now self.new⟧ where self = { old = borrow-quote.new; new = borrow-extend_from_slice-2.new; }, other = { now = (&reply-unknown_command-string-1).now; }; }; }
+      ranges-returned-target-3 : { target-facts; }
+      len-start : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = borrow-extend_from_slice-2.new; }, result = len-start.result; }; range : len-start.result < (address_space target); }
+      loop-index : { target : vec-Vec-Value ℕ alloc-Global-Value; index : ℕ; invariant : ⊤; }
+      ranges-loop-index : { target-facts; index : loop-index.index < (address_space target); }
+      len : { result : ℕ; range : len.result < (address_space target); }
+      if-index-len : { is : loop-index.index < len.result; }
+      len-then-index-len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = loop-index.target; }, result = len-then-index-len.result; }; range : len-then-index-len.result < (address_space target); }
+    goal overflow_sub-len, line 117 : len-start.result ≤ len-then-index-len.result
+      if-len-lt128 : { is : (len-then-index-len.result - len-start.result) < 128; }
+      len-then-len-lt128 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = loop-index.target; }, result = len-then-len-lt128.result; }; range : len-then-len-lt128.result < (address_space target); }
+    goal overflow_sub-room, line 118 : len-start.result ≤ len-then-len-lt128.result
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use reply-unknown_command-given
+      abbrev pub reply-unknown_command {𝓁} : reply-unknown_command-given {𝓁, _}
+      reply-unknown_command = record { loop-index = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use reply-unknown_command-overflow_sub-len-goal
+      pub reply-unknown_command-overflow_sub-len {𝓁} : reply-unknown_command-overflow_sub-len-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      reply-unknown_command-overflow_sub-len known = grind_qf
+
+error: `resp-impl-Args-a-at` has goals that its tactic doesn't prove
+  --> server/src/resp.rt:56:5
+   |
+56 |     pub fn at(self, index: usize) -> &'a [u8] {
+   |     ^
+      this-call : ThisCall
+      args : { self : resp-Args-Value; index : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-request-length : (2 * (length args.self.request.now)) < (address_space target); self-request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.self.request.now; self-spans-length : (length args.self.spans.now) < (address_space target); self-spans-items-start : EachItem resp-Span-Value (λ item. item.start < (address_space target)) args.self.spans.now; self-spans-items-end : EachItem resp-Span-Value (λ item. item.end < (address_space target)) args.self.spans.now; index : args.index < (address_space target); }
+    goal in_bounds-self-spans, line 57 : args.index < (length args.self.spans.now)
+      element-self-spans : { value : resp-Span-Value; is : get_elem? args.self.spans.now args.index ≡ Some element-self-spans.value; }
+      ranges-span : { span-start : element-self-spans.value.start < (address_space target); span-end : element-self-spans.value.end < (address_space target); }
+    goal index-requires, line 58 : ⟦fits self slice⟧ where self = { start = element-self-spans.value.start; end = element-self-spans.value.end; }, slice = args.self.request
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use resp-impl-Args-a-at-in_bounds-self-spans-goal
+      pub resp-impl-Args-a-at-in_bounds-self-spans {𝓁} : resp-impl-Args-a-at-in_bounds-self-spans-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resp-impl-Args-a-at-in_bounds-self-spans known = grind_qf
+
+error: `resp-impl-Args-a-skip` has goals that its tactic doesn't prove
+  --> server/src/resp.rt:62:5
+   |
+62 |     pub fn skip(self, count: usize) -> Args<'a> {
+   |     ^
+      this-call : ThisCall
+      args : { self : resp-Args-Value; count : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-request-length : (2 * (length args.self.request.now)) < (address_space target); self-request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.self.request.now; self-spans-length : (length args.self.spans.now) < (address_space target); self-spans-items-start : EachItem resp-Span-Value (λ item. item.start < (address_space target)) args.self.spans.now; self-spans-items-end : EachItem resp-Span-Value (λ item. item.end < (address_space target)) args.self.spans.now; count : args.count < (address_space target); }
+    goal index-requires, line 63 : ⟦fits self slice⟧ where self = { start = args.count; }, slice = args.self.spans
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use resp-impl-Args-a-skip-index-requires-goal
+      pub resp-impl-Args-a-skip-index-requires {𝓁} : resp-impl-Args-a-skip-index-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resp-impl-Args-a-skip-index-requires known = grind_qf
+
+error: `resp-impl-RequestParser-advance` has goals that its tactic doesn't prove
+  --> server/src/resp.rt:96:5
+   |
+96 |     fn advance(&mut self, input: &[u8]) -> Result<Progress, ProtocolError> {
+   |     ^
+    given loop-missing : resp-impl-RequestParser-advance-loop-missing → Type κ
+      -- resp-impl-RequestParser-advance-loop-missing is { this-call : ThisCall; args : { self : MutValue resp-RequestParser-Value; input : slice-RefSlice-Value ℕ; }; self : MutValue resp-RequestParser-Value; self-initial : MutValue resp-RequestParser-Value; input : slice-RefSlice-Value ℕ; missing : ℕ; missing-initial : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { self : MutValue resp-RequestParser-Value; input : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-position : args.self.old.position < (address_space target); self-missing-variants : { Some : (this-field-0 : ℕ) → (args.self.old.missing ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; self-spans-facts : vec-Vec-facts resp-Span-Value alloc-Global-Value target (λ item. BothFacts (item.start < (address_space target)) (item.end < (address_space target))) (λ item. NoFact) args.self.old.spans; input-length : (2 * (length args.input.now)) < (address_space target); input-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.input.now; }
+      in-None : { is : args.self.old.missing ≡ option-Option-make-None ℕ; }
+      first-kind : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. specs.slice.HasAt self.now 0 it.now) result⟧ where self = args.input, result = first-kind.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (first-kind.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 8); }; }
+      in-Some-first : { field-0 : RefValue ℕ; is : first-kind.result ≡ option-Option-make-Some (RefValue ℕ) in-Some-first.field-0; }
+      ranges-kind : { kind : in-Some-first.field-0.now < (2 ^ 8); }
+      if-kind-ne42 : { is : in-Some-first.field-0.now ≡ 42; }
+      read_line : { result : result-Result-Value (option-Option-Value resp-Line-Value) resp-ProtocolError-Value; }
+      in_ok-read_line : { field-0 : option-Option-Value resp-Line-Value; is : read_line.result ≡ result-Result-make-Ok (option-Option-Value resp-Line-Value) resp-ProtocolError-Value in_ok-read_line.field-0; }
+      ranges-value-field-0 : { value-variants : { Some : (this-field-0 : resp-Line-Value) → (in_ok-read_line.field-0 ≡ option-Option-make-Some resp-Line-Value this-field-0) → BothFacts ((2 * (length this-field-0.text.now)) < (address_space target)) (BothFacts (EachItem ℕ (λ item. item < (2 ^ 8)) this-field-0.text.now) (this-field-0.next < (address_space target))); }; }
+      in-Some-read_line : { field-0 : resp-Line-Value; is : in_ok-read_line.field-0 ≡ option-Option-make-Some resp-Line-Value in-Some-read_line.field-0; }
+      ranges-value-field-0-2 : { line-text-length : (2 * (length in-Some-read_line.field-0.text.now)) < (address_space target); line-text-items : EachItem ℕ (λ item. item < (2 ^ 8)) in-Some-read_line.field-0.text.now; line-next : in-Some-read_line.field-0.next < (address_space target); }
+      parse : { result : option-Option-Value ℤ; range-variants; }
+      in-Some-parse : { field-0 : ℤ; is : parse.result ≡ option-Option-make-Some ℤ in-Some-parse.field-0; }
+      ranges-value-field-0-3 : { value : InRange (int_sort i64) in-Some-parse.field-0; }
+      if-parse-gt : { is : in-Some-parse.field-0 ≤ℤ (pos 2147483647); }
+      if-count-gt0 : { is : (pos 0) <ℤ in-Some-parse.field-0; }
+      -- no longer known: in-None, first-kind, in-Some-first, ranges-kind, if-kind-ne42, read_line, in_ok-read_line, ranges-value-field-0, in-Some-read_line, ranges-value-field-0-2, parse, in-Some-parse, ranges-value-field-0-3, if-parse-gt, if-count-gt0
+      match-missing : { self-position : ℕ; missing : ℕ; branch :
+      | inl way
+        in-Some : { field-0 : ℕ; is : args.self.old.missing ≡ option-Option-make-Some ℕ in-Some.field-0; }
+        ranges-missing : { missing : in-Some.field-0 < (address_space target); }
+        self-position-is : match-missing.self-position ≡ args.self.old.position
+        missing-is : match-missing.missing ≡ in-Some.field-0
+      | inr way
+        in-None : { is : args.self.old.missing ≡ option-Option-make-None ℕ; }
+        first-kind : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦specs.slice.Gets (0 < length self.now) (λ it. specs.slice.HasAt self.now 0 it.now) result⟧ where self = args.input, result = first-kind.result; }; range-variants; }
+        in-Some-first : { field-0 : RefValue ℕ; is : first-kind.result ≡ option-Option-make-Some (RefValue ℕ) in-Some-first.field-0; }
+        ranges-kind : { kind : in-Some-first.field-0.now < (2 ^ 8); }
+        if-kind-ne42 : { is : in-Some-first.field-0.now ≡ 42; }
+        read_line : { result : result-Result-Value (option-Option-Value resp-Line-Value) resp-ProtocolError-Value; }
+        in_ok-read_line : { field-0 : option-Option-Value resp-Line-Value; is : read_line.result ≡ result-Result-make-Ok (option-Option-Value resp-Line-Value) resp-ProtocolError-Value in_ok-read_line.field-0; }
+        ranges-value-field-0 : { value-variants; }
+        in-Some-read_line : { field-0 : resp-Line-Value; is : in_ok-read_line.field-0 ≡ option-Option-make-Some resp-Line-Value in-Some-read_line.field-0; }
+        ranges-value-field-0-2 : { line-text-length; line-text-items; line-next; }
+        parse : { result : option-Option-Value ℤ; range-variants; }
+        in-Some-parse : { field-0 : ℤ; is : parse.result ≡ option-Option-make-Some ℤ in-Some-parse.field-0; }
+        ranges-value-field-0-3 : { value : InRange (int_sort i64) in-Some-parse.field-0; }
+        if-parse-gt : { is : in-Some-parse.field-0 ≤ℤ (pos 2147483647); }
+        if-count-gt0 : { missing : ℕ; branch :
+        | inl way
+          if-count-gt0 : { is : (pos 0) <ℤ in-Some-parse.field-0; }
+          missing : { result : ℕ; is : missing.result ≡ positive_part in-Some-parse.field-0; range : missing.result < (address_space target); }
+          missing-is : if-count-gt0.missing ≡ missing.result
+        | inr way
+          if-count-gt0 : { is : in-Some-parse.field-0 ≤ℤ (pos 0); }
+          missing-is : if-count-gt0.missing ≡ 0
+        }
+        ranges-if-count-gt0 : { missing : if-count-gt0.missing < (address_space target); }
+        self-position-is : match-missing.self-position ≡ in-Some-read_line.field-0.next
+        missing-is : match-missing.missing ≡ if-count-gt0.missing
+      }
+      ranges-match-missing : { self-position; missing : match-missing.missing < (address_space target); }
+      loop-missing : { self-missing : option-Option-Value ℕ; self-spans : vec-Vec-Value resp-Span-Value alloc-Global-Value; self-position : ℕ; missing : ℕ; invariant : ⊤; }
+      ranges-loop-missing : { self-missing-variants; self-spans-facts; self-position; missing; }
+      loop-missing-test : { is : 0 < loop-missing.missing; }
+      get-kind : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦specs.slice.Gets (I-SliceIndex.fits index self) (I-SliceIndex.picks index self) result⟧ where self = args.input, index = loop-missing.self-position, result = get-kind.result; }; range-variants; }
+      in-Some-get : { field-0 : RefValue ℕ; is : get-kind.result ≡ option-Option-make-Some (RefValue ℕ) in-Some-get.field-0; }
+      ranges-kind : { kind : in-Some-get.field-0.now < (2 ^ 8); }
+      if-kind-ne36 : { is : in-Some-get.field-0.now ≡ 36; }
+      read_line-2 : { result : result-Result-Value (option-Option-Value resp-Line-Value) resp-ProtocolError-Value; }
+      in_ok-read_line-2 : { field-0 : option-Option-Value resp-Line-Value; is : read_line-2.result ≡ result-Result-make-Ok (option-Option-Value resp-Line-Value) resp-ProtocolError-Value in_ok-read_line-2.field-0; }
+      ranges-value-field-0 : { value-variants; }
+      in-Some-read_line-2 : { field-0 : resp-Line-Value; is : in_ok-read_line-2.field-0 ≡ option-Option-make-Some resp-Line-Value in-Some-read_line-2.field-0; }
+      ranges-value-field-0-2 : { line-text-length; line-text-items; line-next; }
+      parse-2 : { result : option-Option-Value ℤ; range-variants; }
+      in-Some-parse-2 : { field-0 : ℤ; is : parse-2.result ≡ option-Option-make-Some ℤ in-Some-parse-2.field-0; }
+      ranges-value-field-0-3 : { value : InRange (int_sort i64) in-Some-parse-2.field-0; }
+      if-parse-ge0 : { is : (pos 0) ≤ℤ in-Some-parse-2.field-0; }
+      if-parse-le : { is : in-Some-parse-2.field-0 ≤ℤ (pos 536870912); }
+      size : { result : ℕ; is : size.result ≡ positive_part in-Some-parse-2.field-0; range : size.result < (address_space target); }
+    goal overflow_add-end, line 135 : (in-Some-read_line-2.field-0.next + size.result) < (address_space target)
+      end : { result : ℕ; is : end.result ≡ in-Some-read_line-2.field-0.next + size.result; range : end.result < (address_space target); }
+    goal overflow_add-first, line 136 : (end.result + 2) < (address_space target)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use resp-impl-RequestParser-advance-given
+      abbrev pub resp-impl-RequestParser-advance {𝓁} : resp-impl-RequestParser-advance-given {𝓁, _}
+      resp-impl-RequestParser-advance = record { loop-missing = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use resp-impl-RequestParser-advance-overflow_add-end-goal
+      pub resp-impl-RequestParser-advance-overflow_add-end {𝓁} : resp-impl-RequestParser-advance-overflow_add-end-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resp-impl-RequestParser-advance-overflow_add-end known = grind_qf
+
+error: `resp-read_line` has goals that its tactic doesn't prove
+   --> server/src/resp.rt:159:1
+    |
+159 | fn read_line(
+    | ^
+    given loop-end : resp-read_line-loop-end → Type κ
+      -- resp-read_line-loop-end is { this-call : ThisCall; args : { input : slice-RefSlice-Value ℕ; start : ℕ; too_long : resp-ProtocolError-Value; }; input : slice-RefSlice-Value ℕ; start : ℕ; too_long : resp-ProtocolError-Value; end : ℕ; end-initial : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { input : slice-RefSlice-Value ℕ; start : ℕ; too_long : resp-ProtocolError-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { input-length : (2 * (length args.input.now)) < (address_space target); input-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.input.now; start : args.start < (address_space target); too_long-variants : { ExpectedArray : (this-field-0 : ℕ) → (args.too_long ≡ resp-ProtocolError-make-ExpectedArray this-field-0) → this-field-0 < (2 ^ 8); .. }; }
+      loop-end : { end : ℕ; invariant : ⊤; }
+      ranges-loop-end : { end : loop-end.end < (address_space target); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.input, result = len.result; }; range : len.result < (address_space target); }
+      if-end-len : { is : loop-end.end < len.result; }
+      element-input : { value : ℕ; is : get_elem? args.input.now loop-end.end ≡ Some element-input.value; }
+      ranges-input : { value : element-input.value < (2 ^ 8); }
+      if-input-ne13 : { is : ¬ (element-input.value ≡ 13); }
+      -- no longer known: if-end-len, element-input, ranges-input, if-input-ne13
+      not-then-end-len : { branch :
+      | inl way
+        if-end-len : { is : len.result ≤ loop-end.end; }
+      | inr way
+        if-end-len : { is : loop-end.end < len.result; }
+        element-input : { value : ℕ; is : get_elem? args.input.now loop-end.end ≡ Some element-input.value; }
+        ranges-input : { value : element-input.value < (2 ^ 8); }
+        if-input-ne13 : { is : element-input.value ≡ 13; }
+      }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.input, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-end-len-2 : { is : loop-end.end ≡ len-2.result; }
+    goal overflow_sub-end, line 168 : args.start ≤ loop-end.end
+      -- no longer known: if-end-len-2
+      not-then-end-len-2 : { branch :
+      | inl way
+        if-end-len-2 : { is : ¬ (loop-end.end ≡ len-2.result); }
+      | inr way
+        if-end-len-2 : { is : loop-end.end ≡ len-2.result; }
+        if-end-gt65536 : { is : (loop-end.end - args.start) ≤ 65536; }
+      }
+    goal overflow_add-end-2, line 171 : (loop-end.end + 1) < (address_space target)
+      get : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦specs.slice.Gets (I-SliceIndex.fits index self) (I-SliceIndex.picks index self) result⟧ where self = args.input, index = loop-end.end + 1, result = get.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (get.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 8); }; }
+      in-Some : { field-0 : RefValue ℕ; is : get.result ≡ option-Option-make-Some (RefValue ℕ) in-Some.field-0; }
+      ranges-value-field-0 : { value : in-Some.field-0.now < (2 ^ 8); }
+      in_10 : { is : in-Some.field-0.now ≡ 10; }
+    goal index-requires, line 173 : ⟦fits self slice⟧ where self = { start = args.start; end = loop-end.end; }, slice = args.input
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use resp-read_line-given
+      abbrev pub resp-read_line {𝓁} : resp-read_line-given {𝓁, _}
+      resp-read_line = record { loop-end = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use resp-read_line-overflow_sub-end-goal
+      pub resp-read_line-overflow_sub-end {𝓁} : resp-read_line-overflow_sub-end-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resp-read_line-overflow_sub-end known = grind_qf
+
+error: `resp-impl-Requests-next` has goals that its tactic doesn't prove
+   --> server/src/resp.rt:200:5
+    |
+200 |     pub fn next(&mut self) -> Result<Option<Args<'_>>, ProtocolError> {
+    |     ^
+      this-call : ThisCall
+      args : { self : MutValue resp-Requests-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.bytes; self-start : args.self.old.start < (address_space target); self-parser-position : args.self.old.parser.position < (address_space target); self-parser-missing-variants : { Some : (this-field-0 : ℕ) → (args.self.old.parser.missing ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; self-parser-spans-facts : vec-Vec-facts resp-Span-Value alloc-Global-Value target (λ item. BothFacts (item.start < (address_space target)) (item.end < (address_space target))) (λ item. NoFact) args.self.old.parser.spans; }
+      if-is_taken : { is : args.self.old.is_taken ≡ true; }
+    goal overflow_add-start, line 202 : (args.self.old.start + args.self.old.parser.position) < (address_space target)
+      -- no longer known: if-is_taken
+      if-is_taken : { self-start : ℕ; self-parser : resp-RequestParser-Value; self-is_taken : Bool; branch :
+      | inl way
+        if-is_taken : { is : args.self.old.is_taken ≡ true; }
+        borrow-reset : { new : resp-RequestParser-Value; }
+        reset : { result : ⊤; }
+        ranges-returned-self-parser : { self-parser-position; self-parser-missing-variants; self-parser-spans-facts; }
+        self-start-is : if-is_taken.self-start ≡ args.self.old.start + args.self.old.parser.position
+        self-parser-is : if-is_taken.self-parser ≡ borrow-reset.new
+        self-is_taken-is : if-is_taken.self-is_taken ≡ false
+      | inr way
+        if-is_taken : { is : args.self.old.is_taken ≡ false; }
+        self-start-is : if-is_taken.self-start ≡ args.self.old.start
+        self-parser-is : if-is_taken.self-parser ≡ args.self.old.parser
+        self-is_taken-is : if-is_taken.self-is_taken ≡ args.self.old.is_taken
+      }
+      ranges-if-is_taken : { self-start; self-parser-position; self-parser-missing-variants; self-parser-spans-facts; }
+      deref : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.self.old.bytes; }, result = deref.result; }; range-length : (2 * (length deref.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) deref.result.now; }
+    goal index-requires, line 206 : ⟦fits self slice⟧ where self = { start = if-is_taken.self-start; }, slice = deref.result
+      index : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦picks self slice result⟧ where self = { start = if-is_taken.self-start; }, slice = deref.result, result = index.result; }; range-length; range-items; }
+      borrow-advance : { new : resp-RequestParser-Value; }
+      advance : { result : result-Result-Value resp-Progress-Value resp-ProtocolError-Value; }
+      ranges-returned-self-parser : { self-parser-position; self-parser-missing-variants; self-parser-spans-facts; }
+      in_ok-advance : { field-0 : resp-Progress-Value; is : advance.result ≡ result-Result-make-Ok resp-Progress-Value resp-ProtocolError-Value in_ok-advance.field-0; }
+      in-Complete : { is : in_ok-advance.field-0 ≡ resp-Progress-make-Complete; }
+      deref-in-Complete : { result : slice-RefSlice-Value ℕ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.self.old.bytes; }, result = deref-in-Complete.result; }; range-length; range-items; }
+    goal index-in-Complete-requires, line 213 : ⟦fits self slice⟧ where self = { start = if-is_taken.self-start; }, slice = deref-in-Complete.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use resp-impl-Requests-next-overflow_add-start-goal
+      pub resp-impl-Requests-next-overflow_add-start {𝓁} : resp-impl-Requests-next-overflow_add-start-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resp-impl-Requests-next-overflow_add-start known = grind_qf
+
+error: `resp-impl-Requests-pending` has goals that its tactic doesn't prove
+   --> server/src/resp.rt:219:5
+    |
+219 |     pub fn pending(&self) -> usize {
+    |     ^
+      this-call : ThisCall
+      args : { self : RefValue resp-Requests-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.now.bytes; self-start : args.self.now.start < (address_space target); self-parser-position : args.self.now.parser.position < (address_space target); self-parser-missing-variants : { Some : (this-field-0 : ℕ) → (args.self.now.parser.missing ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; self-parser-spans-facts : vec-Vec-facts resp-Span-Value alloc-Global-Value target (λ item. BothFacts (item.start < (address_space target)) (item.end < (address_space target))) (λ item. NoFact) args.self.now.parser.spans; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.self.now.bytes; }, result = len.result; }; range : len.result < (address_space target); }
+    goal overflow_sub-result, line 220 : args.self.now.start ≤ len.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use resp-impl-Requests-pending-overflow_sub-result-goal
+      pub resp-impl-Requests-pending-overflow_sub-result {𝓁} : resp-impl-Requests-pending-overflow_sub-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resp-impl-Requests-pending-overflow_sub-result known = grind_qf
+
+error: `server-impl-Server-new` has goals that its tactic doesn't prove
+  --> server/src/server.rt:42:5
+   |
+42 |     pub fn new(address: &str, store: Store, journal: Option<Journal>) -> io::Result<Server> {
+   |     ^
+      this-call : ThisCall
+      args : { address : str-RefStr-Value; store : store-Store-Value; journal : option-Option-Value journal-Journal-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { address-facts : str-RefStr-facts target args.address; }
+      bind-listener : { result : result-Result-Value net-tcp-TcpListener-Value io-error-Error-Value; }
+      in_ok-listener : { field-0 : net-tcp-TcpListener-Value; is : bind-listener.result ≡ result-Result-make-Ok net-tcp-TcpListener-Value io-error-Error-Value in_ok-listener.field-0; }
+      set_nonblocking : { result : result-Result-Value ⊤ io-error-Error-Value; }
+      in_ok-set_nonblocking : { field-0 : ⊤; is : set_nonblocking.result ≡ result-Result-make-Ok ⊤ io-error-Error-Value in_ok-set_nonblocking.field-0; }
+      as_raw_fd : { result : ℤ; range : InRange (int_sort i32) as_raw_fd.result; }
+    goal cast-as_raw_fd, line 46 : FitsUnsigned (int_sort u32) as_raw_fd.result
+      listen : { result : ℤ; ensures : { value : ⟦specs.linux.Made (specs.linux.request "listen" [ number_1, number_2 ] []) [] result⟧ where number_1 = positive_part as_raw_fd.result, number_2 = 1024, result = listen.result; }; range : InRange (sort_of target ty_isize) listen.result; }
+      if-listen-lt0 : { is : (pos 0) ≤ℤ listen.result; }
+      new-epoll : { result : result-Result-Value epoll-Epoll-Value io-error-Error-Value; range-variants : { Ok : (this-field-0 : epoll-Epoll-Value) → (new-epoll.result ≡ result-Result-make-Ok epoll-Epoll-Value io-error-Error-Value this-field-0) → BothFacts (this-field-0.descriptor < (2 ^ 32)) (vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) this-field-0.buffer); }; }
+      in_ok-epoll : { field-0 : epoll-Epoll-Value; is : new-epoll.result ≡ result-Result-make-Ok epoll-Epoll-Value io-error-Error-Value in_ok-epoll.field-0; }
+      ranges-value-field-0 : { epoll-descriptor : in_ok-epoll.field-0.descriptor < (2 ^ 32); epoll-buffer-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) in_ok-epoll.field-0.buffer; }
+      as_raw_fd-2 : { result : ℤ; range : InRange (int_sort i32) as_raw_fd-2.result; }
+    goal cast-as_raw_fd-2, line 50 : FitsUnsigned (int_sort u32) as_raw_fd-2.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use server-impl-Server-new-cast-as_raw_fd-goal
+      from Rattle.std.contracts use collections-vec_deque-VecDeque-read-Hidden
+      from Rattle.std.contracts use collections-hash_map-map-HashMap-read-Hidden
+      pub server-impl-Server-new-cast-as_raw_fd {𝓁} : ⦃the-collections-vec_deque-VecDeque-read : collections-vec_deque-VecDeque-read-Hidden {𝓁}⦄ → ⦃the-collections-hash_map-map-HashMap-read : collections-hash_map-map-HashMap-read-Hidden {𝓁}⦄ → server-impl-Server-new-cast-as_raw_fd-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      server-impl-Server-new-cast-as_raw_fd generics known = grind_qf
+
+error: `server-impl-Server-turn` has goals that its tactic doesn't prove
+  --> server/src/server.rt:74:5
+   |
+74 |     fn turn(&mut self) -> io::Result<()> {
+   |     ^
+    given loop-index : (server-impl-Server-turn-loop-index generics) → Type κ
+    given loop-index-2 : (server-impl-Server-turn-loop-index-2 generics) → Type κ
+      -- server-impl-Server-turn-loop-index generics is { this-call : ThisCall; args : { self : MutValue server-Server-Value; }; self : MutValue server-Server-Value; self-initial : MutValue server-Server-Value; count : ℕ; now : ℤ; listener : ℕ; index : ℕ; index-initial : ℕ; index-end : ℕ; target : Target; }
+      -- server-impl-Server-turn-loop-index-2 generics is { this-call : ThisCall; args : { self : MutValue server-Server-Value; }; self : MutValue server-Server-Value; self-initial : MutValue server-Server-Value; listener : ℕ; index : ℕ; index-initial : ℕ; index-end : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { self : MutValue server-Server-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-epoll-descriptor : args.self.old.epoll.descriptor < (2 ^ 32); self-epoll-buffer-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.epoll.buffer; self-connections-facts : vec-Vec-facts (option-Option-Value connection-Connection-Value) alloc-Global-Value target (λ item. NoFact) (λ item. NoFact) args.self.old.connections; self-log-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.log.bytes; self-read_buffer-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.read_buffer; }
+      match-journal : { timeout : option-Option-Value ℕ; branch :
+      | inl way
+        in-Some : { field-0 : journal-Journal-Value; is : args.self.old.journal ≡ option-Option-make-Some journal-Journal-Value in-Some.field-0; }
+        millis_until_sync-timeout : { result : option-Option-Value ℕ; range-variants : { Some : (this-field-0 : ℕ) → (millis_until_sync-timeout.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 32); }; }
+        timeout-is : match-journal.timeout ≡ millis_until_sync-timeout.result
+      | inr way
+        in-None : { is : args.self.old.journal ≡ option-Option-make-None journal-Journal-Value; }
+        timeout-is : match-journal.timeout ≡ option-Option-make-None ℕ
+      }
+      ranges-match-journal : { timeout-variants : { Some : (this-field-0 : ℕ) → (match-journal.timeout ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 32); }; }
+      borrow-wait : { new : epoll-Epoll-Value; }
+      wait-count : { result : result-Result-Value ℕ io-error-Error-Value; range-variants; }
+      ranges-returned-self-epoll : { self-epoll-descriptor; self-epoll-buffer-facts; }
+      in_ok-count : { field-0 : ℕ; is : wait-count.result ≡ result-Result-make-Ok ℕ io-error-Error-Value in_ok-count.field-0; }
+      ranges-value-field-0 : { value : in_ok-count.field-0 < (address_space target); }
+      unix_millis-now : { result : ℤ; range : InRange (int_sort i64) unix_millis-now.result; }
+      as_raw_fd : { result : ℤ; range : InRange (int_sort i32) as_raw_fd.result; }
+    goal cast-listener, line 81 : FitsUnsigned (int_sort u32) as_raw_fd.result
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use server-impl-Server-turn-given
+      from Rattle.std.contracts use collections-vec_deque-VecDeque-read-Hidden
+      from Rattle.std.contracts use collections-hash_map-map-HashMap-read-Hidden
+      abbrev pub server-impl-Server-turn {𝓁} : ⦃the-collections-vec_deque-VecDeque-read : collections-vec_deque-VecDeque-read-Hidden {𝓁}⦄ → ⦃the-collections-hash_map-map-HashMap-read : collections-hash_map-map-HashMap-read-Hidden {𝓁}⦄ → (generics : _) → server-impl-Server-turn-given {𝓁, _} generics
+      server-impl-Server-turn generics = record { loop-index = ..; loop-index-2 = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use server-impl-Server-turn-cast-listener-goal
+      from Rattle.std.contracts use collections-vec_deque-VecDeque-read-Hidden
+      from Rattle.std.contracts use collections-hash_map-map-HashMap-read-Hidden
+      pub server-impl-Server-turn-cast-listener {𝓁} : ⦃the-collections-vec_deque-VecDeque-read : collections-vec_deque-VecDeque-read-Hidden {𝓁}⦄ → ⦃the-collections-hash_map-map-HashMap-read : collections-hash_map-map-HashMap-read-Hidden {𝓁}⦄ → server-impl-Server-turn-cast-listener-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      server-impl-Server-turn-cast-listener generics known = grind_qf
+
+error: `server-impl-Server-accept_all` has goals that its tactic doesn't prove
+   --> server/src/server.rt:107:5
+    |
+107 |     fn accept_all(&mut self) -> io::Result<()> {
+    |     ^
+    given loop-self : (server-impl-Server-accept_all-loop-self generics) → Type κ
+      -- server-impl-Server-accept_all-loop-self generics is { this-call : ThisCall; args : { self : MutValue server-Server-Value; }; self : MutValue server-Server-Value; self-initial : MutValue server-Server-Value; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { self : MutValue server-Server-Value; }
+      ranges : { self-epoll-descriptor : args.self.old.epoll.descriptor < (2 ^ 32); }
+      loop-self : { self : server-Server-Value; invariant : ⊤; }
+      ranges-loop-self : { self-epoll-descriptor : loop-self.self.epoll.descriptor < (2 ^ 32); }
+      accept : { result : result-Result-Value (TupleOf (cons net-tcp-TcpStream-Value (cons net-socket_addr-SocketAddr-Value nil))) io-error-Error-Value; }
+      in-Err : { field-0 : io-error-Error-Value; is : accept.result ≡ result-Result-make-Err (TupleOf (cons net-tcp-TcpStream-Value (cons net-socket_addr-SocketAddr-Value nil))) io-error-Error-Value in-Err.field-0; }
+      kind : { result : io-error_kind-ErrorKind-Value; ensures : { value : ⟦specs.errors.IsKindOf self.now result⟧ where self = { now = in-Err.field-0; }, result = kind.result; }; }
+      in_default : { is : server-impl-Server-accept_all-variants-1819-2296 generics kind.result; }
+      as_raw_fd : { result : ℤ; range : InRange (int_sort i32) as_raw_fd.result; }
+    goal cast-result, line 118 : FitsUnsigned (int_sort u32) as_raw_fd.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ (Prim.Native.Nat.◌+◌ 0 (RattleIntegers.Integer.negative_part known.as_raw_fd.result)) (Prim.Native.Nat.◌+◌ (RattleIntegers.Integer.positive_part known.as_raw_fd.result) 0)`
+      -- at `RattleIntegers.Integer.negative_part known.as_raw_fd.result` = `1`, `RattleIntegers.Integer.positive_part known.as_raw_fd.result` = `0`, `known.as_raw_fd.result` = `RattleIntegers.Integer.negsuc 0`, `known.accept.result` = `RattleGenerated.Prelude.Err 2`, `known.in-Err.field-0` = `2`, `known.kind.result` = `Rattle.std.types.NotFound`, `known.loop-self.self.epoll.descriptor` = `0`,
+      -- `known.args.self.old.epoll.descriptor` = `0`
+      -- long terms are shown computed here, as a hole's goal is
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use server-impl-Server-accept_all-given
+      from Rattle.std.contracts use collections-vec_deque-VecDeque-read-Hidden
+      from Rattle.std.contracts use collections-hash_map-map-HashMap-read-Hidden
+      abbrev pub server-impl-Server-accept_all {𝓁} : ⦃the-collections-vec_deque-VecDeque-read : collections-vec_deque-VecDeque-read-Hidden {𝓁}⦄ → ⦃the-collections-hash_map-map-HashMap-read : collections-hash_map-map-HashMap-read-Hidden {𝓁}⦄ → (generics : _) → server-impl-Server-accept_all-given {𝓁, _} generics
+      server-impl-Server-accept_all generics = record { loop-self = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use server-impl-Server-accept_all-cast-result-goal
+      from Rattle.std.contracts use collections-vec_deque-VecDeque-read-Hidden
+      from Rattle.std.contracts use collections-hash_map-map-HashMap-read-Hidden
+      pub server-impl-Server-accept_all-cast-result {𝓁} : ⦃the-collections-vec_deque-VecDeque-read : collections-vec_deque-VecDeque-read-Hidden {𝓁}⦄ → ⦃the-collections-hash_map-map-HashMap-read : collections-hash_map-map-HashMap-read-Hidden {𝓁}⦄ → server-impl-Server-accept_all-cast-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      server-impl-Server-accept_all-cast-result generics known = grind_qf
+
+error: `server-impl-Server-add` has goals that its tactic doesn't prove
+   --> server/src/server.rt:126:5
+    |
+126 |     fn add(&mut self, stream: TcpStream) -> io::Result<()> {
+    |     ^
+    given loop-self : (server-impl-Server-add-loop-self generics) → Type κ
+      -- server-impl-Server-add-loop-self generics is { this-call : ThisCall; args : { self : MutValue server-Server-Value; stream : net-tcp-TcpStream-Value; }; self : MutValue server-Server-Value; self-initial : MutValue server-Server-Value; stream : net-tcp-TcpStream-Value; index : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { self : MutValue server-Server-Value; stream : net-tcp-TcpStream-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-epoll-descriptor : args.self.old.epoll.descriptor < (2 ^ 32); self-epoll-buffer-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.epoll.buffer; self-connections-facts : vec-Vec-facts (option-Option-Value connection-Connection-Value) alloc-Global-Value target (λ item. NoFact) (λ item. NoFact) args.self.old.connections; self-log-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.log.bytes; self-read_buffer-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.read_buffer; }
+      set_nonblocking : { result : result-Result-Value ⊤ io-error-Error-Value; }
+      in_ok-set_nonblocking : { field-0 : ⊤; is : set_nonblocking.result ≡ result-Result-make-Ok ⊤ io-error-Error-Value in_ok-set_nonblocking.field-0; }
+      set_nodelay : { result : result-Result-Value ⊤ io-error-Error-Value; }
+      in_ok-set_nodelay : { field-0 : ⊤; is : set_nodelay.result ≡ result-Result-make-Ok ⊤ io-error-Error-Value in_ok-set_nodelay.field-0; }
+      as_raw_fd : { result : ℤ; range : InRange (int_sort i32) as_raw_fd.result; }
+    goal cast-descriptor, line 129 : FitsUnsigned (int_sort u32) as_raw_fd.result
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use server-impl-Server-add-given
+      from Rattle.std.contracts use collections-vec_deque-VecDeque-read-Hidden
+      from Rattle.std.contracts use collections-hash_map-map-HashMap-read-Hidden
+      abbrev pub server-impl-Server-add {𝓁} : ⦃the-collections-vec_deque-VecDeque-read : collections-vec_deque-VecDeque-read-Hidden {𝓁}⦄ → ⦃the-collections-hash_map-map-HashMap-read : collections-hash_map-map-HashMap-read-Hidden {𝓁}⦄ → (generics : _) → server-impl-Server-add-given {𝓁, _} generics
+      server-impl-Server-add generics = record { loop-self = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use server-impl-Server-add-cast-descriptor-goal
+      from Rattle.std.contracts use collections-vec_deque-VecDeque-read-Hidden
+      from Rattle.std.contracts use collections-hash_map-map-HashMap-read-Hidden
+      pub server-impl-Server-add-cast-descriptor {𝓁} : ⦃the-collections-vec_deque-VecDeque-read : collections-vec_deque-VecDeque-read-Hidden {𝓁}⦄ → ⦃the-collections-hash_map-map-HashMap-read : collections-hash_map-map-HashMap-read-Hidden {𝓁}⦄ → server-impl-Server-add-cast-descriptor-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      server-impl-Server-add-cast-descriptor generics known = grind_qf
+
+error: `server-impl-Server-finish_turn` has goals that its tactic doesn't prove
+   --> server/src/server.rt:142:5
+    |
+142 |     fn finish_turn(&mut self, descriptor: u32) -> io::Result<()> {
+    |     ^
+      this-call : ThisCall
+      args : { self : MutValue server-Server-Value; descriptor : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-epoll-descriptor : args.self.old.epoll.descriptor < (2 ^ 32); self-epoll-buffer-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.epoll.buffer; self-connections-facts : vec-Vec-facts (option-Option-Value connection-Connection-Value) alloc-Global-Value target (λ item. NoFact) (λ item. NoFact) args.self.old.connections; self-log-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.log.bytes; self-read_buffer-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.self.old.read_buffer; descriptor : args.descriptor < (2 ^ 32); }
+      borrow-deref_mut : { new : vec-Vec-Value (option-Option-Value connection-Connection-Value) alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value (option-Option-Value connection-Connection-Value); ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = args.self.old.connections; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length : (length deref_mut.result.old) < (address_space target); }
+      get_mut-slot : { result : option-Option-Value (MutValue (option-Option-Value connection-Connection-Value)); ensures : { value : ⟦specs.slice.GetsOr (I-SliceIndex.fits index self) (I-SliceIndex.picks index self) (I-SliceIndex.is_kept self) result⟧ where self = deref_mut.result, index = args.descriptor, result = get_mut-slot.result; }; }
+      in-Some : { field-0 : MutValue (option-Option-Value connection-Connection-Value); is : get_mut-slot.result ≡ option-Option-make-Some (MutValue (option-Option-Value connection-Connection-Value)) in-Some.field-0; }
+      ranges-slot : { slot-variants : { Some : (this-field-0 : connection-Connection-Value) → (in-Some.field-0.old ≡ option-Option-make-Some connection-Connection-Value this-field-0) → BothFacts (this-field-0.interest < (2 ^ 32)) (BothFacts (vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) this-field-0.requests.bytes) (BothFacts (this-field-0.requests.start < (address_space target)) (BothFacts (this-field-0.requests.parser.position < (address_space target)) (BothFacts (vec-Vec-facts resp-Span-Value alloc-Global-Value target (λ item. BothFacts (item.start < (address_space target)) (item.end < (address_space target))) (λ item. NoFact) this-field-0.requests.parser.spans) (BothFacts (vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) this-field-0.replies) (this-field-0.sent < (address_space target))))))); }; }
+      in-Some-slot : { field-0 : connection-Connection-Value; is : in-Some.field-0.old ≡ option-Option-make-Some connection-Connection-Value in-Some-slot.field-0; }
+      borrow-connection : { new : connection-Connection-Value; }
+      ranges-connection : { connection-interest : in-Some-slot.field-0.interest < (2 ^ 32); connection-requests-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) in-Some-slot.field-0.requests.bytes; connection-requests-start : in-Some-slot.field-0.requests.start < (address_space target); connection-requests-parser-position : in-Some-slot.field-0.requests.parser.position < (address_space target); connection-requests-parser-missing-variants : { Some : (this-field-0 : ℕ) → (in-Some-slot.field-0.requests.parser.missing ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; connection-requests-parser-spans-facts : vec-Vec-facts resp-Span-Value alloc-Global-Value target (λ item. BothFacts (item.start < (address_space target)) (item.end < (address_space target))) (λ item. NoFact) in-Some-slot.field-0.requests.parser.spans; connection-replies-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) in-Some-slot.field-0.replies; connection-sent : in-Some-slot.field-0.sent < (address_space target); }
+      borrow-flush : { new : connection-Connection-Value; }
+      flush : { result : ⊤; }
+      ranges-returned-connection : { connection-interest; connection-requests-bytes-facts; connection-requests-start; connection-requests-parser-position; connection-requests-parser-missing-variants; connection-requests-parser-spans-facts; connection-replies-facts; connection-sent; }
+      is_done : { result : Bool; }
+      if-is_done : { is : is_done.result ≡ true; }
+      end-connection : borrow-connection.new ≡ borrow-flush.new
+      ranges-returned-slot-field-0 : { slot-field-0-interest : borrow-connection.new.interest < (2 ^ 32); slot-field-0-requests-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) borrow-connection.new.requests.bytes; slot-field-0-requests-start : borrow-connection.new.requests.start < (address_space target); slot-field-0-requests-parser-position : borrow-connection.new.requests.parser.position < (address_space target); slot-field-0-requests-parser-missing-variants : { Some : (this-field-0 : ℕ) → (borrow-connection.new.requests.parser.missing ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (address_space target); }; slot-field-0-requests-parser-spans-facts : vec-Vec-facts resp-Span-Value alloc-Global-Value target (λ item. BothFacts (item.start < (address_space target)) (item.end < (address_space target))) (λ item. NoFact) borrow-connection.new.requests.parser.spans; slot-field-0-replies-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) borrow-connection.new.replies; slot-field-0-sent : borrow-connection.new.sent < (address_space target); }
+      drop-slot : ⟦dropped self⟧ where self = option-Option-make-Some connection-Connection-Value borrow-connection.new
+      end-slot : in-Some.field-0.new ≡ option-Option-make-None connection-Connection-Value
+      ranges-returned-self-connections : { self-connections-facts; }
+      if-not-is_accepting : { is : args.self.old.is_accepting ≡ false; }
+      as_raw_fd : { result : ℤ; range : InRange (int_sort i32) as_raw_fd.result; }
+    goal cast-as_raw_fd, line 155 : FitsUnsigned (int_sort u32) as_raw_fd.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use server-impl-Server-finish_turn-cast-as_raw_fd-goal
+      from Rattle.std.contracts use collections-vec_deque-VecDeque-read-Hidden
+      from Rattle.std.contracts use collections-hash_map-map-HashMap-read-Hidden
+      pub server-impl-Server-finish_turn-cast-as_raw_fd {𝓁} : ⦃the-collections-vec_deque-VecDeque-read : collections-vec_deque-VecDeque-read-Hidden {𝓁}⦄ → ⦃the-collections-hash_map-map-HashMap-read : collections-hash_map-map-HashMap-read-Hidden {𝓁}⦄ → server-impl-Server-finish_turn-cast-as_raw_fd-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      server-impl-Server-finish_turn-cast-as_raw_fd generics known = grind_qf
+
+error: `server-unix_millis` has goals that its tactic doesn't prove
+   --> server/src/server.rt:170:1
+    |
+170 | fn unix_millis() -> i64 {
+    | ^
+      this-call : ThisCall
+      now : { result : time-system-SystemTime-Value; }
+      duration_since : { result : result-Result-Value time-Duration-Value time-system-SystemTimeError-Value; ensures : { value : ⟦specs.time.IsSince (specs.time.system earlier) (specs.time.system self.now) result⟧ where self = { now = now.result; }, earlier = time-system-UNIX_EPOCH-value, result = duration_since.result; }; }
+      in-Ok : { field-0 : time-Duration-Value; is : duration_since.result ≡ result-Result-make-Ok time-Duration-Value time-system-SystemTimeError-Value in-Ok.field-0; }
+      ranges-value-field-0 : { elapsed-invariant : time-Duration-invariant-as-written in-Ok.field-0; }
+      as_millis : { result : ℕ; ensures : { value : ⟦result ≡ specs.duration.nanos self.now / 10 ^ 6⟧ where self = { now = in-Ok.field-0; }, result = as_millis.result; }; range : as_millis.result < (2 ^ 128); }
+    goal cast-result, line 172 : InRange (int_sort i64) (pos as_millis.result)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ (Prim.Native.Nat.◌+◌ known.as_millis.result 0) 9223372036854775807`, at `known.as_millis.result`
+      -- = `9223372036854775807999`, `known.duration_since.result` = `RattleGenerated.Prelude.Ok record {secs = 9223372036854775807; nanos = 999999999}`, `known.in-Ok.field-0.nanos` = `999999999`
+      -- `known.in-Ok.field-0.secs` = `9223372036854775807`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.in-Ok.field-0.secs 1000000000) known.in-Ok.field-0.nanos) 1000000`
+      -- = `9223372036854775807999`, `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.in-Ok.field-0.secs 1000000000) known.in-Ok.field-0.nanos) 1000000` = `999999`
+      -- `known.now.result.field-0.secs` = `RattleIntegers.Integer.pos 0`, `RattleIntegers.Integer.◌+ℤ◌ known.now.result.field-0.secs (RattleIntegers.Integer.pos (Prim.Native.Nat.◌^◌ 2 63))`
+      -- = `RattleIntegers.Integer.pos 9223372036854775808`, `RattleIntegers.Integer.positive_part (RattleIntegers.Integer.◌+ℤ◌ known.now.result.field-0.secs (RattleIntegers.Integer.pos (Prim.Native.Nat.◌^◌ 2 63)))`
+      -- = `9223372036854775808`, `known.now.result.field-0.nanos` = `9232595408891630583808000000`, and 1 more terms
+      -- long terms are shown computed here, as a hole's goal is
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use server-unix_millis-cast-result-goal
+      pub server-unix_millis-cast-result {𝓁} : server-unix_millis-cast-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      server-unix_millis-cast-result known = grind_qf
+
+error: `store-impl-Store-execute` has goals that its tactic doesn't prove
+  --> server/src/store.rt:64:5
+   |
+64 |     pub fn execute<'a>(
+   |     ^
+    given loop-index : store-impl-Store-execute-loop-index → Type κ
+      -- store-impl-Store-execute-loop-index is { this-call : ThisCall; args : { self : MutValue store-Store-Value; command : command-Command-Value; now : ℤ; out : MutValue (vec-Vec-Value ℕ alloc-Global-Value); log : MutValue log-Log-Value; }; self : MutValue store-Store-Value; self-initial : MutValue store-Store-Value; now : ℤ; out : MutValue (vec-Vec-Value ℕ alloc-Global-Value); log : MutValue log-Log-Value; log-initial : MutValue log-Log-Value; command : command-Command-Value; keys : resp-Args-Value; found : ℕ; found-initial : ℕ; index : ℕ; index-initial : ℕ; index-end : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { self : MutValue store-Store-Value; command : command-Command-Value; now : ℤ; out : MutValue (vec-Vec-Value ℕ alloc-Global-Value); log : MutValue log-Log-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { command-variants : { Set : (this-field-0 : slice-RefSlice-Value ℕ) → (this-field-1 : slice-RefSlice-Value ℕ) → (this-field-2 : command-Condition-Value) → (this-field-3 : option-Option-Value command-Expiry-Value) → (args.command ≡ command-Command-make-Set this-field-0 this-field-1 this-field-2 this-field-3) → BothFacts ((2 * (length this-field-0.now)) < (address_space target)) (BothFacts (EachItem ℕ (λ item. item < (2 ^ 8)) this-field-0.now) (BothFacts ((2 * (length this-field-1.now)) < (address_space target)) (EachItem ℕ (λ item. item < (2 ^ 8)) this-field-1.now))); .. }; now : InRange (int_sort i64) args.now; out-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.out.old; log-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.log.old.bytes; }
+      in-Exists : { keys : resp-Args-Value; is : args.command ≡ command-Command-make-Exists in-Exists.keys; }
+      ranges-keys : { keys-request-length : (2 * (length in-Exists.keys.request.now)) < (address_space target); keys-request-items : EachItem ℕ (λ item. item < (2 ^ 8)) in-Exists.keys.request.now; keys-spans-length : (length in-Exists.keys.spans.now) < (address_space target); keys-spans-items-start : EachItem resp-Span-Value (λ item. item.start < (address_space target)) in-Exists.keys.spans.now; keys-spans-items-end : EachItem resp-Span-Value (λ item. item.end < (address_space target)) in-Exists.keys.spans.now; }
+      len : { result : ℕ; range : len.result < (address_space target); }
+      loop-index : { self : store-Store-Value; log : log-Log-Value; found : ℕ; index : ℕ; is-between : loop-index.index ≤ len.result; invariant : ⊤; }
+      ranges-loop-index : { log-bytes-facts; found : loop-index.found < (address_space target); index : loop-index.index < (address_space target); }
+      loop-index-test : { is : loop-index.index < len.result; }
+      at : { result : slice-RefSlice-Value ℕ; range-length : (2 * (length at.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) at.result.now; }
+      borrow-find : { new : log-Log-Value; }
+      borrow-find-in-Exists : { new : store-Store-Value; }
+      find : { result : option-Option-Value (MutValue store-Entry-Value); }
+      ranges-returned-log : { log-bytes-facts; }
+      is_some : { result : Bool; ensures : { value : ⟦result ≡ elim self.now [ Some _ ↦ true | None ↦ false ]⟧ where self = { now = find.result; }, result = is_some.result; }; }
+      end-value : ((fields : NoFields) × (find.result ≡ option-Option-make-None (MutValue store-Entry-Value)) × ⊤) ⊎ (((fields : (MutValue store-Entry-Value) × NoFields) × (find.result ≡ option-Option-make-Some (MutValue store-Entry-Value) fields.0) × ((RaisedFact (fields.0.new ≡ fields.0.old)) × ⊤)) ⊎ ⊥)
+      if-is_some : { is : is_some.result ≡ true; }
+    goal overflow_add-found, line 91 : (loop-index.found + 1) < (address_space target)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use store-impl-Store-execute-given
+      abbrev pub store-impl-Store-execute {𝓁} : store-impl-Store-execute-given {𝓁, _}
+      store-impl-Store-execute = record { loop-index = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use store-impl-Store-execute-overflow_add-found-goal
+      pub store-impl-Store-execute-overflow_add-found {𝓁} : store-impl-Store-execute-overflow_add-found-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      store-impl-Store-execute-overflow_add-found known = grind_qf
+
+error: `store-impl-Store-delete` has goals that its tactic doesn't prove
+   --> server/src/store.rt:197:5
+    |
+197 |     fn delete(&mut self, keys: Args<'_>, now: i64, log: &mut Log) -> usize {
+    |     ^
+    given loop-index : store-impl-Store-delete-loop-index → Type κ
+      -- store-impl-Store-delete-loop-index is { this-call : ThisCall; args : { self : MutValue store-Store-Value; keys : resp-Args-Value; now : ℤ; log : MutValue log-Log-Value; }; self : MutValue store-Store-Value; self-initial : MutValue store-Store-Value; keys : resp-Args-Value; now : ℤ; log : MutValue log-Log-Value; log-initial : MutValue log-Log-Value; removed : ℕ; removed-initial : ℕ; index : ℕ; index-initial : ℕ; index-end : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { self : MutValue store-Store-Value; keys : resp-Args-Value; now : ℤ; log : MutValue log-Log-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { keys-request-length : (2 * (length args.keys.request.now)) < (address_space target); keys-request-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.keys.request.now; keys-spans-length : (length args.keys.spans.now) < (address_space target); keys-spans-items-start : EachItem resp-Span-Value (λ item. item.start < (address_space target)) args.keys.spans.now; keys-spans-items-end : EachItem resp-Span-Value (λ item. item.end < (address_space target)) args.keys.spans.now; now : InRange (int_sort i64) args.now; log-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.log.old.bytes; }
+      len : { result : ℕ; range : len.result < (address_space target); }
+      loop-index : { self : store-Store-Value; log : log-Log-Value; removed : ℕ; index : ℕ; is-between : loop-index.index ≤ len.result; invariant : ⊤; }
+      ranges-loop-index : { log-bytes-facts; removed : loop-index.removed < (address_space target); index : loop-index.index < (address_space target); }
+      loop-index-test : { is : loop-index.index < len.result; }
+      at-key : { result : slice-RefSlice-Value ℕ; range-length : (2 * (length at-key.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) at-key.result.now; }
+      borrow-find : { new : log-Log-Value; }
+      borrow-find-2 : { new : store-Store-Value; }
+      find : { result : option-Option-Value (MutValue store-Entry-Value); }
+      ranges-returned-log : { log-bytes-facts; }
+      is_some : { result : Bool; ensures : { value : ⟦result ≡ elim self.now [ Some _ ↦ true | None ↦ false ]⟧ where self = { now = find.result; }, result = is_some.result; }; }
+      end-value : ((fields : NoFields) × (find.result ≡ option-Option-make-None (MutValue store-Entry-Value)) × ⊤) ⊎ (((fields : (MutValue store-Entry-Value) × NoFields) × (find.result ≡ option-Option-make-Some (MutValue store-Entry-Value) fields.0) × ((RaisedFact (fields.0.new ≡ fields.0.old)) × ⊤)) ⊎ ⊥)
+      if-is_some : { is : is_some.result ≡ true; }
+      borrow-remove : { new : log-Log-Value; }
+      borrow-remove-then-is_some : { new : store-Store-Value; }
+      remove : { result : ⊤; }
+      ranges-returned-log-2 : { log-bytes-facts; }
+    goal overflow_add-removed, line 203 : (loop-index.removed + 1) < (address_space target)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use store-impl-Store-delete-given
+      abbrev pub store-impl-Store-delete {𝓁} : store-impl-Store-delete-given {𝓁, _}
+      store-impl-Store-delete = record { loop-index = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use store-impl-Store-delete-overflow_add-removed-goal
+      pub store-impl-Store-delete-overflow_add-removed {𝓁} : store-impl-Store-delete-overflow_add-removed-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      store-impl-Store-delete-overflow_add-removed known = grind_qf
+
+error: `store-impl-Store-pop_many` has goals that its tactic doesn't prove
+   --> server/src/store.rt:329:5
+    |
+329 |     fn pop_many<'a>(
+    |     ^
+    given loop-list : store-impl-Store-pop_many-loop-list → Type κ
+      -- store-impl-Store-pop_many-loop-list is { this-call : ThisCall; args : { self : MutValue store-Store-Value; key : slice-RefSlice-Value ℕ; count : ℕ; end : command-End-Value; now : ℤ; out : MutValue (vec-Vec-Value ℕ alloc-Global-Value); log : MutValue log-Log-Value; }; self : MutValue store-Store-Value; key : slice-RefSlice-Value ℕ; end : command-End-Value; out : MutValue (vec-Vec-Value ℕ alloc-Global-Value); out-initial : MutValue (vec-Vec-Value ℕ alloc-Global-Value); log : MutValue log-Log-Value; list : MutValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value)); list-initial : MutValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value)); count : ℕ; for-counter : ℕ; for-counter-initial : ℕ; for-end : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { self : MutValue store-Store-Value; key : slice-RefSlice-Value ℕ; count : ℕ; end : command-End-Value; now : ℤ; out : MutValue (vec-Vec-Value ℕ alloc-Global-Value); log : MutValue log-Log-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { key-length : (2 * (length args.key.now)) < (address_space target); key-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.key.now; count : args.count < (address_space target); now : InRange (int_sort i64) args.now; out-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.out.old; log-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.log.old.bytes; }
+      borrow-find : { new : log-Log-Value; }
+      borrow-find-2 : { new : store-Store-Value; }
+      find-entry : { result : option-Option-Value (MutValue store-Entry-Value); }
+      ranges-returned-log : { log-bytes-facts; }
+      in-Some : { field-0 : MutValue store-Entry-Value; is : find-entry.result ≡ option-Option-make-Some (MutValue store-Entry-Value) in-Some.field-0; }
+      ranges-entry : { entry-value-variants : { Text : (this-field-0 : vec-Vec-Value ℕ alloc-Global-Value) → (in-Some.field-0.old.value ≡ store-Value-make-Text this-field-0) → vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) this-field-0; .. }; entry-expires_at-variants : { Some : (this-field-0 : ℤ) → (in-Some.field-0.old.expires_at ≡ option-Option-make-Some ℤ this-field-0) → InRange (int_sort i64) this-field-0; }; }
+      list_mut-list : { result : result-Result-Value (MutValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value))) command-CommandError-Value; range-variants : { Ok : (this-field-0 : MutValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value))) → (list_mut-list.result ≡ result-Result-make-Ok (MutValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value))) command-CommandError-Value this-field-0) → collections-vec_deque-VecDeque-facts (vec-Vec-Value ℕ alloc-Global-Value) target (λ item. vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) item) this-field-0.old; }; }
+      in_ok-list : { field-0 : MutValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value)); is : list_mut-list.result ≡ result-Result-make-Ok (MutValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value))) command-CommandError-Value in_ok-list.field-0; }
+      ranges-value-field-0 : { value-facts : collections-vec_deque-VecDeque-facts (vec-Vec-Value ℕ alloc-Global-Value) target (λ item. vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) item) in_ok-list.field-0.old; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = in_ok-list.field-0.old; }, result = len.result; }; range : len.result < (address_space target); }
+      min-count : { result : ℕ; ensures : { value : ⟦result ≡ min self other⟧ where self = args.count, other = len.result, result = min-count.result; }; range : min-count.result < (address_space target); }
+      borrow-array : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      array : { result : ⊤; }
+      ranges-returned-out : { out-facts; }
+      if-count-eq0 : { is : ¬ (min-count.result ≡ 0); }
+      loop-list : { out : vec-Vec-Value ℕ alloc-Global-Value; list : collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value); for-counter : ℕ; is-between : loop-list.for-counter ≤ min-count.result; invariant : ⊤; }
+      ranges-loop-list : { out-facts; list-facts : collections-vec_deque-VecDeque-facts (vec-Vec-Value ℕ alloc-Global-Value) target (λ item. vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) item) loop-list.list; for-counter : loop-list.for-counter < (address_space target); }
+      loop-list-test : { is : min-count.result ≤ loop-list.for-counter; }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = { now = loop-list.list; }, result = is_empty.result; }; }
+      end-list : in_ok-list.field-0.new ≡ loop-list.list
+      if-is_empty : { self-entries : collections-hash_map-map-HashMap-Value (vec-Vec-Value ℕ alloc-Global-Value) store-Entry-Value hash-build-FoldState-Value; branch :
+      | inl way
+        if-is_empty : { is : is_empty.result ≡ true; }
+        borrow-remove : { new : collections-hash_map-map-HashMap-Value (vec-Vec-Value ℕ alloc-Global-Value) store-Entry-Value hash-build-FoldState-Value; }
+        remove : { result : option-Option-Value store-Entry-Value; ensures : { value : ⟦let hashes = specs.hash.Hashes S-BuildHasher.starts K-Hash.hash in let test = specs.against Q-PartialEq.eq K-Borrow.borrowed key in specs.hash.IsFunction hashes → (result ≡ specs.hashed.lookup self.old test) × specs.hashed.Assigns K-PartialEq.eq hashes test None self.old self.new⟧ where self = { old = borrow-find-2.new.entries; new = borrow-remove.new; }, key = args.key, result = remove.result; }; }
+        drop-value : ⟦dropped self⟧ where self = remove.result
+        self-entries-is : if-is_empty.self-entries ≡ borrow-remove.new
+      | inr way
+        if-is_empty : { is : is_empty.result ≡ false; }
+        self-entries-is : if-is_empty.self-entries ≡ borrow-find-2.new.entries
+      }
+      pop_name : { result : slice-RefSlice-Value ℕ; range-length : (2 * (length pop_name.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) pop_name.result.now; }
+    goal cast-count, line 357 : InRange (int_sort i64) (pos min-count.result)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use store-impl-Store-pop_many-given
+      abbrev pub store-impl-Store-pop_many {𝓁} : store-impl-Store-pop_many-given {𝓁, _}
+      store-impl-Store-pop_many = record { loop-list = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use store-impl-Store-pop_many-cast-count-goal
+      pub store-impl-Store-pop_many-cast-count {𝓁} : store-impl-Store-pop_many-cast-count-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      store-impl-Store-pop_many-cast-count known = grind_qf
+
+error: `store-impl-Store-range` has goals that its tactic doesn't prove
+   --> server/src/store.rt:361:5
+    |
+361 |     fn range<'a>(
+    |     ^
+    given loop-value : store-impl-Store-range-loop-value → Type κ
+      -- store-impl-Store-range-loop-value is { this-call : ThisCall; args : { self : MutValue store-Store-Value; key : slice-RefSlice-Value ℕ; first : ℤ; last : ℤ; now : ℤ; out : MutValue (vec-Vec-Value ℕ alloc-Global-Value); log : MutValue log-Log-Value; }; key : slice-RefSlice-Value ℕ; out : MutValue (vec-Vec-Value ℕ alloc-Global-Value); out-initial : MutValue (vec-Vec-Value ℕ alloc-Global-Value); entry : MutValue store-Entry-Value; list : RefValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value)); value-iterator : collections-vec_deque-iter-Iter-Value (vec-Vec-Value ℕ alloc-Global-Value); value-iterator-initial : collections-vec_deque-iter-Iter-Value (vec-Vec-Value ℕ alloc-Global-Value); target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { self : MutValue store-Store-Value; key : slice-RefSlice-Value ℕ; first : ℤ; last : ℤ; now : ℤ; out : MutValue (vec-Vec-Value ℕ alloc-Global-Value); log : MutValue log-Log-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { key-length : (2 * (length args.key.now)) < (address_space target); key-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.key.now; first : InRange (int_sort i64) args.first; last : InRange (int_sort i64) args.last; now : InRange (int_sort i64) args.now; out-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.out.old; log-bytes-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) args.log.old.bytes; }
+      find-entry : { result : option-Option-Value (MutValue store-Entry-Value); }
+      in-Some : { field-0 : MutValue store-Entry-Value; is : find-entry.result ≡ option-Option-make-Some (MutValue store-Entry-Value) in-Some.field-0; }
+      ranges-entry : { entry-value-variants : { Text : (this-field-0 : vec-Vec-Value ℕ alloc-Global-Value) → (in-Some.field-0.old.value ≡ store-Value-make-Text this-field-0) → vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) this-field-0; .. }; entry-expires_at-variants : { Some : (this-field-0 : ℤ) → (in-Some.field-0.old.expires_at ≡ option-Option-make-Some ℤ this-field-0) → InRange (int_sort i64) this-field-0; }; }
+      list-list : { result : result-Result-Value (RefValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value))) command-CommandError-Value; range-variants : { Ok : (this-field-0 : RefValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value))) → (list-list.result ≡ result-Result-make-Ok (RefValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value))) command-CommandError-Value this-field-0) → collections-vec_deque-VecDeque-facts (vec-Vec-Value ℕ alloc-Global-Value) target (λ item. vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) item) this-field-0.now; }; }
+      in_ok-list : { field-0 : RefValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value)); is : list-list.result ≡ result-Result-make-Ok (RefValue (collections-vec_deque-VecDeque-Value (vec-Vec-Value ℕ alloc-Global-Value))) command-CommandError-Value in_ok-list.field-0; }
+      ranges-value-field-0 : { value-facts : collections-vec_deque-VecDeque-facts (vec-Vec-Value ℕ alloc-Global-Value) target (λ item. vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 8)) (λ item. NoFact) item) in_ok-list.field-0.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = in_ok-list.field-0, result = len.result; }; range : len.result < (address_space target); }
+      resolve_range-start : { result : TupleOf (cons ℕ (cons ℕ nil)); range-field-0 : resolve_range-start.result.0 < (address_space target); range-field-1 : resolve_range-start.result.1 < (address_space target); }
+    goal overflow_sub-end, line 376 : resolve_range-start.result.0 ≤ resolve_range-start.result.1
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.given use store-impl-Store-range-given
+      abbrev pub store-impl-Store-range {𝓁} : store-impl-Store-range-given {𝓁, _}
+      store-impl-Store-range = record { loop-value = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use store-impl-Store-range-overflow_sub-end-goal
+      pub store-impl-Store-range-overflow_sub-end {𝓁} : store-impl-Store-range-overflow_sub-end-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      store-impl-Store-range-overflow_sub-end known = grind_qf
+
+error: `store-resolve_range` has goals that its tactic doesn't prove
+   --> server/src/store.rt:395:1
+    |
+395 | fn resolve_range(first: i64, last: i64, len: usize) -> (usize, usize) {
+    | ^
+      this-call : ThisCall
+      args : { first : ℤ; last : ℤ; len : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { first : InRange (int_sort i64) args.first; last : InRange (int_sort i64) args.last; len : args.len < (address_space target); }
+    goal cast-len, line 396 : InRange (int_sort i64) (pos args.len)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.server.crate.needs use store-resolve_range-cast-len-goal
+      pub store-resolve_range-cast-len {𝓁} : store-resolve_range-cast-len-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      store-resolve_range-cast-len known = grind_qf
+
+found 29 errors
+Target //server:server failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 4.402s, Critical Path: 4.26s
+INFO: 4 processes: 4 action cache hit, 2 internal, 2 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

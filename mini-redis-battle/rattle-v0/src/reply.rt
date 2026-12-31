@@ -1,0 +1,147 @@
+//! Writing RESP: the replies to clients, and the commands in the append-only file.
+
+use crate::command::CommandError;
+use crate::integer;
+use crate::resp::{Args, ProtocolError};
+
+/// How much of an unknown command, and of its arguments, its error repeats.
+const MAX_QUOTED: usize = 128;
+
+/// An empty buffer that is larger than this is given back.
+const MAX_IDLE_CAPACITY: usize = 1024 * 1024;
+
+pub fn status(target: &mut Vec<u8>, text: &[u8]) {
+    target.push(b'+');
+    target.extend_from_slice(text);
+    end_line(target);
+}
+
+pub fn integer(target: &mut Vec<u8>, value: i64) {
+    counted(target, b':', value);
+}
+
+pub fn count(target: &mut Vec<u8>, value: usize) {
+    counted(target, b':', value as i64);
+}
+
+pub fn array(target: &mut Vec<u8>, len: usize) {
+    counted(target, b'*', len as i64);
+}
+
+pub fn bulk(target: &mut Vec<u8>, bytes: &[u8]) {
+    counted(target, b'$', bytes.len() as i64);
+    target.extend_from_slice(bytes);
+    end_line(target);
+}
+
+pub fn null(target: &mut Vec<u8>) {
+    target.extend_from_slice(b"$-1\r\n");
+}
+
+pub fn null_array(target: &mut Vec<u8>) {
+    target.extend_from_slice(b"*-1\r\n");
+}
+
+pub fn command_error(target: &mut Vec<u8>, error: CommandError<'_>) {
+    match error {
+        CommandError::Unknown { request } => unknown_command(target, request),
+        CommandError::WrongArity { command } => {
+            target.extend_from_slice(b"-ERR wrong number of arguments for '");
+            target.extend_from_slice(command.as_bytes());
+            target.extend_from_slice(b"' command");
+        }
+        CommandError::UnsupportedOption { option } => {
+            target.extend_from_slice(b"-ERR Unsupported option ");
+            quote(target, option, option.len());
+        }
+        CommandError::Syntax => target.extend_from_slice(b"-ERR syntax error"),
+        CommandError::NotAnInteger => {
+            target.extend_from_slice(b"-ERR value is not an integer or out of range")
+        }
+        CommandError::NotPositive => {
+            target.extend_from_slice(b"-ERR value is out of range, must be positive")
+        }
+        CommandError::InvalidExpiry { command } => {
+            target.extend_from_slice(b"-ERR invalid expire time in '");
+            target.extend_from_slice(command.as_bytes());
+            target.extend_from_slice(b"' command");
+        }
+        CommandError::WrongType => target
+            .extend_from_slice(b"-WRONGTYPE Operation against a key holding the wrong kind of value"),
+        CommandError::Overflow => {
+            target.extend_from_slice(b"-ERR increment or decrement would overflow")
+        }
+    }
+    end_line(target);
+}
+
+pub fn protocol_error(target: &mut Vec<u8>, error: ProtocolError) {
+    target.extend_from_slice(b"-ERR Protocol error: ");
+    match error {
+        ProtocolError::ExpectedArray(found) => expected(target, b'*', found),
+        ProtocolError::ExpectedBulk(found) => expected(target, b'$', found),
+        ProtocolError::InvalidArrayLength => target.extend_from_slice(b"invalid multibulk length"),
+        ProtocolError::InvalidBulkLength => target.extend_from_slice(b"invalid bulk length"),
+        ProtocolError::ArrayLineTooLong => target.extend_from_slice(b"too big mbulk count string"),
+        ProtocolError::BulkLineTooLong => target.extend_from_slice(b"too big bulk count string"),
+        ProtocolError::ExpectedLineEnd => target.extend_from_slice(b"expected CRLF"),
+    }
+    end_line(target);
+}
+
+fn counted(target: &mut Vec<u8>, kind: u8, value: i64) {
+    target.push(kind);
+    integer::append(target, value);
+    end_line(target);
+}
+
+fn end_line(target: &mut Vec<u8>) {
+    target.extend_from_slice(b"\r\n");
+}
+
+fn expected(target: &mut Vec<u8>, wanted: u8, found: u8) {
+    target.extend_from_slice(b"expected '");
+    target.push(wanted);
+    target.extend_from_slice(b"', got '");
+    target.push(printable(found));
+    target.push(b'\'');
+}
+
+fn unknown_command(target: &mut Vec<u8>, request: Args<'_>) {
+    target.extend_from_slice(b"-ERR unknown command '");
+    quote(target, request.at(0), MAX_QUOTED);
+    target.extend_from_slice(b"', with args beginning with: ");
+
+    let start = target.len();
+    let mut index = 1;
+    while index < request.len() && target.len() - start < MAX_QUOTED {
+        let room = MAX_QUOTED - (target.len() - start);
+        target.push(b'\'');
+        quote(target, request.at(index), room);
+        target.extend_from_slice(b"' ");
+        index += 1;
+    }
+}
+
+/// Redis formats these as C strings, so a zero byte ends them.
+fn quote(target: &mut Vec<u8>, text: &[u8], limit: usize) {
+    let mut index = 0;
+    while index < text.len() && index < limit && text[index] != 0 {
+        target.push(printable(text[index]));
+        index += 1;
+    }
+}
+
+/// A line break would end the error early.
+fn printable(byte: u8) -> u8 {
+    if byte == b'\r' || byte == b'\n' { b' ' } else { byte }
+}
+
+/// Empties a buffer, and gives its memory back if one large message made it grow.
+pub fn clear_buffer(buffer: &mut Vec<u8>) {
+    if buffer.capacity() > MAX_IDLE_CAPACITY {
+        *buffer = Vec::new();
+    } else {
+        buffer.clear();
+    }
+}

@@ -1,0 +1,55 @@
+namespace mini_redis
+
+/// Runs one command, given as words split by spaces, and returns the reply as text.
+fn run(mut db: Database, line: str) -> str fails { std.Malformed } {
+    let request = std.bytes.Bytes.new()
+    let words = line.split(" ")
+    resp.push_array_header(mut request, words.len())
+    for word in words { resp.push_bulk(mut request, word) }
+    let parser = resp.Parser {}
+    let out = std.bytes.Bytes.new()
+    while parser.next(request) is .Complete {
+        db.execute(resp.Request { data: request, args: parser.args }, mut out)
+    }
+    out.to_str()?
+}
+
+test "the parser takes a command split at any byte" {
+    let data: Vec<u8> = b"*0\r\n*2\r\n$3\r\nGET\r\n$2\r\n\r\n\r\n*1\r\n$4\r\nPING\r\n"
+    for cut in 0..data.len() {
+        let parser = resp.Parser {}
+        let commands: u64 = 0
+        while parser.next(data.view_of()[..cut]) is .Complete { commands += 1 }
+        while parser.next(data) is .Complete { commands += 1 }
+        assert commands == 2
+        assert parser.consumed() == data.len()
+    }
+}
+
+test "integers have one form" {
+    assert resp.parse_integer("-9223372036854775808") == .Some(std.i64.MIN)
+    assert resp.parse_integer("0") == .Some(0)
+    for text in ["", "-", "+1", "-0", "01", "1 ", "9223372036854775808"] {
+        assert resp.parse_integer(text) == .None
+    }
+}
+
+test "expired keys are deleted and logged" {
+    let db = Database { now: 1000, logging: true }
+    assert run(mut db, "SET k 5 PX 10")? == "+OK\r\n"
+    db.now = 1010
+    assert run(mut db, "GET k")? == "$1\r\n5\r\n"
+    db.log.clear()
+    db.now = 1011
+    assert run(mut db, "INCR k")? == ":1\r\n"
+    assert db.log.to_str()? == "*2\r\n$3\r\nDEL\r\n$1\r\nk\r\n*2\r\n$4\r\nINCR\r\n$1\r\nk\r\n"
+}
+
+test "a list goes away with its last item" {
+    let db = Database {}
+    assert run(mut db, "RPUSH l a b")? == ":2\r\n"
+    assert run(mut db, "LPUSH l c")? == ":3\r\n"
+    assert run(mut db, "LRANGE l 0 -1")? == "*3\r\n$1\r\nc\r\n$1\r\na\r\n$1\r\nb\r\n"
+    assert run(mut db, "RPOP l 9")? == "*3\r\n$1\r\nb\r\n$1\r\na\r\n$1\r\nc\r\n"
+    assert run(mut db, "DBSIZE")? == ":0\r\n"
+}
